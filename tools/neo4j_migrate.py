@@ -1,7 +1,26 @@
 #!/usr/bin/env python3
 """Neo4j Cypher migration runner — MuseIntelligence ICD203 (Phase 4).
 
-Runs ``neo4j/migrate_repository_map.cypher`` against a Neo4j instance.
+Runs a Neo4j Cypher migration file against a Neo4j instance.
+
+This file is the shared runner (tools/neo4j_migrate.py in the app
+repo, @ c74c64b) PLUS one bug fix (2026-11-28, blog ontology):
+``check_cypher`` used to count (), [], {} inside string literals,
+which false-positived on any post title containing an unmatched
+bracket (32 statements in neo4j/migrate_blog_ontology.cypher). The
+fix (``count_outside_strings``) counts brackets only outside
+single-quoted strings. The fix is backward-compatible: the repo-map
+migration (neo4j/migrate_repository_map.cypher, 255 statements)
+still passes --check with this runner. At push time this file should
+replace tools/neo4j_migrate.py in the app repo (one-file change);
+until then, use this copy for the blog-ontology migration and the
+original for the repo-map migration.
+
+The --cypher flag selects the migration file (the repo-map migration
+is the default). Use it for the blog ontology:
+  python3 tools/neo4j_migrate.py --check --cypher neo4j/migrate_blog_ontology.cypher
+  python3 tools/neo4j_migrate.py --dry-run --cypher neo4j/migrate_blog_ontology.cypher
+  python3 tools/neo4j_migrate.py --apply --confirm --cypher neo4j/migrate_blog_ontology.cypher
 
 Governance (AGENTS.md §12, §13, §17; agents.md §2.5, §3.5):
   - DEFAULT is --dry-run: prints every Cypher statement that would run.
@@ -121,11 +140,43 @@ def split_statements(text):
     return statements
 
 
+def count_outside_strings(text, char):
+    """Count occurrences of ``char`` outside single-quoted strings.
+
+    Cypher escapes a quote by doubling it (''), so a doubled quote
+    inside a string does not end the string. Brackets, parentheses,
+    and braces inside a string literal are data (for example a post
+    title containing an unmatched '['), not syntax — counting them
+    would false-positive on any title that contains an unbalanced
+    bracket. This is the fix for the shared runner's false-positive
+    --check failures on the blog-ontology migration (32 statements),
+    whose titles legitimately contain unmatched [, {, and ( characters.
+    """
+    count = 0
+    in_string = False
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch == "'":
+            if in_string and i + 1 < len(text) and text[i + 1] == "'":
+                i += 2
+                continue
+            in_string = not in_string
+            i += 1
+            continue
+        if ch == char and not in_string:
+            count += 1
+        i += 1
+    return count
+
+
 def check_cypher(text):
     """Validate the Cypher file statically (no live connection).
 
     Checks: at least one statement; every statement ends at a ';' (no
-    unterminated trailing text); balanced (), [], {} per statement; every
+    unterminated trailing text); balanced (), [], {} per statement
+    (counted OUTSIDE string literals — brackets inside a quoted
+    string are data, not syntax; see count_outside_strings); every
     statement starts with a recognised keyword (CREATE, MERGE, MATCH) or
     is a comment-only remainder (already stripped). Returns
     (statements, errors).
@@ -150,7 +201,7 @@ def check_cypher(text):
             ("[", "]", "square brackets"),
             ("{", "}", "curly braces"),
         ):
-            if stmt.count(opener) != stmt.count(closer):
+            if count_outside_strings(stmt, opener) != count_outside_strings(stmt, closer):
                 errors.append(
                     "statement %d: unbalanced %s" % (idx, name)
                 )
