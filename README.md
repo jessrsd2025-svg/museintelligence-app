@@ -95,6 +95,28 @@ Maps in `docs/`:
 - [repository-mcp-map-gemini-review.md](docs/repository-mcp-map-gemini-review.md) —
   Gemini 4 Hydrogen's architecture review of the base map, with an
   accuracy note (Gemini said 14 gates; the checklist has 18).
+- [repository-mcp-roadmap.svg](docs/repository-mcp-roadmap.svg) —
+  the time-ordered road map (39 files @ `01d10f8`), shown below.
+
+## Repository MCP road map
+
+The road map is the time-ordered view of the repository and its MCP
+access path, built from [agents.md](agents.md) — the Tier 4 runtime
+spec for LangChain Deep Agents (five subagents, three middleware, the
+39-file mapping @ `01d10f8`). It runs four phases: P1 Built
+(2026-11-25, DONE), P2 Publish (Nov–Dec 2026, NOW), P3 Model &
+Ingestion (Jan 2027, PLANNED), P4 Graph / Neo4j (on human ask only),
+across three lanes (repo & milestones, Deep Agents & middleware, MCP
+access & quarantine), with the GCP §17 / Workspace compliance markers
+(2027-01-01, 2027-02-01, 2027-04-01).
+
+![MuseIntelligence — Repository MCP Road Map](docs/repository-mcp-roadmap.svg)
+
+The road map above is the first version. A revision incorporating
+ChatGPT's Governance Reconciliation Plan — the six-agent registry,
+PC-001 fail-closed, the Policy Conflict Register, and the four-phase
+reconciliation spine — is being designed in Google AI Studio and will
+replace this file when it is built.
 
 ## Web UI
 
@@ -142,9 +164,10 @@ tools/                 reused tools: github_call.py (TOOL-GH-01) and
 templates/             06_market_sentiment_envelope.json (TOOL-MKT-01)
 data/                  registry.json, quarantine.json, documents/,
                        envelopes/, renderings/
-docs/                  repository MCP maps (SVG), the Gemini
-                       architecture review, the LangChain Deep Agents
-                       proposal, the arXiv papers, the blog scrape
+docs/                  repository MCP maps (SVG), the MCP road map
+                       (SVG), the Gemini architecture review, the
+                       LangChain Deep Agents proposal, the arXiv
+                       papers, the blog scrape
 wiki/                  the reading-room index (index.md)
 examples/              a valid market-sentiment envelope
 tests/                 stdlib unittest suite
