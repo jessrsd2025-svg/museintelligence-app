@@ -66,6 +66,36 @@ python3 -m unittest discover -s tests -v
 - **Model** (`museintelligence/model.py`) — lazy backend for the
   open-source model (see below).
 
+## Repository MCP map
+
+The repository is reached through the Model Context Protocol (MCP):
+an agent (Muse) calls the MCP server, which routes the request to the
+repository. Every file is reached through that path, and every access
+is governed by the AEQUITAS gates, TOOL-GH-01 (commit-SHA pinning),
+TOOL-MKT-01 (SENTIMENT_ONLY), the six interdiction triggers, and the
+provenance registry.
+
+![MuseIntelligence — Post-Quantum Repository MCP Architecture Map](docs/jessrsd-post-quantum-repository-mcp-map.svg)
+
+The map above is the post-quantum view (39 files @ commit `01d10f8`):
+"Dark Quantum-Lattice Theater" — cyan ML-KEM-768 transport, violet
+ML-DSA-65 / SLH-DSA signatures, amber HNDL boundary, emerald verified
+reality. `[PQC-TARGET]` overlays are target architecture;
+`[VERIFIED @01d10f8]` is the existing repo state.
+
+Maps in `docs/`:
+
+- [repository-mcp-map.svg](docs/repository-mcp-map.svg) — the base
+  topology map (33 files @ `9a70e91`): Agent → MCP → Repository, 10
+  module columns, governance band.
+- [jessrsd-repository-mcp-map.svg](docs/jessrsd-repository-mcp-map.svg) —
+  the dark theater restyle (35 files @ `1ff8027`).
+- [jessrsd-post-quantum-repository-mcp-map.svg](docs/jessrsd-post-quantum-repository-mcp-map.svg) —
+  the post-quantum map (39 files @ `01d10f8`), shown above.
+- [repository-mcp-map-gemini-review.md](docs/repository-mcp-map-gemini-review.md) —
+  Gemini 4 Hydrogen's architecture review of the base map, with an
+  accuracy note (Gemini said 14 gates; the checklist has 18).
+
 ## Web UI
 
 `python3 -m museintelligence --serve` starts a stdlib-only UI on
@@ -112,6 +142,10 @@ tools/                 reused tools: github_call.py (TOOL-GH-01) and
 templates/             06_market_sentiment_envelope.json (TOOL-MKT-01)
 data/                  registry.json, quarantine.json, documents/,
                        envelopes/, renderings/
+docs/                  repository MCP maps (SVG), the Gemini
+                       architecture review, the LangChain Deep Agents
+                       proposal, the arXiv papers, the blog scrape
+wiki/                  the reading-room index (index.md)
 examples/              a valid market-sentiment envelope
 tests/                 stdlib unittest suite
 .github/workflows/     gates.yml — runs the linter on push/PR
