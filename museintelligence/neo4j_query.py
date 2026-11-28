@@ -11,7 +11,10 @@ Governance (AGENTS.md §13 Gate C1/C2; agents.md §2.5, §3.5):
     execution — it is never sent to the server. Write keywords are matched
     case-insensitively as whole words, so a node property named e.g.
     ``created_at`` does not trip the check (``CREATE`` must appear as a
-    standalone word).
+    standalone word). ``LOAD CSV`` is also rejected (it can write via
+    APOC/load procedures in some framings), as are ``CALL apoc.*`` and
+    ``CALL { ... }`` subqueries (a subquery can write; comments between
+    ``CALL`` and ``{`` do not hide it).
   - The graph subagent may NEVER execute Neo4j write queries or Cypher
     migrations (agents.md §2.5). The migration itself is a
     parent/human-signed action (gate E3), never a subagent action.
@@ -33,12 +36,17 @@ whose values are node/edge mappings, e.g.::
     MATCH (n)-[r]->(m)
     RETURN n AS node, r AS rel, m AS other
 
-A node mapping is a dict with an ``id`` key (plus ``labels`` and
-``properties`` where the driver supplies them). An edge mapping is a dict
-with a ``type`` key and ``start`` / ``end`` keys. Plain scalar values in
-a row are ignored. The function returns ``(nodes, edges, svg)`` where
-``nodes`` and ``edges`` are sorted lists of dicts and ``svg`` is a
-deterministic SVG string.
+A node value is either a dict with an ``id`` key (plus ``labels`` and
+``properties`` where the driver supplies them) or a live-driver Node-like
+object (``neo4j.graph.Node``: ``.element_id`` / ``.id``, ``.labels``,
+dict-like properties). An edge value is either a dict with a ``type`` key
+and ``start`` / ``end`` keys, or a live-driver Relationship-like object
+(``neo4j.graph.Relationship``: ``.type``, ``.element_id`` / ``.id``,
+``.start_node`` / ``.end_node``, dict-like properties). Both forms are
+duck-typed (attribute checks only; the ``neo4j`` package is never
+imported). Plain scalar values in a row are ignored. The function returns
+``(nodes, edges, svg)`` where ``nodes`` and ``edges`` are sorted lists of
+dicts and ``svg`` is a deterministic SVG string.
 """
 
 import html
@@ -47,9 +55,12 @@ import re
 __all__ = ["query_subgraph", "validate_read_only", "render_svg", "WRITE_KEYWORDS"]
 
 # Write keywords rejected by validate_read_only (case-insensitive, whole
-# word). "CALL apoc" and "CALL {" are matched as phrases: a bare CALL to
-# a built-in read procedure (e.g. CALL db.labels()) is a read and is
-# allowed; CALL apoc.* and CALL { ... } subqueries can write.
+# word). "CALL apoc", "CALL {" and "LOAD CSV" are matched as phrases: a
+# bare CALL to a built-in read procedure (e.g. CALL db.labels()) is a read
+# and is allowed; CALL apoc.* and CALL { ... } subqueries can write, and
+# LOAD CSV can write via APOC/load procedures in some framings. The
+# CALL-subquery phrase allows /* */ block comments and // line comments
+# between CALL and "{" so a comment cannot hide a subquery.
 WRITE_KEYWORDS = (
     "CREATE",
     "MERGE",
@@ -68,17 +79,21 @@ _WRITE_WORD_RE = re.compile(
     r"\b(" + "|".join(WRITE_KEYWORDS) + r")\b", re.IGNORECASE
 )
 _CALL_APOC_RE = re.compile(r"\bCALL\s+apoc\b", re.IGNORECASE)
-_CALL_SUBQUERY_RE = re.compile(r"\bCALL\s*\{", re.IGNORECASE)
+_CALL_SUBQUERY_RE = re.compile(
+    r"\bCALL\s*(?:/\*.*?\*/\s*|//[^\n]*\n\s*)*\{", re.IGNORECASE | re.DOTALL
+)
+_LOAD_CSV_RE = re.compile(r"\bLOAD\s+CSV\b", re.IGNORECASE)
 
 
 def validate_read_only(query):
     """Raise ValueError if ``query`` contains a write operation.
 
     Checks, in order: the write-keyword list (whole word,
-    case-insensitive); the ``CALL apoc`` phrase; and the ``CALL {``
-    subquery form. A bare ``LOAD CSV`` is a read and is allowed; it only
-    becomes a write when combined with a write keyword, which the first
-    check already rejects. Returns the query unchanged when it passes.
+    case-insensitive); the ``CALL apoc`` phrase; the ``CALL {``
+    subquery form (comments between ``CALL`` and ``{`` do not hide it);
+    and the ``LOAD CSV`` phrase (it can write via APOC/load procedures
+    in some framings, so it is never allowed in a read-only query).
+    Returns the query unchanged when it passes.
     """
     if query is None or not str(query).strip():
         raise ValueError("empty query: a read-only Cypher query is required")
@@ -99,49 +114,144 @@ def validate_read_only(query):
             "CALL { ... } subqueries are not allowed in a read-only query "
             "(a subquery can write)"
         )
+    if _LOAD_CSV_RE.search(text):
+        raise ValueError(
+            "LOAD CSV is not allowed in a read-only query "
+            "(it can write via APOC/load procedures)"
+        )
     return text
 
 
+def _node_ref_id(value):
+    """Identifier of a node-like value: element_id, else id, else str().
+
+    Accepts a dict (``element_id`` / ``id`` keys), a Node-like object
+    (``.element_id`` / ``.id`` attributes), or a plain scalar.
+    """
+    if isinstance(value, dict):
+        ref = value.get("element_id") or value.get("id")
+        return str(ref) if ref is not None else ""
+    ref = getattr(value, "element_id", None) or getattr(value, "id", None)
+    return str(ref) if ref is not None else str(value)
+
+
+def _object_properties(value):
+    """Properties of a live-driver object as a plain dict.
+
+    A driver Node/Relationship is dict-like (``dict(value)`` yields its
+    properties); if that fails, ``._properties`` is used when it is a
+    dict. Returns {} when neither is available.
+    """
+    try:
+        props = dict(value)
+    except (TypeError, ValueError):
+        props = None
+    if isinstance(props, dict) and props:
+        return props
+    raw = getattr(value, "_properties", None)
+    if isinstance(raw, dict):
+        return raw
+    return props if isinstance(props, dict) else {}
+
+
 def _record_to_node(value):
-    """Convert one record value to a node dict, or return None."""
-    if not isinstance(value, dict):
+    """Convert one record value to a node dict, or return None.
+
+    Accepts either a dict mapping (``id`` plus ``labels`` / ``properties``)
+    or a live-driver Node-like object (``neo4j.graph.Node``): ``.element_id``
+    (falling back to ``.id``), ``.labels`` (an iterable of label strings),
+    and dict-like properties (``dict(value)`` or ``._properties``).
+    Duck-typed via attribute checks — the ``neo4j`` package is never
+    imported here. A Relationship-like object (which has ``.type`` and no
+    ``.labels``) returns None here and is handled by ``_record_to_edge``.
+    """
+    if isinstance(value, dict):
+        if "type" in value:
+            return None  # an edge, not a node
+        if "id" not in value:
+            return None
+        node = {"id": str(value["id"])}
+        labels = value.get("labels") or value.get("label")
+        if labels:
+            if isinstance(labels, (list, tuple)):
+                node["labels"] = sorted(str(x) for x in labels)
+            else:
+                node["labels"] = [str(labels)]
+        props = value.get("properties")
+        if isinstance(props, dict):
+            node["properties"] = {str(k): props[k] for k in sorted(props)}
+        # A flat dict (e.g. {"id": ..., "path": ...}) also carries its fields.
+        for key in sorted(value):
+            if key not in ("id", "labels", "label", "properties"):
+                node.setdefault("properties", {})[key] = value[key]
+        return node
+    # Live-driver Node-like object (neo4j.graph.Node). The old code
+    # returned None here for every non-dict, so live queries silently
+    # produced ([], [], empty SVG) — the dry-run blocker (Gemini 2026-11-28).
+    labels = getattr(value, "labels", None)
+    if labels is None:
+        return None  # not node-like (no .labels attribute)
+    node_id = getattr(value, "element_id", None) or getattr(value, "id", None)
+    if node_id is None:
         return None
-    if "type" in value:
-        return None  # an edge, not a node
-    if "id" not in value:
-        return None
-    node = {"id": str(value["id"])}
-    labels = value.get("labels") or value.get("label")
-    if labels:
-        if isinstance(labels, (list, tuple)):
-            node["labels"] = sorted(str(x) for x in labels)
-        else:
-            node["labels"] = [str(labels)]
-    props = value.get("properties")
-    if isinstance(props, dict):
+    node = {"id": str(node_id)}
+    if isinstance(labels, str):
+        label_list = [labels]
+    else:
+        try:
+            label_list = sorted(str(x) for x in labels)
+        except TypeError:
+            label_list = [str(labels)]
+    if label_list:
+        node["labels"] = label_list
+    props = _object_properties(value)
+    if props:
         node["properties"] = {str(k): props[k] for k in sorted(props)}
-    # A flat dict (e.g. {"id": ..., "path": ...}) also carries its fields.
-    for key in sorted(value):
-        if key not in ("id", "labels", "label", "properties"):
-            node.setdefault("properties", {})[key] = value[key]
     return node
 
 
 def _record_to_edge(value):
-    """Convert one record value to an edge dict, or return None."""
-    if not isinstance(value, dict):
-        return None
-    if "type" not in value:
-        return None
-    edge = {"type": str(value["type"])}
-    if "start" in value:
-        edge["start"] = str(value["start"])
-    if "end" in value:
-        edge["end"] = str(value["end"])
-    if "id" in value:
-        edge["id"] = str(value["id"])
-    props = value.get("properties")
-    if isinstance(props, dict):
+    """Convert one record value to an edge dict, or return None.
+
+    Accepts either a dict mapping (``type`` plus ``start`` / ``end``) or
+    a live-driver Relationship-like object (``neo4j.graph.Relationship``):
+    ``.type``, ``.element_id`` (falling back to ``.id``), ``.start_node`` /
+    ``.end_node`` (Node objects, identified by their element_id/id), and
+    dict-like properties (``dict(value)`` or ``._properties``).
+    Duck-typed via attribute checks — the ``neo4j`` package is never
+    imported here.
+    """
+    if isinstance(value, dict):
+        if "type" not in value:
+            return None
+        edge = {"type": str(value["type"])}
+        if "start" in value:
+            edge["start"] = str(value["start"])
+        if "end" in value:
+            edge["end"] = str(value["end"])
+        if "id" in value:
+            edge["id"] = str(value["id"])
+        props = value.get("properties")
+        if isinstance(props, dict):
+            edge["properties"] = {str(k): props[k] for k in sorted(props)}
+        return edge
+    # Live-driver Relationship-like object (neo4j.graph.Relationship).
+    # The old code returned None here for every non-dict (same blocker).
+    rel_type = getattr(value, "type", None)
+    if rel_type is None:
+        return None  # not relationship-like (no .type attribute)
+    edge = {"type": str(rel_type)}
+    rel_id = getattr(value, "element_id", None) or getattr(value, "id", None)
+    if rel_id is not None:
+        edge["id"] = str(rel_id)
+    start = getattr(value, "start_node", None)
+    if start is not None:
+        edge["start"] = _node_ref_id(start)
+    end = getattr(value, "end_node", None)
+    if end is not None:
+        edge["end"] = _node_ref_id(end)
+    props = _object_properties(value)
+    if props:
         edge["properties"] = {str(k): props[k] for k in sorted(props)}
     return edge
 

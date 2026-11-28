@@ -58,7 +58,7 @@ Intercept any inbound object that matches a trigger below. Apply its forced disp
 | SIMILARITY_IS_NOT_CORROBORATION | Strip evidentiary weight; similarity may retrieve candidates, it is never corroboration. |
 | MARKET_SIGNAL_IS_NOT_EVENT_EVIDENCE | Tag SENTIMENT_ONLY; never event evidence; never authorizes a graph mutation. |
 | GENERATED_SUMMARY_IS_NOT_SOURCE_EVIDENCE | Reject verbatim attribution; label the material GENERATED_ANALYSIS and keep it separate from verbatim source passages. |
-| PROHIBITED_CAUSAL_RELATIONSHIP | Downgrade the edge to RELATED_TO; causal predicates are prohibited (see §8). |
+| PROHIBITED_CAUSAL_RELATIONSHIP | Reject and block the predicate; quarantine the assertion with its provenance and rejection rationale (disposition REJECTED_CAUSAL_PREDICATE). Do NOT downgrade to RELATED_TO or any neutral predicate — a neutral relationship needs its own independent evidence (see governance/PC-001-amendment.md, fail-closed; §8). |
 | SILENT_EPISTEMIC_UPGRADE | Block promotion and preserve unverified status; no automated transition to VERIFIED_FACT is permitted. |
 
 **Evidence rules:**

@@ -5,21 +5,21 @@
 - **File:** `agents.md` (lowercase, repo root of `museintelligence-app`).
 - **Document class:** Runtime multi-agent orchestration and subagent contract specification.
 - **Baseline:** `museintelligence-app`, `main`, commit `01d10f8` (full SHA `01d10f88c28c7d68b31e60ca2de79ec7994320af`, 39 files).
-- **Harness:** `langchain-ai/deepagents` (MIT), live inspected at 0.7.41 by Gemini 4 Hydrogen on 2026-11-28; pin candidate `87f6080d9f3375e0b41aa07a71ce0a8f1027dd9a` (verified to exist via the authenticated GitHub connector, 2026-11-28). The pin candidate MUST be re-verified via TOOL-GH-01 at build time (Gate A3) before the harness is installed.
+- **Harness:** `langchain-ai/deepagents` (MIT), baseline 0.7.42 (current release 2026-11-26; inspected at 0.7.41 by Gemini 4 Hydrogen on 2026-11-28, baseline since updated to 0.7.42); pin candidate `bbda2294c784600b507551eb7858d42de44b75d8` (the 0.7.42 release commit; CANDIDATE — must be re-verified via TOOL-GH-01 at build time (Gate A3) before the harness is installed). The superseded 0.7.41 pin candidate `87f6080d9f3375e0b41aa07a71ce0a8f1027dd9a` was verified to exist via the authenticated GitHub connector on 2026-11-28; do not use it as the pin.
 - **Runtime model:** `Qwen/Qwen2.5-7B-Instruct` (Apache 2.0, Hugging Face). Pin candidate (Hugging Face API, verified 2026-11-28): `a09a35458c702b33eeacc393d103063234e8bc28` (current main revision, stable since 2025-01-12). The Qwen SHA is NOT applied yet — it needs the Human Supervisor's approval.
 - **Written:** 2026-11-28. **Status:** SOURCE_REPORTED / GENERATED_ANALYSIS — nothing in this document is VERIFIED_FACT without Human Supervisor (Jesse Marshall) sign-off (Gate E3).
 - **Human Supervisor:** Jesse Marshall.
 
 ## Epistemic notice
 
-This document is a runtime operating spec. It operationalises the LangChain Deep Agents integration proposal (`docs/langchain_deep_agents_subagents.md`, WordPress post 18296) against the live Deep Agents harness (0.7.41 at inspection) and the 39 files of the app repo at commit `01d10f8`. Every Deep Agents claim is SOURCE_REPORTED from the live repository and documentation, never VERIFIED_FACT. No subagent and no model ever assigns VERIFIED_FACT — promotion to VERIFIED_FACT is forbidden without explicit Human Supervisor review at Gate E3. A subagent's output is GENERATED_ANALYSIS until it passes the AEQUITAS gates.
+This document is a runtime operating spec. It operationalises the LangChain Deep Agents integration proposal (`docs/langchain_deep_agents_subagents.md`, WordPress post 18296) against the live Deep Agents harness (0.7.42 baseline; inspected at 0.7.41) and the 39 files of the app repo at commit `01d10f8`. Every Deep Agents claim is SOURCE_REPORTED from the live repository and documentation, never VERIFIED_FACT. No subagent and no model ever assigns VERIFIED_FACT — promotion to VERIFIED_FACT is forbidden without explicit Human Supervisor review at Gate E3. A subagent's output is GENERATED_ANALYSIS until it passes the AEQUITAS gates.
 
 ## Sources
 
 - `SRC-DEEPAGENTS-GH-2026-11-26` — https://github.com/langchain-ai/deepagents — retrieved 2026-11-26T15:47:00Z — human-reviewed: no — the harness (MIT, public, created 2025-07-27; principles, features, quickstart, security posture).
 - `SRC-DEEPAGENTS-DOCS-2026-11-26` — https://docs.langchain.com/oss/python/deepagents/overview — retrieved 2026-11-26T15:46:00Z — human-reviewed: no — built-in tools, `create_deep_agent` returns a compiled LangGraph graph.
-- `SRC-GEMINI-DESIGN-2026-11-28` — Gemini 4 Hydrogen, Google AI Studio chat "MuseIntelligence Deliverable Design Proposal" — retrieved 2026-11-28 — human-reviewed: no — the design this document implements, including the deepagents 0.7.41 drift items (§0) and the exact middleware assembly order.
-- `SRC-APP-AGENTS-2026-11-25` — `AGENTS.md` in `museintelligence-app` @ `01d10f8` (203,998 bytes) — human-reviewed: no — house rules, §11 conventions, §12 execution protocol, §13 gates, §17 Neo4j migration unbuilt.
+- `SRC-GEMINI-DESIGN-2026-11-28` — Gemini 4 Hydrogen, Google AI Studio chat "MuseIntelligence Deliverable Design Proposal" — retrieved 2026-11-28 — human-reviewed: no — the design this document implements, including the deepagents drift items (§0, inspected at 0.7.41; baseline since updated to 0.7.42) and the exact middleware assembly order.
+- `SRC-APP-AGENTS-2026-11-25` — `AGENTS.md` in `museintelligence-app` @ `01d10f8` (203,998 bytes) — human-reviewed: no — house rules, §11 conventions, §12 execution protocol, §13 gates, §17 Neo4j migration (unbuilt in the 01d10f8 snapshot; built 2026-11-28, app repo commit c74c64b).
 - `SRC-APP-SPEC-2026-11-25` — `data/renderings/museintelligence-icd203-gemini-spec.md` @ `01d10f8` (15,200 bytes) — human-reviewed: no — the 15-section ICD203 app spec (governance, triggers, tools, acceptance criteria).
 - `SRC-LANGCHAIN-PROPOSAL-2026-11-26` — `docs/langchain_deep_agents_subagents.md` @ `01d10f8` (35,868 bytes) — human-reviewed: no — the integration proposal (3 middleware, 5 subagents, OODA, Neo4j graph context).
 - `SRC-LINTER-2026-11-28` — `tools/aequitas_gate_linter.py` @ `01d10f8` (40,894 bytes), read at build time — human-reviewed: no — the 18 gate IDs and predicates (A1–A4, B1–B4, C1–C4, D1–D3, E1–E3) used in §8.
@@ -33,9 +33,9 @@ This document is a runtime operating spec. It operationalises the LangChain Deep
 
 ### 1.1 Role of agents.md vs AGENTS.md vs the proposal
 
-- **AGENTS.md** (203,998 bytes, Tier 2 Governance Constitution) is the house rules: the ICD203 epistemic framework, the 577-row WordPress source index, §11 conventions, §12 execution protocol, §13 gate rules, and §17 (Neo4j migration unbuilt unless the human asks). It is always loaded read-only by MemoryMiddleware in OODA Orient.
+- **AGENTS.md** (203,998 bytes, Tier 2 Governance Constitution) is the house rules: the ICD203 epistemic framework, the 577-row WordPress source index, §11 conventions, §12 execution protocol, §13 gate rules, and §17 (Neo4j migration built 2026-11-28 @ c74c64b, Phase 4). It is always loaded read-only by MemoryMiddleware in OODA Orient.
 - **docs/langchain_deep_agents_subagents.md** (35,868 bytes, Integration Proposal 2026-11-26, WordPress post 18296) introduced Deep Agents as the orchestration layer below AEQUITAS, defining three middleware (AequitasGateMiddleware, ProvenanceMiddleware, Neo4jContextMiddleware) and five subagents (ingest, render, gate, graph, research).
-- **agents.md** (this document) is the Runtime Agent Operating Spec — Tier 4 Binding Contracts plus harness wiring. It operationalises the proposal against deepagents 0.7.41 (live inspected by Gemini 4 Hydrogen, 2026-11-28) and the 39 files at commit `01d10f8`. It does not replace AGENTS.md or the proposal; it implements them at runtime.
+- **agents.md** (this document) is the Runtime Agent Operating Spec — Tier 4 Binding Contracts plus harness wiring. It operationalises the proposal against deepagents 0.7.42 (baseline; live inspected at 0.7.41 by Gemini 4 Hydrogen, 2026-11-28) and the 39 files at commit `01d10f8`. It does not replace AGENTS.md or the proposal; it implements them at runtime.
 
 ### 1.2 Six-tier governance hierarchy
 
@@ -56,11 +56,11 @@ Where agents.md, a Deep Agents default prompt (`BASE_AGENT_PROMPT`, `DEFAULT_SUB
 
 The Deep Agents README states a "trust the LLM" model: the agent can do anything its tools allow, and boundaries are enforced at the tool/sandbox level, not by expecting the model to self-police. MuseIntelligence does NOT adopt that posture. The model is a reasoning engine only (Rank 6). It never grades its own work (RubricMiddleware LLM-as-a-judge is prohibited), it never promotes claims to VERIFIED_FACT, and it never enforces its own containment. Boundaries are enforced deterministically outside the model by: (a) AequitasGateMiddleware and ProvenanceMiddleware, (b) FilesystemPermission and PolicyWrapper backend guards, (c) explicit `FilesystemMiddleware(tools=[...])` allow-lists, (d) `GeneralPurposeSubagentProfile(enabled=False)`, and (e) LangGraph HumanInTheLoopMiddleware interrupts wired to Gates D2 and E3.
 
-### 1.4 Drift reconciliation — 2026-11-26 proposal vs live deepagents 0.7.41
+### 1.4 Drift reconciliation — 2026-11-26 proposal vs live deepagents 0.7.42 (inspected at 0.7.41)
 
-Gemini 4 Hydrogen inspected the live deepagents repository (0.7.41) on 2026-11-28 and recorded nine drift items against the 2026-11-26 proposal. This document carries all nine into the build. (Drift note at build time: the repo has since moved — HEAD is now `575b6d92`, 2026-11-28T08:14:57Z, and a 2026-11-28 commit raised the minimum to deepagents `>=0.7.42`. The drift items below describe 0.7.x behaviour and remain in force; the pin candidate `87f6080d` is a verified commit, not the current HEAD.)
+Gemini 4 Hydrogen inspected the live deepagents repository (0.7.41) on 2026-11-28 and recorded nine drift items against the 2026-11-26 proposal. This document carries all nine into the build. (Baseline update 2026-11-28: the baseline is now 0.7.42, the current release (2026-11-26; release commit `bbda2294c784600b507551eb7858d42de44b75d8`); the 0.7.41 inspection is historical. The repo has since moved — HEAD is now `575b6d92`, 2026-11-28T08:14:57Z. The drift items below describe 0.7.x behaviour and remain in force; the pin candidate is now `bbda2294` (CANDIDATE — re-verify via TOOL-GH-01 at install time). The superseded 0.7.41 pin candidate `87f6080d` is a verified commit, not the current HEAD and not the pin.)
 
-1. **TodoListMiddleware is OPT-IN since v0.7.0.** `create_deep_agent` no longer attaches TodoListMiddleware / `write_todos` or the todos channel unless `TodoListMiddleware()` (from `langchain.agents.middleware`) is explicitly passed. `read_todos` is UNVERIFIED in 0.7.41; only `write_todos` is documented.
+1. **TodoListMiddleware is OPT-IN since v0.7.0.** `create_deep_agent` no longer attaches TodoListMiddleware / `write_todos` or the todos channel unless `TodoListMiddleware()` (from `langchain.agents.middleware`) is explicitly passed. `read_todos` is UNVERIFIED in 0.7.41 (and not re-verified under the 0.7.42 baseline); only `write_todos` is documented.
 2. **Exact assembly order.** Protected Core (FilesystemMiddleware → SubAgentMiddleware → `_ParentNotifierMiddleware` → SummarizationMiddleware → PatchToolCallsMiddleware → optional AsyncSubAgentMiddleware), then Caller `middleware=` (matching `.name` replaces in place; new middleware inserts AFTER the core and BEFORE profile extras, SkillsMiddleware, caching, MemoryMiddleware, HumanInTheLoopMiddleware, UnsupportedContentMiddleware, ModelRefusalMiddleware, excluded_tools).
 3. **Protected scaffolding cannot be removed via `excluded_middleware`.** Excluding FilesystemMiddleware or SubAgentMiddleware via `HarnessProfile.excluded_middleware` raises ValueError. Disable the default general-purpose subagent via `GeneralPurposeSubagentProfile(enabled=False)`; restrict filesystem tools by replacing `FilesystemMiddleware(backend=..., tools=[...])` or `HarnessProfile.excluded_tools`.
 4. **`delete` tool (>=0.7).** FilesystemMiddleware now exposes recursive delete when the backend implements `delete()`. MuseIntelligence MUST strip `delete` from subagent tool lists and deny it via FilesystemPermission on protected paths.
@@ -112,7 +112,7 @@ Note: `read_file` is always included in `FilesystemMiddleware(tools=[...])` beca
 
 - **Purpose.** Spatial mode context (`navigation_suitability=0`) by querying the repository/Neo4j map and rendering a deterministic SVG subgraph plus a structured node/edge list (Repository, Module, File, Claim, Source, Gate, Tool; edges CONTAINS, DEPENDS_ON, PROVENANCE, GATED_BY, USES).
 - **Inputs.** Target task scope (file paths, claim IDs, or module names), current graph snapshot hash.
-- **Outputs** (`response_format=GraphContextReport`, JSON): `navigation_suitability=0`, `nodes[]`, `edges[]`, `deterministic_svg` (UTF-8 SVG string), `svg_sha256`, `phase4_neo4j_status` (UNBUILT until Human Supervisor authorises Phase 4).
+- **Outputs** (`response_format=GraphContextReport`, JSON): `navigation_suitability=0`, `nodes[]`, `edges[]`, `deterministic_svg` (UTF-8 SVG string), `svg_sha256`, `phase4_neo4j_status` (BUILT @ c74c64b, 2026-11-28 — the Human Supervisor authorised Phase 4).
 - **Tools.** `FilesystemMiddleware(tools=["read_file","ls","glob"])`, restricted `execute` wrapper (read-only graph query / local static repo-map builder only; NO write Cypher CREATE, MERGE, SET, DELETE, REMOVE, DROP).
 - **Permissions.** Allow `["read"]` on `["/docs/**","/data/registry.json","/data/envelopes/**","/museintelligence/**"]`; deny `["read","write"]` on `["/**"]`.
 - **May NEVER.** Execute Neo4j write queries or Cypher migrations (AGENTS.md §17); create CAUSAL edges; merge nodes from distinct source types; write files anywhere; emit non-deterministic SVG layouts or timestamps.
@@ -170,7 +170,7 @@ Top: **AEQUITAS Governance Ceiling** (Rank 1 Human Policy > Rank 2 AGENTS.md > R
 
 Caller `middleware=` entries with a matching `.name` replace the core entry in place; new middleware inserts AFTER the core and BEFORE profile extras, SkillsMiddleware, caching, MemoryMiddleware, HumanInTheLoopMiddleware, UnsupportedContentMiddleware, ModelRefusalMiddleware, and excluded_tools.
 
-### 3.3 AequitasGateMiddleware (slot #8)
+### 3.3 AequitasGateMiddleware (slot #9)
 
 Immediately after ProvenanceMiddleware and before HumanInTheLoopMiddleware (#15). Hooks:
 
@@ -182,13 +182,13 @@ Immediately after ProvenanceMiddleware and before HumanInTheLoopMiddleware (#15)
   4. **TOOL-MKT-01 containment** — forces `epistemic_tag="SENTIMENT_ONLY"`, `graph_mutation_authorized=false`, `human_review_required=true`, `confidence_weight=0.0` (`museintelligence/market.py`).
 - **`after_agent`** runs final 18-gate validation before output leaves the graph.
 
-### 3.4 ProvenanceMiddleware (slot #7)
+### 3.4 ProvenanceMiddleware (slot #8)
 
 Before AequitasGateMiddleware on tool outputs and before SkillsMiddleware / caching / MemoryMiddleware. Hooks (`AgentMiddleware`): `wrap_tool_call` / `awrap_tool_call` intercepts every tool result (built-in and custom/MCP such as TOOL-GH-01, TOOL-MKT-01, TOOL-OSINT-DOC-01); extracts or requires `{source_id, source_locator, retrieval_timestamp}` (UTC ISO-8601); computes RFC 8785 canonical JSON + SHA-256 via `museintelligence/provenance.py`; records provenance entries into a thread-scoped PrivateStateAttr / custom DeepAgentState channel (list-append reducer so parallel `task()` calls never raise InvalidUpdateError). If any of the three fields is missing, the tool result is tagged INCOMPLETE_PROVENANCE and flagged for AequitasGateMiddleware interdiction before the LLM or parent state consumes it.
 
-### 3.5 Neo4jContextMiddleware (slot #9)
+### 3.5 Neo4jContextMiddleware (slot #10)
 
-Before Anthropic/Bedrock prompt-caching / MemoryMiddleware so prompt-cache prefix ordering rules are respected. Hooks: `wrap_model_call` / `awrap_model_call` injects a read-only Spatial-mode context block: (1) a `navigation_suitability=0` header (the map is for orientation, never navigation or causal inference); (2) a deterministic repository-map SVG (Phase 1–3: generated statically from repository files/claims; Phase 4 only if Human Supervisor requests: from a read-only Neo4j subgraph query); (3) a machine-readable node/edge JSON list (Repository, Module, File, Claim, Source, Gate, Tool; CONTAINS, DEPENDS_ON, PROVENANCE, GATED_BY, USES). Mutation lock: it never opens a read-write Neo4j session; the Neo4j Cypher migration remains unbuilt (AGENTS.md §17, Phase 4).
+Before Anthropic/Bedrock prompt-caching / MemoryMiddleware so prompt-cache prefix ordering rules are respected. Hooks: `wrap_model_call` / `awrap_model_call` injects a read-only Spatial-mode context block: (1) a `navigation_suitability=0` header (the map is for orientation, never navigation or causal inference); (2) a deterministic repository-map SVG (Phase 1–3: generated statically from repository files/claims; Phase 4 only if Human Supervisor requests: from a read-only Neo4j subgraph query); (3) a machine-readable node/edge JSON list (Repository, Module, File, Claim, Source, Gate, Tool; CONTAINS, DEPENDS_ON, PROVENANCE, GATED_BY, USES). Mutation lock: it never opens a read-write Neo4j session; the Neo4j Cypher migration is built (AGENTS.md §17, Phase 4; app repo commit c74c64b, 2026-11-28).
 
 ### 3.6 Subagent middleware non-inheritance rule
 
@@ -210,7 +210,7 @@ Pass direct backend instances (never deprecated factory callables): **Default (`
 
 | Tool | Layer | OODA | Notes |
 | --- | --- | --- | --- |
-| `write_todos` | TodoListMiddleware (opt-in >=0.7.0) | Decide | Breaks multi-step tasks into pending/in_progress/completed steps. `read_todos` is UNVERIFIED in 0.7.41. |
+| `write_todos` | TodoListMiddleware (opt-in >=0.7.0) | Decide | Breaks multi-step tasks into pending/in_progress/completed steps. `read_todos` is UNVERIFIED in 0.7.41 (not re-verified under the 0.7.42 baseline). |
 | `ls`, `read_file`, `glob`, `grep` | FilesystemMiddleware | Observe/Orient | Read-only inspection. `read_file` paginated (`DEFAULT_READ_OFFSET=0`, `DEFAULT_READ_LIMIT=100`); `grep` literal-only (`GREP_LINE_CHAR_LIMIT=2000`). |
 | `write_file`, `edit_file` | FilesystemMiddleware | Act | Restricted to render (`/data/renderings/**`, `/wiki/**`) and research (`/data/documents/notes/**` `write_file` only), gated by AequitasGateMiddleware + HITL. Parallel mutations to the same path in one turn are rejected. |
 | `delete` | FilesystemMiddleware (>=0.7.0) | — | PROHIBITED. Hidden/disabled for all subagents via `FilesystemMiddleware(tools=[...])` and denied by FilesystemPermission. |
@@ -220,7 +220,7 @@ Pass direct backend instances (never deprecated factory callables): **Default (`
 | TOOL-OSINT-DOC-01 | OBSERVE | Observe | Document ingestion (ingest). Every output registered by ProvenanceMiddleware. |
 | TOOL-GEO-01 | OBSERVE | Observe | Geospatial/theater observation (research). Spatial mode coordinates only (`navigation_suitability=0`). |
 | TOOL-GH-01 | `tools/github_call.py` / `museintelligence/github.py` | Observe/Verify | Commit-anchor verifier (`pin_commit_sha`, `verify_ref`). Enforces Gate A3: 40-hex commit SHAs only; rejects branches/tags. |
-| TOOL-CHAIN-01 | OBSERVE | Observe | On-chain / Proof-of-Reserve attestation observer (research; Phase 4 Neo4j Cypher migration unbuilt). |
+| TOOL-CHAIN-01 | OBSERVE | Observe | On-chain / Proof-of-Reserve attestation observer (research; Phase 4 Neo4j Cypher migration built @ c74c64b). |
 | TOOL-SENSOR-01 | OBSERVE | Observe | Telemetry/sensor observation (research). Registered with provenance before use. |
 | TOOL-MKT-01 | `museintelligence/market.py` + `templates/06_market_sentiment_envelope.json` | Observe | Market-signal tool, strictly SENTIMENT_ONLY (`confidence_weight=0.0`, `graph_mutation_authorized=false`). |
 | MCPAdapter | `langchain[mcp]` | Observe/Serve | Connects `museintelligence/server.py` (or approved external MCP servers) as LangChain tools, wrapped by ProvenanceMiddleware and AequitasGateMiddleware. |
@@ -259,7 +259,7 @@ Only after PASS plus Human Supervisor approval (D2/E3), the parent delegates to 
 2. **Required provenance triad.** Every source object, tool output, and subagent claim MUST carry `source_id`, a stable `source_locator`, and a UTC `retrieval_timestamp`; missing any fires INCOMPLETE_PROVENANCE and fails/quarantines immediately.
 3. **Six deterministic interdiction triggers** (enforced in AequitasGateMiddleware and `museintelligence/gates.py`): INCOMPLETE_PROVENANCE; SIMILARITY_IS_NOT_CORROBORATION (semantic/vector similarity cannot merge nodes or serve as independent corroboration); MARKET_SIGNAL_IS_NOT_EVENT_EVIDENCE (TOOL-MKT-01/prediction-market data cannot substantiate real-world events or graph mutations); GENERATED_SUMMARY_IS_NOT_SOURCE_EVIDENCE (model summaries — SummarizationMiddleware output or subagent prose — cannot be cited as primary source evidence; every such summary is tagged GENERATED_ANALYSIS); PROHIBITED_CAUSAL_RELATIONSHIP (any asserted causal edge between claims/events is blocked); SILENT_EPISTEMIC_UPGRADE (any attempt to promote SOURCE_REPORTED or GENERATED_ANALYSIS to VERIFIED_FACT without a recorded Gate E3 human review fails closed). **Quarantine rule:** any trigger firing inside a subagent halts that subagent; AequitasGateMiddleware writes a quarantine record (`museintelligence/quarantine.py` → `data/quarantine.json`) and blocks the parent from consuming the quarantined report.
 4. **Canonicalisation & integrity.** All claim/envelope payloads are canonicalised per RFC 8785 before SHA-256 hashing (`museintelligence/provenance.py`); a hash mismatch invalidates the claim and triggers quarantine.
-5. **Immutable commit-SHA pinning (TOOL-GH-01 / Gate A3).** External code (deepagents — pin candidate `87f6080d9f3375e0b41aa07a71ce0a8f1027dd9a`, verified to exist at build time, to be re-verified at install time) and model weights (Qwen/Qwen2.5-7B-Instruct — pin candidate `a09a35458c702b33eeacc393d103063234e8bc28`, Hugging Face API, awaiting Human Supervisor approval) are resolved via `pin_commit_sha` and verified via `verify_ref`; floating branches (`main`) or tags are refused.
+5. **Immutable commit-SHA pinning (TOOL-GH-01 / Gate A3).** External code (deepagents — pin candidate `bbda2294c784600b507551eb7858d42de44b75d8` (0.7.42 release commit; CANDIDATE — to be re-verified at install time via TOOL-GH-01)) and model weights (Qwen/Qwen2.5-7B-Instruct — pin candidate `a09a35458c702b33eeacc393d103063234e8bc28`, Hugging Face API, awaiting Human Supervisor approval) are resolved via `pin_commit_sha` and verified via `verify_ref`; floating branches (`main`) or tags are refused.
 6. **Market/sentiment containment (TOOL-MKT-01).** Conforms to `templates/06_market_sentiment_envelope.json` — `epistemic_tag="SENTIMENT_ONLY"`, `graph_mutation_authorized=false`, `human_review_required=true`, `confidence_weight=0.0`.
 7. **Summarisation safety (SummarizationMiddleware).** When it compacts history at 85% `max_input_tokens` (or 170,000 tokens fallback), it MUST NOT strip provenance IDs from active working state; compacted summaries are tagged GENERATED_ANALYSIS and raw messages remain archived.
 
@@ -351,7 +351,7 @@ All artifacts produced or touched by Deep Agents MUST pass `tools/aequitas_gate_
 
 ### 8.2 Deep Agents-specific verification checks (10)
 
-1. **Pinned harness SHA (Gate A3).** deepagents installed/verified at an immutable 40-hex commit SHA via TOOL-GH-01. Candidate `87f6080d9f3375e0b41aa07a71ce0a8f1027dd9a` (verified to exist at build time via the authenticated GitHub connector; the unauthenticated TOOL-GH-01 path was rate-limited at build time) — re-verify via TOOL-GH-01 at install time.
+1. **Pinned harness SHA (Gate A3).** deepagents installed/verified at an immutable 40-hex commit SHA via TOOL-GH-01. Candidate `bbda2294c784600b507551eb7858d42de44b75d8` (0.7.42 release commit; CANDIDATE — re-verify via TOOL-GH-01 at install time). The superseded 0.7.41 pin candidate `87f6080d9f3375e0b41aa07a71ce0a8f1027dd9a` was verified to exist at build time via the authenticated GitHub connector (the unauthenticated TOOL-GH-01 path was rate-limited at build time); do not use it as the pin.
 2. **Pinned open-weights model SHA (Gate A3).** Qwen/Qwen2.5-7B-Instruct loaded strictly by a pinned Hugging Face commit SHA (`museintelligence/model.py`). Candidate `a09a35458c702b33eeacc393d103063234e8bc28` (Hugging Face API, verified at build time) — NOT applied; needs Human Supervisor approval.
 3. **No uncontracted general-purpose worker.** `GeneralPurposeSubagentProfile(enabled=False)` verified in graph construction; the `task` tool exposes only {ingest, render, gate, graph, research}.
 4. **Isolated mode & middleware parity.** All five subagents `mode="isolated"` (`mode="fork"` rejected) and each explicitly binds ProvenanceMiddleware + AequitasGateMiddleware.
@@ -359,14 +359,14 @@ All artifacts produced or touched by Deep Agents MUST pass `tools/aequitas_gate_
 6. **Subagent report quarantine.** Every `task` ToolMessage enters as GENERATED_ANALYSIS; a missing `{source_id, source_locator, retrieval_timestamp}` or any of the six interdiction triggers routes to `data/quarantine.json` and blocks parent consumption.
 7. **Filesystem & tool containment.** `delete` excluded from all subagents; `execute` absent except sandboxed gate (linter) and graph (read-only query); FilesystemPermission policies end in a catch-all deny; `/memories/AGENTS.md` write-denied; PolicyWrapper guards backend writes.
 8. **HITL interrupts & recovery.** Checkpointer attached; Gates D2 and E3 trigger HumanInTheLoopMiddleware interrupts and PatchToolCallsMiddleware cleanly repairs rejected calls.
-9. **Deterministic Spatial SVG.** Graph + Neo4jContextMiddleware emit identical SVG bytes for identical repository/graph state (`navigation_suitability=0`, no timestamps), and the Phase 4 Neo4j migration remains unbuilt unless the Human Supervisor explicitly requests it.
+9. **Deterministic Spatial SVG.** Graph + Neo4jContextMiddleware emit identical SVG bytes for identical repository/graph state (`navigation_suitability=0`, no timestamps), and the Phase 4 Neo4j migration is built (app repo commit c74c64b, 2026-11-28; the Human Supervisor requested it).
 10. **Provenance-preserving compaction.** TodoListMiddleware explicitly passed if planning is enabled (>=0.7.0), and SummarizationMiddleware preserves `provenance_records` in MuseAgentState across thread compactions.
 
 ---
 
 ## Sources and provenance
 
-Every claim in this document traces to a source in the registry at the top (Document control / Sources). Each entry carries a `source_id`, a stable `source_locator`, a UTC `retrieval_timestamp`, a human-reviewed flag, and an epistemic tag. All entries are human-reviewed: no, and their claims are SOURCE_REPORTED. The deepagents pin candidate (`87f6080d9f3375e0b41aa07a71ce0a8f1027dd9a`) was verified to exist at build time via the authenticated GitHub connector (`get_file_contents` at that ref returned the README blob `22c546cffc2365f7c97c2781aadb1b74eb28d2c3`); the unauthenticated TOOL-GH-01 path was rate-limited on the shared egress IP at build time, so the pin candidate MUST be re-verified via TOOL-GH-01 before the harness is installed. The Qwen pin candidate (`a09a35458c702b33eeacc393d103063234e8bc28`) was re-verified against the Hugging Face API at build time. The 39 file paths and sizes in §7 were verified against the live GitHub API tree @ `01d10f8` at build time. The 18 gate IDs and predicates in §8.1 were read from `tools/aequitas_gate_linter.py` at build time. No commit SHA in this document was invented. The Neo4j Cypher migration remains unbuilt (Phase 4, only if the Human Supervisor asks); this document specifies the graph schema and the SVG context mechanism only. This document was written directly as the runtime operating spec; no model call was used to produce it.
+Every claim in this document traces to a source in the registry at the top (Document control / Sources). Each entry carries a `source_id`, a stable `source_locator`, a UTC `retrieval_timestamp`, a human-reviewed flag, and an epistemic tag. All entries are human-reviewed: no, and their claims are SOURCE_REPORTED. The deepagents pin candidate is now `bbda2294c784600b507551eb7858d42de44b75d8` (the 0.7.42 release commit; CANDIDATE — it MUST be re-verified via TOOL-GH-01 before the harness is installed). The superseded 0.7.41 pin candidate (`87f6080d9f3375e0b41aa07a71ce0a8f1027dd9a`) was verified to exist at build time via the authenticated GitHub connector (`get_file_contents` at that ref returned the README blob `22c546cffc2365f7c97c2781aadb1b74eb28d2c3`); the unauthenticated TOOL-GH-01 path was rate-limited on the shared egress IP at build time. The Qwen pin candidate (`a09a35458c702b33eeacc393d103063234e8bc28`) was re-verified against the Hugging Face API at build time. The 39 file paths and sizes in §7 were verified against the live GitHub API tree @ `01d10f8` at build time. The 18 gate IDs and predicates in §8.1 were read from `tools/aequitas_gate_linter.py` at build time. No commit SHA in this document was invented. The Neo4j Cypher migration is built (Phase 4; app repo commit c74c64b, 2026-11-28). This document was written directly as the runtime operating spec; no model call was used to produce it.
 
 ### Entity index
 
@@ -379,7 +379,7 @@ Every claim in this document traces to a source in the registry at the top (Docu
 - LIBERTAS // VERITAS // AEQUITAS
 - Jesse Marshall (Human Supervisor)
 - Unmanned_News
-- Neo4j — the repository-map graph (Phase 4 migration, unbuilt)
+- Neo4j — the repository-map graph (Phase 4 migration, built @ c74c64b, 2026-11-28)
 - Qwen/Qwen2.5-7B-Instruct — default runtime model (open weights, Apache 2.0)
 - Hugging Face
 - TOOL-GH-01 — commit-anchor verifier
@@ -400,4 +400,4 @@ Every claim in this document traces to a source in the registry at the top (Docu
 
 ### Rendering notes
 
-Source: the LangChain Deep Agents repository and documentation as read 2026-11-26, the Gemini 4 Hydrogen design of 2026-11-28, and the MuseIntelligence ICD203 app spec of 2026-11-25. The Deep Agents material in this document is a paraphrase of the repository and documentation (GENERATED_ANALYSIS), not their verbatim wording; every Deep Agents claim is SOURCE_REPORTED, never VERIFIED_FACT. The `deepagents` HEAD commit recorded here was observed at retrieval and must be re-verified at build time through TOOL-GH-01 before the harness is installed. The Neo4j Cypher migration remains unbuilt (Phase 4, only if the Human Supervisor asks); this document specifies the graph schema and the SVG context mechanism only.
+Source: the LangChain Deep Agents repository and documentation as read 2026-11-26, the Gemini 4 Hydrogen design of 2026-11-28, and the MuseIntelligence ICD203 app spec of 2026-11-25. The Deep Agents material in this document is a paraphrase of the repository and documentation (GENERATED_ANALYSIS), not their verbatim wording; every Deep Agents claim is SOURCE_REPORTED, never VERIFIED_FACT. The `deepagents` HEAD commit recorded here was observed at retrieval and must be re-verified at build time through TOOL-GH-01 before the harness is installed. The Neo4j Cypher migration is built (Phase 4; app repo commit c74c64b, 2026-11-28).

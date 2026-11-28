@@ -48,7 +48,7 @@ approval as Human Supervisor (see "How to run" below).
 | `Claim` | `id` (unique), `text`, `epistemic_tag` | 6 | governed claims (see below) |
 | `Source` | `source_id` (unique), `source_locator`, `retrieval_timestamp` | 5 | provenance records |
 | `Gate` | `id`, `name`, `status` (`PASS`/`FAIL`/`MANUAL`) | 18 | AGENTS.md §13; agents.md §8.1 |
-| `Tool` | `id`, `name`, `kind`, `graph_mutation_authorized`, `human_review_required` | 6 | ICD203 app spec §7 (TOOL-*-01) |
+| `Tool` | `id` (unique), `name`, `role` | 6 | ICD203 app spec §7 (TOOL-*-01); Cypher §6 sets only `name`/`role` — `kind`, `graph_mutation_authorized`, `human_review_required` are registry-level attributes (agents/registry.yaml), not Cypher properties |
 
 Constraints (created first): unique constraints on `File.path`,
 `Source.source_id`, `Repository.name`, `Module.key`, `Tool.id`,
@@ -92,7 +92,7 @@ does not perform it.
 | source_id | Locator | Retrieved |
 | --- | --- | --- |
 | `SRC-APP-REPO-9A62A86` | https://github.com/jessrsd2025-svg/museintelligence-app @ 9a62a86 | 2026-11-28T16:00:00Z |
-| `SRC-APP-AGENTS-2026-11-25` | agents.md @ 01d10f8 (203,998 bytes) — human-reviewed: no | 2026-11-25T00:00:00Z |
+| `SRC-APP-AGENTS-2026-11-25` | AGENTS.md @ 01d10f8 (203,998 bytes) — human-reviewed: no | 2026-11-25T00:00:00Z |
 | `SRC-APP-SPEC-2026-11-25` | data/renderings/museintelligence-icd203-gemini-spec.md @ 01d10f8 (15,200 bytes) — human-reviewed: no | 2026-11-25T00:00:00Z |
 | `SRC-LANGCHAIN-2026-11-26` | langchain_deep_agents_subagents.md (15 sections) | 2026-11-26T00:00:00Z |
 | `SRC-QWEN-HF-2026-11-27` | Qwen/Qwen2.5-7B-Instruct, Hugging Face API, main revision a09a35458c… | 2026-11-27T00:00:00Z |

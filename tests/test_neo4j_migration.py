@@ -39,6 +39,57 @@ def load_module(name, path):
     return module
 
 
+class MockNode:
+    """Mimics neo4j.graph.Node (no neo4j package required).
+
+    Real driver Nodes expose ``.element_id`` (Neo4j 5+) / ``.id``,
+    ``.labels`` (an iterable of label strings), and dict-like property
+    access (``dict(node)`` / ``._properties``). ``element_id`` may be
+    None on an old-style node, in which case ``.id`` is the identifier.
+    """
+
+    def __init__(self, element_id, id_, labels, properties):
+        self.element_id = element_id
+        self.id = id_
+        self.labels = frozenset(labels)
+        self._properties = dict(properties)
+
+    def __getitem__(self, key):
+        return self._properties[key]
+
+    def keys(self):
+        return self._properties.keys()
+
+    def __iter__(self):
+        return iter(self._properties)
+
+
+class MockRelationship:
+    """Mimics neo4j.graph.Relationship (no neo4j package required).
+
+    Real driver Relationships expose ``.type``, ``.element_id`` / ``.id``,
+    ``.start_node`` / ``.end_node`` (Node objects), and dict-like
+    properties.
+    """
+
+    def __init__(self, element_id, id_, type_, start_node, end_node, properties=None):
+        self.element_id = element_id
+        self.id = id_
+        self.type = type_
+        self.start_node = start_node
+        self.end_node = end_node
+        self._properties = dict(properties or {})
+
+    def __getitem__(self, key):
+        return self._properties[key]
+
+    def keys(self):
+        return self._properties.keys()
+
+    def __iter__(self):
+        return iter(self._properties)
+
+
 class CypherFileTests(unittest.TestCase):
     """(a)-(c): the Cypher migration file itself."""
 
@@ -186,6 +237,30 @@ class QueryModuleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.query_mod.validate_read_only("CALL { MATCH (n) RETURN n } RETURN n")
 
+    def test_rejects_call_subquery_hidden_by_comment(self):
+        """A /* */ block comment or // line comment between CALL and "{"
+        does not hide a subquery (Gemini dry-run advisory)."""
+        with self.assertRaises(ValueError):
+            self.query_mod.validate_read_only(
+                "CALL /* hidden */ { MATCH (n) RETURN n } RETURN n"
+            )
+        with self.assertRaises(ValueError):
+            self.query_mod.validate_read_only(
+                "CALL // hidden\n { MATCH (n) RETURN n } RETURN n"
+            )
+
+    def test_rejects_load_csv(self):
+        """LOAD CSV is rejected (it can write via APOC/load procedures
+        in some framings) — case-insensitive, whole phrase."""
+        for query in (
+            "LOAD CSV FROM 'file:///x.csv' AS row RETURN row",
+            "load csv from 'file:///x.csv' as row return row",
+            "LOAD  CSV  WITH HEADERS FROM 'file:///x.csv' AS row RETURN row",
+        ):
+            with self.subTest(query=query):
+                with self.assertRaises(ValueError):
+                    self.query_mod.validate_read_only(query)
+
     def test_rejects_empty_query(self):
         """(f) An empty query is rejected."""
         with self.assertRaises(ValueError):
@@ -200,8 +275,14 @@ class QueryModuleTests(unittest.TestCase):
 
     def test_allows_property_names_containing_keywords(self):
         """Whole-word matching: a property named e.g. created_at does not
-        trip the CREATE check."""
+        trip the CREATE check; a property named load_csv does not trip
+        the LOAD CSV check (the phrase needs LOAD followed by CSV)."""
         query = "MATCH (f:File) WHERE f.created_at > 0 RETURN f"
+        self.assertEqual(self.query_mod.validate_read_only(query), query)
+        query = "MATCH (f:File) WHERE f.load_csv > 0 RETURN f"
+        self.assertEqual(self.query_mod.validate_read_only(query), query)
+        # A bare read procedure call is still allowed.
+        query = "CALL db.labels() YIELD label RETURN label"
         self.assertEqual(self.query_mod.validate_read_only(query), query)
 
     def test_query_subgraph_with_mock_driver(self):
@@ -281,6 +362,139 @@ class QueryModuleTests(unittest.TestCase):
             self.query_mod.query_subgraph(
                 ExplodingDriver(), "MATCH (n) DETACH DELETE n"
             )
+
+
+class QueryModuleDriverObjectTests(unittest.TestCase):
+    """Live-driver objects (neo4j.graph.Node / Relationship).
+
+    The dry-run blocker (Gemini 2026-11-28): _record_to_node /
+    _record_to_edge only parsed dicts, so a live driver returning Node /
+    Relationship objects silently produced ([], [], empty SVG). These
+    tests use MockNode / MockRelationship (plain classes, no neo4j
+    package) and FAIL on the pre-fix code (see the old-code proof in the
+    fix report). The dict path from QueryModuleTests is unchanged.
+    """
+
+    def setUp(self):
+        self.query_mod = load_module("neo4j_query", QUERY_PATH)
+
+    def test_record_to_node_from_driver_object(self):
+        """A Node-like object yields the same node dict as the dict path."""
+        node = MockNode("4:abc:1", 1, ["Module"], {"name": "root"})
+        result = self.query_mod._record_to_node(node)
+        self.assertEqual(result, {
+            "id": "4:abc:1",
+            "labels": ["Module"],
+            "properties": {"name": "root"},
+        })
+
+    def test_record_to_node_falls_back_to_id(self):
+        """A Node-like object without element_id falls back to .id."""
+        node = MockNode(None, 7, ["File"], {"path": "x.md"})
+        result = self.query_mod._record_to_node(node)
+        self.assertEqual(result["id"], "7")
+        self.assertEqual(result["labels"], ["File"])
+        self.assertEqual(result["properties"], {"path": "x.md"})
+
+    def test_record_to_node_sorts_labels(self):
+        """Labels from a Node-like object are sorted (deterministic)."""
+        node = MockNode("4:abc:9", 9, ["Zeta", "Alpha"], {})
+        result = self.query_mod._record_to_node(node)
+        self.assertEqual(result["labels"], ["Alpha", "Zeta"])
+
+    def test_record_to_edge_from_driver_object(self):
+        """A Relationship-like object yields the same edge dict as the
+        dict path, with start/end resolved to element_ids."""
+        m1 = MockNode("4:abc:1", 1, ["Module"], {"name": "root"})
+        f1 = MockNode("4:abc:2", 2, ["File"], {"path": "AGENTS.md"})
+        rel = MockRelationship("5:abc:10", 10, "CONTAINS", m1, f1)
+        result = self.query_mod._record_to_edge(rel)
+        self.assertEqual(result, {
+            "type": "CONTAINS",
+            "id": "5:abc:10",
+            "start": "4:abc:1",
+            "end": "4:abc:2",
+        })
+
+    def test_node_is_not_edge_and_edge_is_not_node(self):
+        """A Relationship is not parsed as a node; a Node is not parsed
+        as an edge (no cross-contamination)."""
+        m1 = MockNode("4:abc:1", 1, ["Module"], {})
+        f1 = MockNode("4:abc:2", 2, ["File"], {})
+        rel = MockRelationship("5:abc:10", 10, "CONTAINS", m1, f1)
+        self.assertIsNone(self.query_mod._record_to_node(rel))
+        self.assertIsNone(self.query_mod._record_to_edge(m1))
+        self.assertIsNone(self.query_mod._record_to_node("plain string"))
+        self.assertIsNone(self.query_mod._record_to_edge(42))
+
+    def test_query_subgraph_with_driver_objects(self):
+        """query_subgraph with a mock driver returning Node/Relationship
+        objects (not dicts) returns non-empty nodes/edges + a
+        deterministic SVG — the live-driver path the old code emptied."""
+        m1 = MockNode("4:abc:1", 1, ["Module"], {"name": "root"})
+        f1 = MockNode("4:abc:2", 2, ["File"], {"path": "AGENTS.md"})
+        f2 = MockNode("4:abc:3", 3, ["File"], {"path": "README.md"})
+        rows = [
+            {"node": m1, "rel": MockRelationship("5:abc:10", 10, "CONTAINS", m1, f1)},
+            {"node": m1, "rel": MockRelationship("5:abc:11", 11, "CONTAINS", m1, f2)},
+            {"node": f1},
+            {"node": f2},
+        ]
+
+        class FakeResult:
+            def __init__(self, rows):
+                self._rows = rows
+
+            def __iter__(self):
+                return iter(self._rows)
+
+        class FakeSession:
+            def __init__(self, driver):
+                self.driver = driver
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def run(self, query, params=None):
+                self.driver.ran.append((query, params))
+                return FakeResult(rows)
+
+        class FakeDriver:
+            def __init__(self):
+                self.ran = []
+                self.session_kwargs = None
+
+            def session(self, **kwargs):
+                self.session_kwargs = kwargs
+                return FakeSession(self)
+
+        driver = FakeDriver()
+        nodes, edges, svg = self.query_mod.query_subgraph(
+            driver,
+            "MATCH (m:Module)-[r:CONTAINS]->(f:File) RETURN m AS node, r AS rel, f AS node",
+        )
+        self.assertEqual(driver.session_kwargs.get("default_access_mode"), "READ")
+        # Non-empty: the old dict-only code returned ([], [], empty SVG).
+        self.assertEqual(
+            [n["id"] for n in nodes], ["4:abc:1", "4:abc:2", "4:abc:3"]
+        )
+        self.assertEqual(len(edges), 2)
+        self.assertTrue(all(e["type"] == "CONTAINS" for e in edges))
+        self.assertEqual(
+            sorted((e["start"], e["end"]) for e in edges),
+            [("4:abc:1", "4:abc:2"), ("4:abc:1", "4:abc:3")],
+        )
+        self.assertIn("<svg", svg)
+        self.assertIn('navigation_suitability="0"', svg)
+        # Node labels render (first label: "Module" / "File" — _node_label
+        # prefers the label over the path property).
+        self.assertIn("Module", svg)
+        self.assertIn("File", svg)
+        svg2 = self.query_mod.render_svg(nodes, edges)
+        self.assertEqual(svg, svg2)
 
 
 if __name__ == "__main__":
