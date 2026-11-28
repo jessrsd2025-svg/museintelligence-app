@@ -1,0 +1,86 @@
+# agents/contracts/graph.yaml — Binding task contract: graph (Orient)
+#
+# Registry: agents/registry.yaml (MUSE-ICD203-DEEPAGENTS-REGISTRY v1.0).
+# Source: agents.md §2.5 (Tier 4 runtime spec, @ 7855740).
+# Epistemic status: SOURCE_REPORTED / GENERATED_ANALYSIS until Gate E3.
+# A subagent's output is GENERATED_ANALYSIS until it passes the AEQUITAS gates.
+
+name: graph
+ooda_stage: Orient
+context_mode: isolated
+registry: MUSE-ICD203-DEEPAGENTS-REGISTRY
+registry_version: "1.0"
+
+purpose: "Spatial-mode context (navigation_suitability=0) by querying the repository/Neo4j map and rendering a deterministic SVG subgraph plus a structured node/edge list (Repository, Module, File, Claim, Source, Gate, Tool; edges CONTAINS, DEPENDS_ON, PROVENANCE, GATED_BY, USES)."
+
+inputs:
+  - name: target_scope
+    required: true
+    description: "File paths, claim IDs, or module names."
+  - name: graph_snapshot_hash
+    required: false
+    description: "Current graph snapshot hash."
+
+outputs:
+  response_format: GraphContextReport
+  fields:
+    - navigation_suitability
+    - nodes
+    - edges
+    - deterministic_svg
+    - svg_sha256
+    - phase4_neo4j_status
+  navigation_suitability: 0
+  phase4_neo4j_status: UNBUILT
+  note: "Phase 4 Neo4j migration remains UNBUILT until the Human Supervisor authorises it (AGENTS.md §17). The report itself is GENERATED_ANALYSIS until gated."
+
+tools:
+  filesystem:
+    - read_file
+    - ls
+    - glob
+  custom:
+    - execute_readonly_graph
+  custom_note: "Restricted execute wrapper (read-only graph query / local static repo-map builder only). NO write Cypher CREATE, MERGE, SET, DELETE, REMOVE, DROP."
+  prohibited_tools:
+    - write_file
+    - edit_file
+    - delete
+    - execute
+
+permissions:
+  allow:
+    - operations: [read]
+      paths: [/docs/**, /data/registry.json, /data/envelopes/**, /museintelligence/**]
+  deny:
+    - operations: [read, write]
+      paths: [/**]
+      note: "Catch-all deny."
+
+read_paths:
+  - /docs/**
+  - /data/registry.json
+  - /data/envelopes/**
+  - /museintelligence/**
+write_paths: []
+
+middleware:
+  - ProvenanceMiddleware
+  - AequitasGateMiddleware
+  - Neo4jContextMiddleware
+middleware_note: "Isolated subagent specs do NOT inherit the parent middleware list. This contract explicitly binds all three (graph is the orienting subagent, so Neo4jContextMiddleware is included)."
+
+may_never:
+  - execute_neo4j_write_or_migration
+  - create_CAUSAL_edges
+  - merge_nodes_across_source_types
+  - write_files
+  - emit_nondeterministic_svg
+
+specialist_responsibilities:
+  - graph_context_reader
+
+deliverable: GraphContextReport
+human_supervisor_gates:
+  - D2
+  - E3

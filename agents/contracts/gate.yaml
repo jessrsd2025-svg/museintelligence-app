@@ -1,0 +1,91 @@
+# agents/contracts/gate.yaml — Binding task contract: gate (Decide)
+#
+# Registry: agents/registry.yaml (MUSE-ICD203-DEEPAGENTS-REGISTRY v1.0).
+# Source: agents.md §2.6 (Tier 4 runtime spec, @ 7855740).
+# Epistemic status: SOURCE_REPORTED / GENERATED_ANALYSIS until Gate E3.
+# A subagent's output is GENERATED_ANALYSIS until it passes the AEQUITAS gates.
+
+name: gate
+ooda_stage: Decide
+context_mode: isolated
+registry: MUSE-ICD203-DEEPAGENTS-REGISTRY
+registry_version: "1.0"
+
+purpose: "Execute deterministic AEQUITAS checks (tools/aequitas_gate_linter.py and the 6 interdiction triggers) against candidate claims/envelopes/artifacts; emit an immutable gate verdict (PASS, FAIL, MANUAL)."
+
+inputs:
+  - name: candidate_artifact_paths
+    required: true
+    description: "Candidate artifact path(s) or structured JSON payload."
+  - name: gate_scope
+    required: false
+    description: "Target gate scope, including D2/E3 manual flags."
+
+outputs:
+  response_format: GateVerdictReport
+  fields:
+    - linter_exit_code
+    - gates_passed
+    - gates_failed
+    - gates_manual
+    - triggered_interdictions
+    - quarantine_required
+    - epistemic_tag
+  epistemic_tag: GENERATED_ANALYSIS
+  note: "gates_manual includes D2 and E3. The verdict itself is GENERATED_ANALYSIS until a human reviews it."
+
+tools:
+  filesystem:
+    - read_file
+    - ls
+    - grep
+  custom:
+    - execute_aequitas_linter
+  custom_note: "Restricted execute, whitelisted solely to `python -m tools.aequitas_gate_linter` / `museintelligence.gates` in read-only sandbox mode."
+  prohibited_tools:
+    - write_file
+    - edit_file
+    - delete
+    - execute
+
+permissions:
+  allow:
+    - operations: [read]
+      paths: [/**]
+  deny:
+    - operations: [read]
+      paths: [/**/.env, /**/credentials*]
+    - operations: [write]
+      paths: [/**]
+      note: "Catch-all write deny. Quarantine writes are executed deterministically by AequitasGateMiddleware / parent quarantine.py, never by this agent directly."
+  note: "Gate's broad /** read access needs an explicit security review and should be narrowed to the smallest necessary allowlist (PC-004, OPEN)."
+
+read_paths:
+  - /**
+read_exclusions:
+  - /**/.env
+  - /**/credentials*
+write_paths: []
+
+middleware:
+  - ProvenanceMiddleware
+  - AequitasGateMiddleware
+middleware_note: "Isolated subagent specs do NOT inherit the parent middleware list. This contract explicitly binds both. The gate agent may execute deterministic validation, but AEQUITAS middleware stays outside its self-certification authority — it cannot waive or self-certify a gate."
+
+may_never:
+  - manual_gate_autopass
+  - gate_waiver
+  - direct_quarantine_mutation
+  - LLM_self_grading
+  - auto_pass_D2_or_E3
+  - self_certify_or_waive_failed_gate
+
+specialist_responsibilities:
+  - provenance_auditor
+  - contradiction_analyst
+  - adversarial_critic
+
+deliverable: GateVerdictReport
+human_supervisor_gates:
+  - D2
+  - E3

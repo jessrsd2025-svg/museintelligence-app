@@ -1,0 +1,85 @@
+# agents/contracts/render.yaml — Binding task contract: render (Act)
+#
+# Registry: agents/registry.yaml (MUSE-ICD203-DEEPAGENTS-REGISTRY v1.0).
+# Source: agents.md §2.7 (Tier 4 runtime spec, @ 7855740).
+# Epistemic status: SOURCE_REPORTED / GENERATED_ANALYSIS until Gate E3.
+# A subagent's output is GENERATED_ANALYSIS until it passes the AEQUITAS gates.
+
+name: render
+ooda_stage: Act
+context_mode: isolated
+registry: MUSE-ICD203-DEEPAGENTS-REGISTRY
+registry_version: "1.0"
+
+purpose: "Render markdown briefings, wiki pages, and quarantine views solely from already-gated claims (PASS plus human sign-off where required), preserving ICD203 canonical format and inline source citations."
+
+inputs:
+  - name: gated_claim_ids
+    required: true
+    description: "Gated envelope/claim IDs, each verified to carry passing gate status and provenance hash."
+  - name: target_template
+    required: false
+    description: "Target template / output path."
+
+outputs:
+  response_format: RenderReport
+  fields:
+    - output_path
+    - output_sha256
+    - source_ids_cited
+    - epistemic_tags_used
+    - quarantined_omitted
+  note: "The report itself is GENERATED_ANALYSIS until gated. Rendered claims stay SOURCE_REPORTED / GENERATED_ANALYSIS until Gate E3."
+
+tools:
+  filesystem:
+    - read_file
+    - write_file
+    - edit_file
+    - ls
+  custom: []
+  prohibited_tools:
+    - delete
+    - execute
+
+permissions:
+  allow:
+    - operations: [read]
+      paths: [/data/envelopes/**, /data/registry.json, /data/quarantine.json, /templates/**]
+    - operations: [write]
+      paths: [/data/renderings/**, /wiki/**]
+      note: "Paired with interrupt_on / mode=interrupt before final publish."
+  deny:
+    - operations: [read, write]
+      paths: [/**]
+      note: "Catch-all deny."
+
+read_paths:
+  - /data/envelopes/**
+  - /data/registry.json
+  - /data/quarantine.json
+  - /templates/**
+write_paths:
+  - /data/renderings/**
+  - /wiki/**
+
+middleware:
+  - ProvenanceMiddleware
+  - AequitasGateMiddleware
+middleware_note: "Isolated subagent specs do NOT inherit the parent middleware list. This contract explicitly binds both. Neo4jContextMiddleware is omitted (non-orienting subagent)."
+
+may_never:
+  - ungated_claim_rendering
+  - VERIFIED_FACT_assignment
+  - git_publish
+  - wordpress_publish
+  - graph_mutation
+  - render_ungated_or_quarantined_claims
+
+specialist_responsibilities: []
+note: "The original six-agent proposal (ChatGPT's Governance Reconciliation Plan) had NO direct render (Act) specialist — rendering stayed a parent-gated Act contract. PC-006 is RESOLVED (five canonical agents confirmed), so render remains the Act contract in the five-agent registry and no separate render specialist is created."
+
+deliverable: RenderReport
+human_supervisor_gates:
+  - D2
+  - E3

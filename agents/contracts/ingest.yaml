@@ -1,0 +1,91 @@
+# agents/contracts/ingest.yaml — Binding task contract: ingest (Observe)
+#
+# Registry: agents/registry.yaml (MUSE-ICD203-DEEPAGENTS-REGISTRY v1.0).
+# Source: agents.md §2.3 (Tier 4 runtime spec, @ 7855740).
+# Epistemic status: SOURCE_REPORTED / GENERATED_ANALYSIS until Gate E3.
+# A subagent's output is GENERATED_ANALYSIS until it passes the AEQUITAS gates.
+
+name: ingest
+ooda_stage: Observe
+context_mode: isolated
+registry: MUSE-ICD203-DEEPAGENTS-REGISTRY
+registry_version: "1.0"
+
+purpose: "Ingest raw source documents (.md, .txt, .json; reject .pdf until Phase 3), extract source metadata, canonicalise payloads (RFC 8785 + SHA-256), register provenance."
+
+inputs:
+  - name: source_locator
+    required: true
+    description: "Path under /data/documents/ or a verified GitHub commit URI."
+  - name: source_type
+    required: true
+    description: "Document type (.md, .txt, .json)."
+  - name: commit_sha
+    required: false
+    description: "40-hex commit SHA, when the source is a GitHub object (TOOL-GH-01)."
+
+outputs:
+  response_format: IngestReport
+  fields:
+    - source_id
+    - source_locator
+    - retrieval_timestamp
+    - rfc8785_sha256
+    - epistemic_tag
+    - claims
+    - quarantine_triggers
+  epistemic_tag: SOURCE_REPORTED
+  note: "Claims are split by source type. The report itself is GENERATED_ANALYSIS until gated."
+
+tools:
+  filesystem:
+    - read_file
+    - ls
+    - glob
+    - grep
+  custom:
+    - TOOL-OSINT-DOC-01
+    - TOOL-GH-01
+  prohibited_tools:
+    - write_file
+    - edit_file
+    - delete
+    - execute
+
+permissions:
+  allow:
+    - operations: [read]
+      paths: [/data/documents/**, /templates/**, /examples/**]
+  deny:
+    - operations: [read, write]
+      paths: [/**]
+      note: "Catch-all deny (FilesystemPermission is first-match-wins with a permissive default — every policy MUST end with an explicit catch-all deny)."
+
+read_paths:
+  - /data/documents/**
+  - /examples/**
+  - /templates/**
+write_paths: []
+
+middleware:
+  - ProvenanceMiddleware
+  - AequitasGateMiddleware
+middleware_note: "Isolated subagent specs do NOT inherit the parent middleware list. This contract explicitly binds both. Neo4jContextMiddleware is omitted (non-orienting subagent)."
+
+may_never:
+  - write_to_registry
+  - write_to_envelopes
+  - write_to_wiki
+  - write_to_neo4j
+  - accept_floating_branch_or_tag
+  - ingest_pdf_silently
+  - merge_claims_across_source_types
+  - assign_VERIFIED_FACT
+
+specialist_responsibilities:
+  - primary_source_researcher
+
+deliverable: IngestReport
+human_supervisor_gates:
+  - D2
+  - E3

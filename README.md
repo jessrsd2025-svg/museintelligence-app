@@ -102,21 +102,39 @@ Maps in `docs/`:
 
 The road map is the time-ordered view of the repository and its MCP
 access path, built from [agents.md](agents.md) — the Tier 4 runtime
-spec for LangChain Deep Agents (five subagents, three middleware, the
-39-file mapping @ `01d10f8`). It runs four phases: P1 Built
-(2026-11-25, DONE), P2 Publish (Nov–Dec 2026, NOW), P3 Model &
-Ingestion (Jan 2027, PLANNED), P4 Graph / Neo4j (on human ask only),
-across three lanes (repo & milestones, Deep Agents & middleware, MCP
-access & quarantine), with the GCP §17 / Workspace compliance markers
-(2027-01-01, 2027-02-01, 2027-04-01).
+spec for LangChain Deep Agents — and ChatGPT's Governance
+Reconciliation Plan, as reconciled by the Human Supervisor. It runs
+the four-phase reconciliation spine: P1 Governance reconciliation
+(NOW, priority 1 — freeze the ICD-203 baseline, reconcile the
+five-agent registry, resolve PC-001, human sign-off), P2 Runtime
+hardening (pin Deep Agents 0.7.42 — candidate bbda2294, re-verify
+via TOOL-GH-01 — explicit middleware, isolated execution, remove
+destructive capabilities), P3 AEQUITAS integration (provenance
+validation, all six interdictions, quarantine routing, read-only
+Neo4j, Chainlink observation), P4 Acceptance and deployment
+(security/governance tests, human-approved production-readiness
+decision). Across three lanes (repo & milestones, the five-agent
+registry & middleware, MCP access & quarantine), with a
+governance/conflict zone for the Policy Conflict Register (PC-001
+through PC-009; PC-001 approved fail-closed, PC-003 and PC-006
+resolved), the three control planes, and the five invariants. All 39
+files @ `01d10f8` are named explicitly. The GCP §17 / Workspace
+compliance markers are 2027-01-01, 2027-02-01, and 2027-04-01.
 
 ![MuseIntelligence — Repository MCP Road Map](docs/repository-mcp-roadmap.svg)
 
-The road map above is the first version. A revision incorporating
-ChatGPT's Governance Reconciliation Plan — the six-agent registry,
-PC-001 fail-closed, the Policy Conflict Register, and the four-phase
-reconciliation spine — is being designed in Google AI Studio and will
-replace this file when it is built.
+The road map above is the revised version, designed by Gemini 4
+Hydrogen in Google AI Studio from [agents.md](agents.md) and
+ChatGPT's Governance Reconciliation Plan, then reconciled to the
+Human Supervisor's decisions: the canonical registry is FIVE
+executable subagents (ingest, research, graph, gate, render) — the
+six specialist roles (primary_source_researcher, graph_context_reader,
+chainlink_observer, provenance_auditor, contradiction_analyst,
+adversarial_critic) are responsibility mappings within those five
+contracts — and PC-001 is APPROVED fail-closed (PC-006 resolved to
+five agents). It replaces the first version (four delivery phases:
+Built / Publish / Model & Ingestion / Graph-Neo4j; 32 of 39 files
+named), which is preserved in the repository history.
 
 ## Web UI
 
@@ -167,7 +185,12 @@ data/                  registry.json, quarantine.json, documents/,
 docs/                  repository MCP maps (SVG), the MCP road map
                        (SVG), the Gemini architecture review, the
                        LangChain Deep Agents proposal, the arXiv
-                       papers, the blog scrape
+                       papers, the blog scrape, the governance
+                       reconciliation and acceptance report
+governance/            PC-001 fail-closed amendment and the Policy
+                       Conflict Register (PC-001–PC-009)
+agents/                the five-agent registry (registry.yaml) and
+                       per-agent task contracts (contracts/)
 wiki/                  the reading-room index (index.md)
 examples/              a valid market-sentiment envelope
 tests/                 stdlib unittest suite

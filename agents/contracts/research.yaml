@@ -1,0 +1,100 @@
+# agents/contracts/research.yaml — Binding task contract: research (Observe)
+#
+# Registry: agents/registry.yaml (MUSE-ICD203-DEEPAGENTS-REGISTRY v1.0).
+# Source: agents.md §2.4 (Tier 4 runtime spec, @ 7855740).
+# Epistemic status: SOURCE_REPORTED / GENERATED_ANALYSIS until Gate E3.
+# A subagent's output is GENERATED_ANALYSIS until it passes the AEQUITAS gates.
+
+name: research
+ooda_stage: Observe
+context_mode: isolated
+registry: MUSE-ICD203-DEEPAGENTS-REGISTRY
+registry_version: "1.0"
+
+purpose: "Scoped GitHub and OSINT research, verify external code/weight anchors via TOOL-GH-01, capture market signals via TOOL-MKT-01, emit sourced notes."
+
+inputs:
+  - name: research_question
+    required: true
+    description: "The scoped research question."
+  - name: allowed_scope
+    required: true
+    description: "Allowed domain / repository scope."
+  - name: pin_ref
+    required: false
+    description: "Optional ref for TOOL-GH-01 pinning (resolved to a 40-hex SHA)."
+
+outputs:
+  response_format: ResearchReport
+  fields:
+    - findings
+    - pinned_commits
+    - sentiment_envelopes
+  finding_fields:
+    - source_id
+    - source_locator
+    - retrieval_timestamp
+    - epistemic_tag
+  sentiment_envelope_rules:
+    epistemic_tag: SENTIMENT_ONLY
+    confidence_weight: 0.0
+    graph_mutation_authorized: false
+    human_review_required: true
+  note: "Each finding is tagged SOURCE_REPORTED or GENERATED_ANALYSIS. The report itself is GENERATED_ANALYSIS until gated."
+
+tools:
+  filesystem:
+    - read_file
+    - write_file
+    - ls
+    - grep
+  custom:
+    - TOOL-GH-01
+    - TOOL-MKT-01
+  optional_custom:
+    - TOOL-GEO-01
+    - TOOL-CHAIN-01
+    - TOOL-SENSOR-01
+  prohibited_tools:
+    - edit_file
+    - delete
+    - execute
+
+permissions:
+  allow:
+    - operations: [read]
+      paths: [/data/documents/**, /wiki/**]
+    - operations: [write]
+      paths: [/data/documents/notes/**]
+      note: "write_file create-only on new note files; edit_file and delete excluded."
+  deny:
+    - operations: [read, write]
+      paths: [/**]
+      note: "Catch-all deny."
+
+read_paths:
+  - /data/documents/**
+  - /wiki/**
+write_paths:
+  - /data/documents/notes/**
+
+middleware:
+  - ProvenanceMiddleware
+  - AequitasGateMiddleware
+middleware_note: "Isolated subagent specs do NOT inherit the parent middleware list. This contract explicitly binds both. Neo4jContextMiddleware is omitted (non-orienting subagent)."
+
+may_never:
+  - treat_market_signal_as_event_evidence
+  - authorise_graph_mutation
+  - fetch_by_branch_or_tag
+  - overwrite_existing_source_documents
+  - assign_VERIFIED_FACT
+
+specialist_responsibilities:
+  - chainlink_observer
+  - contradiction_analyst
+
+deliverable: ResearchReport
+human_supervisor_gates:
+  - D2
+  - E3
