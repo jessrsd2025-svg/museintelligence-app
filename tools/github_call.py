@@ -88,10 +88,19 @@ def _check_repo(repo: str) -> None:
 
 def pin_commit_sha(repo: str, ref: str) -> str:
     """Resolve a ref (tag or commit SHA) to its 40-hex commit SHA via
-    the public GitHub API. Returns the pinned SHA."""
+    the public GitHub API. Returns the pinned SHA.
+
+    Branch names (main, master, HEAD) are refused before any network
+    call: a branch ref would silently resolve to the branch HEAD, so
+    the "pin" would not be a pin at all. Use a tag or a 40-hex SHA.
+    """
     _check_repo(repo)
     if not isinstance(ref, str) or not ref.strip():
         raise ValueError("ref must be a non-empty string")
+    if ref.strip().lower() in BRANCH_REFS:
+        raise ValueError(
+            f"refusing branch ref {ref!r}: branch names are not anchors; "
+            "use a tag or a 40-hex commit SHA")
     url = (f"{API_BASE}/repos/{repo}/commits/"
            f"{urllib.parse.quote(ref, safe='')}")
     try:

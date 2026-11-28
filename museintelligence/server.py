@@ -53,6 +53,10 @@ NAV = [("/", "Dashboard"), ("/documents", "Documents"),
        ("/quarantine", "Quarantine"), ("/gates", "Gates"),
        ("/market", "Sentiment"), ("/github", "GitHub")]
 
+# Largest request body accepted by do_POST (a market envelope is a
+# small JSON document; anything larger is rejected, not read).
+_MAX_POST_BODY = 1_048_576
+
 
 def _esc(value) -> str:
     return html.escape(str(value), quote=True)
@@ -122,12 +126,34 @@ def _md_to_html(text: str) -> str:
     return "\n".join(out)
 
 
+def _safe_href(url: str) -> str | None:
+    """Return ``url`` only when it is safe as a link target.
+
+    Only http://, https://, and relative URLs are allowed. Any other
+    scheme (javascript:, data:, vbscript:, ...) is refused, so a
+    markdown link in ingested content cannot inject script execution
+    (stored XSS) when the rendering is served.
+    """
+    scheme = urllib.parse.urlparse(url).scheme.lower()
+    if not scheme or scheme in {"http", "https"}:
+        return url
+    return None
+
+
 def _inline(text: str) -> str:
     text = _esc(text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", text)
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
-    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', text)
+
+    def _link(match: re.Match) -> str:
+        label, url = match.group(1), match.group(2)
+        safe = _safe_href(url)
+        if safe is None:
+            return label
+        return f'<a href="{safe}">{label}</a>'
+
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link, text)
     return text
 
 
@@ -139,7 +165,16 @@ class AppContext:
         self.data_dir = self.repo_root / "data"
         self.registry = SourceRegistry(self.data_dir / "registry.json")
         self.quarantine = QuarantineStore(self.data_dir / "quarantine.json")
-        self.config = model_mod.load_config()
+        # Load the model config from the served repo root (config.yaml,
+        # else config.example.yaml), not from the package location, so a
+        # repo_root passed to serve() is actually honoured.
+        config_path = None
+        for _name in ("config.yaml", "config.example.yaml"):
+            _candidate = self.repo_root / _name
+            if _candidate.is_file():
+                config_path = _candidate
+                break
+        self.config = model_mod.load_config(config_path)
         self.backend = model_mod.ModelBackend(self.config)
         self.last_gate_run: gates_mod.GateRun | None = None
 
@@ -288,7 +323,20 @@ class MuseRequestHandler(BaseHTTPRequestHandler):
     def do_POST(self):  # noqa: N802 — BaseHTTPRequestHandler naming
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path.rstrip("/") == "/market/validate":
-            length = int(self.headers.get("Content-Length", "0"))
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                self._send(_page(self.ctx, "Envelope validation",
+                                 "<p class='fail'>Invalid Content-Length."
+                                 "</p>"),
+                           status=400)
+                return
+            if length < 0 or length > _MAX_POST_BODY:
+                self._send(_page(self.ctx, "Envelope validation",
+                                 "<p class='fail'>Request body too large."
+                                 "</p>"),
+                           status=413)
+                return
             fields = urllib.parse.parse_qs(
                 self.rfile.read(length).decode("utf-8", errors="replace"))
             raw = fields.get("envelope", [""])[0]
