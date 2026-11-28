@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+  <defs>
+    <pattern id="grid-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.8" fill="#1E293B"/>
+    </pattern>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#F43F5E"/>
+    </marker>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#0EA5E9"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#A855F7"/>
+    </marker>
+  </defs>
+  <rect id="bg" x="0" y="0" width="1600" height="1080" fill="#0B1120"/>
+  <rect id="grid" x="0" y="0" width="1600" height="1080" fill="url(#grid-dots)"/>
+  <rect id="hdr" x="24" y="16" width="1552" height="68" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text id="hdr-title" x="44" y="44" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">MUSEINTELLIGENCE ICD203 — REPOSITORY &amp; MCP ROAD MAP</text>
+  <text id="hdr-sub" x="44" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="#94A3B8">Time-Ordered Delivery Plan (Phases 1–4) · Deep Agents Subagent &amp; Middleware Layer · External Compliance &amp; Commit-SHA Anchors (Commit 01d10f8)</text>
+  <rect id="hdr-pill" x="1140" y="30" width="416" height="40" rx="6" fill="#1E293B" stroke="#38BDF8"/>
+  <text id="hdr-pill-1" x="1348" y="47" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" fill="#F8FAFC">GOVERNANCE PRECEDENCE: Policy &gt; AGENTS.md &gt; AEQUITAS &gt; Contract &gt; CHAIN &gt; Model</text>
+  <text id="hdr-pill-2" x="1348" y="62" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FACC15">NO 'TRUST THE LLM' · NO VERIFIED_FACT WITHOUT GATE E3 HUMAN SIGN-OFF</text>
+  <line id="spine" x1="140" y1="158" x2="1576" y2="158" stroke="#475569" stroke-width="2"/>
+  <rect id="p1-box" x="140" y="96" width="350" height="46" rx="6" fill="#064E3B" stroke="#10B981"/>
+  <text id="p1-title" x="154" y="115" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">PHASE 1 — BUILT</text>
+  <rect id="p1-badge" x="414" y="103" width="64" height="18" rx="4" fill="#10B981"/>
+  <text id="p1-badge-t" x="446" y="116" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" fill="#052E24">DONE</text>
+  <text id="p1-date" x="154" y="132" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#ECFDF5">2026-11-25 · App v1 + 39 files + 577-post corpus</text>
+  <circle id="p1-dot" cx="315" cy="158" r="6" fill="#10B981"/>
+  <rect id="p2-box" x="502" y="96" width="350" height="46" rx="6" fill="#1E3A8A" stroke="#3B82F6"/>
+  <text id="p2-title" x="516" y="115" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">PHASE 2 — PUBLISH</text>
+  <rect id="p2-badge" x="776" y="103" width="64" height="18" rx="4" fill="#3B82F6"/>
+  <text id="p2-badge-t" x="808" y="116" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" fill="#EFF6FF">NOW</text>
+  <text id="p2-date" x="516" y="132" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#EFF6FF">Nov–Dec 2026 · GitHub push + Spec &amp; Roadmap publish</text>
+  <circle id="p2-dot" cx="677" cy="158" r="6" fill="#3B82F6"/>
+  <rect id="p3-box" x="864" y="96" width="350" height="46" rx="6" fill="#78350F" stroke="#F59E0B"/>
+  <text id="p3-title" x="878" y="115" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">PHASE 3 — MODEL &amp; INGESTION</text>
+  <rect id="p3-badge" x="1124" y="103" width="78" height="18" rx="4" fill="#F59E0B"/>
+  <text id="p3-badge-t" x="1163" y="116" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" fill="#3B1A08">PLANNED</text>
+  <text id="p3-date" x="878" y="132" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#FFFBEB">Jan 2027 · SHA-pinned Qwen + Deep Agents + PDF</text>
+  <circle id="p3-dot" cx="1039" cy="158" r="6" fill="#F59E0B"/>
+  <rect id="p4-box" x="1226" y="96" width="350" height="46" rx="6" fill="#4C1D95" stroke="#A855F7" stroke-dasharray="6,4"/>
+  <text id="p4-title" x="1240" y="115" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">PHASE 4 — GRAPH (NEO4J)</text>
+  <rect id="p4-badge" x="1470" y="103" width="94" height="18" rx="4" fill="#A855F7"/>
+  <text id="p4-badge-t" x="1517" y="116" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">ON ASK ONLY</text>
+  <text id="p4-date" x="1240" y="132" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#F5F3FF">No date set · AGENTS.md §17 (if Human Supervisor asks)</text>
+  <circle id="p4-dot" cx="1399" cy="158" r="6" fill="#A855F7"/>
+  <rect id="lane1-band" x="140" y="180" width="1436" height="260" fill="#111827" stroke="#1E293B"/>
+  <rect id="lane2-band" x="140" y="452" width="1436" height="250" fill="#0E1626" stroke="#1E293B"/>
+  <rect id="lane3-band" x="140" y="714" width="1436" height="202" fill="#111827" stroke="#1E293B"/>
+  <rect id="lane1-label" x="24" y="180" width="104" height="260" rx="6" fill="#0F172A" stroke="#334155"/>
+  <text id="lane1-label-t" x="76" y="278" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="1.2" fill="#94A3B8"><tspan x="76" dy="0">LANE 1</tspan><tspan x="76" dy="16">REPOSITORY</tspan><tspan x="76" dy="16">&amp; MILESTONES</tspan><tspan x="76" dy="16">(39 Files)</tspan></text>
+  <rect id="lane2-label" x="24" y="452" width="104" height="250" rx="6" fill="#0F172A" stroke="#334155"/>
+  <text id="lane2-label-t" x="76" y="541" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="1.2" fill="#94A3B8"><tspan x="76" dy="0">LANE 2</tspan><tspan x="76" dy="16">DEEP AGENTS</tspan><tspan x="76" dy="16">5 SUBAGENTS +</tspan><tspan x="76" dy="16">3 MIDDLEWARE</tspan></text>
+  <rect id="lane3-label" x="24" y="714" width="104" height="202" rx="6" fill="#0F172A" stroke="#334155"/>
+  <text id="lane3-label-t" x="76" y="781" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="1.2" fill="#94A3B8"><tspan x="76" dy="0">LANE 3</tspan><tspan x="76" dy="16">MCP ACCESS</tspan><tspan x="76" dy="16">PATH &amp;</tspan><tspan x="76" dy="16">QUARANTINE</tspan></text>
+  <rect id="card-p1a" x="152" y="192" width="326" height="124" rx="6" fill="#052E24" stroke="#10B981"/>
+  <text id="card-p1a-t" x="164" y="210" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">App Core v1 &amp; Governance (Commit 01d10f8)</text>
+  <text id="card-p1a-l1" x="162" y="228" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• museintelligence/{__init__,__main__,gates,github}.py</text>
+  <text id="card-p1a-l2" x="162" y="242" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• museintelligence/{ingest,market,model,provenance}.py</text>
+  <text id="card-p1a-l3" x="162" y="256" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• museintelligence/{quarantine,render,server}.py</text>
+  <text id="card-p1a-l4" x="162" y="270" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• AGENTS.md (204KB, 577 WP posts) · ROADMAP.md · README.md</text>
+  <text id="card-p1a-l5" x="162" y="284" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• .github/workflows/gates.yml · config.example.yaml · LICENSE</text>
+  <text id="card-p1a-l6" x="162" y="298" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• tests/test_museintelligence.py (38 pass) · linter 16P/0F/2M</text>
+  <rect id="card-p1b" x="152" y="324" width="326" height="104" rx="6" fill="#052E24" stroke="#10B981"/>
+  <text id="card-p1b-t" x="164" y="342" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Data, Tools, Docs &amp; Topology Maps</text>
+  <text id="card-p1b-l1" x="162" y="360" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• tools/{aequitas_gate_linter,github_call}.py (TOOL-GH-01)</text>
+  <text id="card-p1b-l2" x="162" y="374" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• data/{registry,quarantine}.json · quarantine.md · wiki/index.md</text>
+  <text id="card-p1b-l3" x="162" y="388" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• templates/06_market_sentiment_envelope.json · examples/*</text>
+  <text id="card-p1b-l4" x="162" y="402" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• docs/{repository-mcp-map,jessrsd-repository-mcp-map}.svg</text>
+  <text id="card-p1b-l5" x="162" y="416" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• docs/langchain_deep_agents_subagents.md (2026-11-26, #18296)</text>
+  <rect id="card-p2a" x="514" y="192" width="326" height="110" rx="6" fill="#0F1E4A" stroke="#3B82F6"/>
+  <text id="card-p2a-t" x="526" y="210" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Bundle Push &amp; Library Protocol</text>
+  <text id="card-p2a-l1" x="524" y="228" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Push museintelligence-app (01d10f8) via Git bundle (Opt C)</text>
+  <text id="card-p2a-l2" x="524" y="242" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Push museintelligence-library (9f3c618, 11 pass, 16P/0F/2M)</text>
+  <text id="card-p2a-l3" x="524" y="256" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Library MODEL_CONTEXT_PROTOCOL.md goes live</text>
+  <text id="card-p2a-l4" x="524" y="270" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Update WP post 18250 links (data/renderings/*-spec.md)</text>
+  <text id="card-p2a-l5" x="524" y="284" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Confirm 'when complete' directive (Human Supervisor)</text>
+  <rect id="card-p2b" x="514" y="310" width="326" height="118" rx="6" fill="#0F1E4A" stroke="#3B82F6"/>
+  <text id="card-p2b-t" x="526" y="328" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">New Runtime &amp; Roadmap Deliverables (This Release)</text>
+  <text id="card-p2b-l1" x="524" y="346" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Deliverable A: agents.md (lowercase, Tier 4 runtime spec)</text>
+  <text id="card-p2b-l2" x="524" y="360" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Deliverable B: docs/repository-mcp-roadmap.svg (this map)</text>
+  <text id="card-p2b-l3" x="524" y="374" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Reconciles 2026-11-26 doc with deepagents==0.7.41:</text>
+  <text id="card-p2b-l4" x="524" y="388" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1"> opt-in TodoListMiddleware, FilesystemPermission, mode='isolated'</text>
+  <text id="card-p2b-l5" x="524" y="402" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Status: SOURCE_REPORTED / GENERATED_ANALYSIS (pre-E3)</text>
+  <rect id="card-p3a" x="876" y="192" width="326" height="114" rx="6" fill="#3B1A08" stroke="#F59E0B"/>
+  <text id="card-p3a-t" x="888" y="210" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Commit-SHA Pinning &amp; Model Load (Gate A3)</text>
+  <text id="card-p3a-l1" x="886" y="228" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Pin Qwen/Qwen2.5-7B-Instruct SHA via TOOL-GH-01</text>
+  <text id="card-p3a-l2" x="886" y="242" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Pin deepagents SHA (candidate 87f6080d9f...7dd9a</text>
+  <text id="card-p3a-l3" x="886" y="256" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1"> from 2026-11-26 — RE-VERIFY via TOOL-GH-01 at build)</text>
+  <text id="card-p3a-l4" x="886" y="270" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Load weights in museintelligence/model.py (lazy backend)</text>
+  <text id="card-p3a-l5" x="886" y="284" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Bind create_deep_agent() -&gt; CompiledStateGraph</text>
+  <rect id="card-p3b" x="876" y="314" width="326" height="114" rx="6" fill="#3B1A08" stroke="#F59E0B"/>
+  <text id="card-p3b-t" x="888" y="332" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Ingestion &amp; Corpus Expansion</text>
+  <text id="card-p3b-l1" x="886" y="350" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Enable PDF text extraction in museintelligence/ingest.py</text>
+  <text id="card-p3b-l2" x="886" y="364" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Wire TOOL-OSINT-DOC-01 + RFC 8785 / SHA-256 pipeline</text>
+  <text id="card-p3b-l3" x="886" y="378" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Re-scrape WordPress posts published after 2026-11-25</text>
+  <text id="card-p3b-l4" x="886" y="392" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Extend docs/wordpress-posts.md &amp; data/envelopes/*</text>
+  <text id="card-p3b-l5" x="886" y="406" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• All outputs gated by 6 triggers + D2/E3 interrupts</text>
+  <rect id="card-p4a" x="1238" y="192" width="326" height="114" rx="6" fill="#240F4A" stroke="#A855F7" stroke-dasharray="6,4"/>
+  <text id="card-p4a-t" x="1250" y="210" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Neo4j Cypher Migration (AGENTS.md §17)</text>
+  <text id="card-p4a-l1" x="1248" y="228" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Status: UNBUILT — executes ONLY if Human Supervisor asks</text>
+  <text id="card-p4a-l2" x="1248" y="242" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Chainlink Proof of Reserve &amp; tokenized Treasury attestations</text>
+  <text id="card-p4a-l3" x="1248" y="256" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• TOOL-CHAIN-01 ingestion into typed Claim/Source nodes</text>
+  <text id="card-p4a-l4" x="1248" y="270" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Prohibited: causal edges &amp; cross-source node merges</text>
+  <rect id="card-p4b" x="1238" y="314" width="326" height="114" rx="6" fill="#240F4A" stroke="#A855F7" stroke-dasharray="6,4"/>
+  <text id="card-p4b-t" x="1250" y="332" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Live Spatial Graph Context</text>
+  <text id="card-p4b-l1" x="1248" y="350" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Activate live read-only Cypher in Neo4jContextMiddleware</text>
+  <text id="card-p4b-l2" x="1248" y="364" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Inject deterministic SVG subgraph (navigation_suitability=0)</text>
+  <text id="card-p4b-l3" x="1248" y="378" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="400" fill="#CBD5E1">• Write mutations remain human-gated (Gate E3)</text>
+  <rect id="mw-band" x="152" y="462" width="1412" height="74" rx="6" fill="#1E293B" stroke="#38BDF8"/>
+  <text id="mw-band-t" x="166" y="480" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">DEEP AGENTS ORCHESTRATION STACK (BELOW AEQUITAS GATE TIER) — create_deep_agent() Assembly Order</text>
+  <rect id="mw1" x="166" y="488" width="452" height="38" rx="5" fill="#0F172A" stroke="#38BDF8"/>
+  <text id="mw1-t" x="392" y="504" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#F8FAFC">ProvenanceMiddleware</text>
+  <text id="mw1-s" x="392" y="518" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#CBD5E1">wrap_tool_call · source_id/locator/UTC · RFC 8785+SHA-256 · Active P1–P4</text>
+  <rect id="mw2" x="632" y="488" width="460" height="38" rx="5" fill="#0F172A" stroke="#FACC15"/>
+  <text id="mw2-t" x="862" y="504" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#F8FAFC">AequitasGateMiddleware</text>
+  <text id="mw2-s" x="862" y="518" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#CBD5E1">before_agent/wrap_tool_call/after_agent · 18 Gates + 6 Triggers · Active P1–P4</text>
+  <rect id="mw3" x="1106" y="488" width="444" height="38" rx="5" fill="#0F172A" stroke="#A855F7" stroke-dasharray="5,3"/>
+  <text id="mw3-t" x="1328" y="504" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#F8FAFC">Neo4jContextMiddleware</text>
+  <text id="mw3-s" x="1328" y="518" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#CBD5E1">wrap_model_call · Spatial SVG (nav=0) · Static P1–P3 / Live Neo4j P4</text>
+  <rect id="core-strip" x="152" y="544" width="1412" height="26" rx="4" fill="#0F172A" stroke="#475569"/>
+  <text id="core-strip-t" x="858" y="561" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" text-anchor="middle" fill="#CBD5E1">Core: Filesystem (+Permission) → SubAgent (GP disabled) → Summarization → PatchToolCalls | Caller: TodoList (opt-in) + 3 Muse MW | Tail: Memory (AGENTS.md RO) → HITL (D2/E3) → ModelRefusal</text>
+  <rect id="sub-ingest" x="152" y="580" width="268" height="110" rx="6" fill="#052E24" stroke="#10B981"/>
+  <text id="sub-ingest-t" x="164" y="598" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">1. ingest [OODA: OBSERVE]</text>
+  <text id="sub-ingest-l1" x="164" y="616" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Phase 1 (md/json) → Phase 3 (+PDF)</text>
+  <text id="sub-ingest-l2" x="164" y="630" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Tools: ls, read_file, glob, grep,</text>
+  <text id="sub-ingest-l3" x="164" y="644" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1"> TOOL-OSINT-DOC-01, TOOL-GH-01</text>
+  <text id="sub-ingest-l4" x="164" y="658" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Never: write registry/Neo4j; no PDF P1</text>
+  <rect id="sub-research" x="432" y="580" width="268" height="110" rx="6" fill="#0F1E4A" stroke="#3B82F6"/>
+  <text id="sub-research-t" x="444" y="598" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">2. research [OODA: OBSERVE]</text>
+  <text id="sub-research-l1" x="444" y="616" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Phase 1–2 (GH/OSINT) → P3 (+Corpus)</text>
+  <text id="sub-research-l2" x="444" y="630" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Tools: read/write(notes), TOOL-GH-01,</text>
+  <text id="sub-research-l3" x="444" y="644" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1"> TOOL-MKT-01 (SENTIMENT_ONLY)</text>
+  <text id="sub-research-l4" x="444" y="658" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Never: market-&gt;event; floating refs</text>
+  <rect id="sub-gate" x="712" y="580" width="268" height="110" rx="6" fill="#1E293B" stroke="#FACC15"/>
+  <text id="sub-gate-t" x="724" y="598" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">3. gate [OODA: DECIDE]</text>
+  <text id="sub-gate-l1" x="724" y="616" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Phase 1–4 (Every Phase Transition)</text>
+  <text id="sub-gate-l2" x="724" y="630" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Tools: read_file, ls, grep, sandbox</text>
+  <text id="sub-gate-l3" x="724" y="644" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1"> execute (aequitas_gate_linter.py)</text>
+  <text id="sub-gate-l4" x="724" y="658" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Never: auto-pass D2/E3; self-grade</text>
+  <rect id="sub-render" x="992" y="580" width="268" height="110" rx="6" fill="#3B1A08" stroke="#F59E0B"/>
+  <text id="sub-render-t" x="1004" y="598" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">4. render [OODA: ACT]</text>
+  <text id="sub-render-l1" x="1004" y="616" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Phase 1–2 (Spec/Wiki) → P3 (Briefs)</text>
+  <text id="sub-render-l2" x="1004" y="630" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Tools: read, write, edit, ls</text>
+  <text id="sub-render-l3" x="1004" y="644" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1"> (/data/renderings/**, /wiki/**)</text>
+  <text id="sub-render-l4" x="1004" y="658" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Never: render un-gated/VERIFIED_FACT</text>
+  <rect id="sub-graph" x="1272" y="580" width="292" height="110" rx="6" fill="#240F4A" stroke="#A855F7" stroke-dasharray="6,4"/>
+  <text id="sub-graph-t" x="1284" y="598" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">5. graph [OODA: ORIENT]</text>
+  <text id="sub-graph-l1" x="1284" y="616" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">P1–P3 Static SVG → P4 Live Neo4j</text>
+  <text id="sub-graph-l2" x="1284" y="630" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Tools: read_file, ls, glob, RO Cypher</text>
+  <text id="sub-graph-l3" x="1284" y="644" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1"> Spatial mode (nav_suitability=0)</text>
+  <text id="sub-graph-l4" x="1284" y="658" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Never: write Cypher; CAUSAL edges</text>
+  <rect id="node-m1" x="152" y="732" width="250" height="86" rx="8" fill="#0F172A" stroke="#38BDF8"/>
+  <text id="node-m1-t" x="164" y="750" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">1. AGENT LAYER (Deep Agents)</text>
+  <text id="node-m1-l1" x="164" y="766" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Parent Orchestrator + 5 isolated</text>
+  <text id="node-m1-l2" x="164" y="780" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">SubAgents (Qwen2.5-7B-Instruct)</text>
+  <text id="node-m1-l3" x="164" y="794" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Calls MCP / tools via task() &amp; wrap</text>
+  <rect id="node-m2" x="446" y="732" width="300" height="86" rx="8" fill="#1E293B" stroke="#FACC15"/>
+  <text id="node-m2-t" x="458" y="750" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">2. AEQUITAS &amp; PROVENANCE GATE</text>
+  <text id="node-m2-l1" x="458" y="766" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">ProvenanceMiddleware + AequitasGateMW</text>
+  <text id="node-m2-l2" x="458" y="780" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">TOOL-GH-01 SHA check · 6 Triggers</text>
+  <text id="node-m2-l3" x="458" y="794" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">HITL Interrupts: Manual D2 &amp; E3</text>
+  <rect id="node-m3" x="800" y="732" width="320" height="86" rx="8" fill="#0C4A6E" stroke="#0EA5E9"/>
+  <text id="node-m3-t" x="812" y="750" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">3. MCP ACCESS LAYER</text>
+  <text id="node-m3-l1" x="812" y="766" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">museintelligence/server.py + MCPAdapter</text>
+  <text id="node-m3-l2" x="812" y="780" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">Exposes: TOOL-GH-01, TOOL-MKT-01,</text>
+  <text id="node-m3-l3" x="812" y="794" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">OSINT-DOC-01, GEO-01, CHAIN-01, SENSOR-01</text>
+  <rect id="node-m4" x="1174" y="732" width="390" height="86" rx="8" fill="#052E24" stroke="#10B981"/>
+  <text id="node-m4-t" x="1186" y="750" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">4. REPOSITORY LAYER (39 Files + Library)</text>
+  <text id="node-m4-l1" x="1186" y="766" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">museintelligence-app @ 01d10f8 (39 files)</text>
+  <text id="node-m4-l2" x="1186" y="780" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">museintelligence-library @ 9f3c618 (MCP spec)</text>
+  <text id="node-m4-l3" x="1186" y="794" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="400" fill="#CBD5E1">CompositeBackend + PolicyWrapper + FSPerms</text>
+  <line id="arr-m1m2" x1="402" y1="775" x2="444" y2="775" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text id="arr-m1m2-l" x="423" y="766" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#94A3B8">request</text>
+  <line id="arr-m2m3" x1="746" y1="775" x2="798" y2="775" stroke="#0EA5E9" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <text id="arr-m2m3-l" x="772" y="766" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#94A3B8">PASS only</text>
+  <line id="arr-m3m4" x1="1120" y1="775" x2="1172" y2="775" stroke="#10B981" stroke-width="2"/>
+  <polygon id="arr-m3m4-h" points="1172,775 1162,770 1162,780" fill="#10B981"/>
+  <text id="arr-m3m4-l" x="1146" y="766" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#94A3B8">FS / Policy</text>
+  <line id="arr-quar" x1="596" y1="818" x2="596" y2="842" stroke="#F43F5E" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text id="arr-quar-l" x="606" y="834" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#FDA4AF">ANY FAIL / TRIGGER</text>
+  <rect id="quar" x="446" y="844" width="720" height="58" rx="6" fill="#450A0A" stroke="#F43F5E"/>
+  <text id="quar-t" x="462" y="863" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFE4E6">QUARANTINE INTERDICTION SINK (Fail-Closed)</text>
+  <text id="quar-b1" x="462" y="882" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="400" fill="#FFE4E6">Triggers: INCOMPLETE_PROVENANCE · SIMILARITY_IS_NOT_CORROBORATION · MARKET_SIGNAL_IS_NOT_EVENT_EVIDENCE</text>
+  <text id="quar-b2" x="462" y="895" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="400" fill="#FFE4E6"> GENERATED_SUMMARY_IS_NOT_SOURCE_EVIDENCE · PROHIBITED_CAUSAL_RELATIONSHIP · SILENT_EPISTEMIC_UPGRADE → data/quarantine.json</text>
+  <rect id="mcp-note" x="1182" y="844" width="382" height="58" rx="6" fill="#0F172A" stroke="#475569"/>
+  <text id="mcp-note-l1" x="1194" y="862" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#CBD5E1">MCP Rollout: P1 local server.py → P2 library</text>
+  <text id="mcp-note-l2" x="1194" y="876" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#CBD5E1"> MODEL_CONTEXT_PROTOCOL.md → P3 Qwen + PDF</text>
+  <text id="mcp-note-l3" x="1194" y="890" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#CBD5E1"> tools → P4 optional Neo4j RO endpoint (on ask)</text>
+  <rect id="legend" x="24" y="928" width="1552" height="76" rx="8" fill="#0F172A" stroke="#334155"/>
+  <rect id="leg1-44" x="44" y="943" width="12" height="12" fill="#10B981"/>
+  <text id="leg1-44-t" x="62" y="952" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#94A3B8">Phase 1 Built (2026-11-25, DONE)</text>
+  <rect id="leg1-290" x="290" y="943" width="12" height="12" fill="#3B82F6"/>
+  <text id="leg1-290-t" x="308" y="952" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#94A3B8">Phase 2 Publish (Nov–Dec 2026, NOW)</text>
+  <rect id="leg1-555" x="555" y="943" width="12" height="12" fill="#F59E0B"/>
+  <text id="leg1-555-t" x="573" y="952" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#94A3B8">Phase 3 Model &amp; Ingestion (Jan 2027, PLANNED)</text>
+  <rect id="leg1-865" x="865" y="943" width="12" height="12" fill="#4C1D95" stroke="#A855F7" stroke-dasharray="3,2"/>
+  <text id="leg1-865-t" x="883" y="952" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#94A3B8">Phase 4 Graph/Neo4j (On Human Ask Only)</text>
+  <line id="leg1-1165" x1="1165" y1="949" x2="1177" y2="949" stroke="#FB7185" stroke-width="2" stroke-dasharray="4,4"/>
+  <text id="leg1-1165-t" x="1183" y="952" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#94A3B8">External Compliance Dates (GCP §17 / Workspace Addendum)</text>
+  <rect id="leg2-44" x="44" y="973" width="12" height="12" fill="#38BDF8"/>
+  <text id="leg2-44-t" x="62" y="982" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#94A3B8">AEQUITAS / Provenance Middleware Gate</text>
+  <rect id="leg2-335" x="335" y="973" width="12" height="12" fill="#FACC15"/>
+  <text id="leg2-335-t" x="353" y="982" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#94A3B8">Manual Human Gate (D2 / E3 Interrupt)</text>
+  <rect id="leg2-615" x="615" y="973" width="12" height="12" fill="#0EA5E9"/>
+  <text id="leg2-615-t" x="633" y="982" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#94A3B8">MCP Access Path (Agent → Gate → MCP → Repo)</text>
+  <rect id="leg2-945" x="945" y="973" width="12" height="12" fill="#F43F5E"/>
+  <text id="leg2-945-t" x="963" y="982" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#94A3B8">Quarantine Interdiction (Fail-Closed)</text>
+  <text id="leg2-mode" x="1225" y="982" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#94A3B8">Mode: isolated only · No 'trust the LLM'</text>
+  <rect id="footer" x="24" y="1016" width="1552" height="48" rx="6" fill="#0F172A" stroke="#334155"/>
+  <text id="foot-1" x="44" y="1036" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#94A3B8">PROVENANCE: Epistemic status = SOURCE_REPORTED / GENERATED_ANALYSIS (never VERIFIED_FACT without Gate E3 Human Supervisor review). Dates are roadmap plans, not guarantees.</text>
+  <text id="foot-2" x="44" y="1053" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="#94A3B8">ANCHORS: museintelligence-app @ 01d10f88c28c7d68b31e60ca2de79ec7994320af (39 files) · museintelligence-library @ 9f3c618 · deepagents pin candidate 87f6080d9f3375e0b41aa07a71ce0a8f1027dd9a (RE-VERIFY via TOOL-GH-01) · Human Supervisor: Jesse Marshall.</text>
+  <line id="ext-c1" x1="864" y1="158" x2="864" y2="916" stroke="#FB7185" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect id="ext-c1-pill" x="814" y="147" width="100" height="20" rx="4" fill="#31102F" stroke="#FB7185"/>
+  <text id="ext-c1-pill-t" x="864" y="161" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#FDA4AF">EXT: 2027-01-01</text>
+  <text id="ext-c1-label" x="869" y="175" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#FDA4AF">GCP Terms §17 Effective</text>
+  <line id="ext-c2" x1="1080" y1="158" x2="1080" y2="916" stroke="#FB7185" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect id="ext-c2-pill" x="1030" y="147" width="100" height="20" rx="4" fill="#31102F" stroke="#FB7185"/>
+  <text id="ext-c2-pill-t" x="1080" y="161" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#FDA4AF">EXT: 2027-02-01</text>
+  <text id="ext-c2-label" x="1085" y="175" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#FDA4AF">Workspace AI Tech Enforce</text>
+  <line id="ext-c3" x1="1205" y1="158" x2="1205" y2="916" stroke="#FB7185" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect id="ext-c3-pill" x="1155" y="147" width="100" height="20" rx="4" fill="#31102F" stroke="#FB7185"/>
+  <text id="ext-c3-pill-t" x="1205" y="161" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#FDA4AF">EXT: 2027-04-01</text>
+  <text id="ext-c3-label" x="1210" y="175" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#FDA4AF">Workspace AI Agent Billing</text>
+</svg>
