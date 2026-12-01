@@ -146,6 +146,56 @@ When the parent delegates a DeFi market-observation task to the research agent, 
 | SRC-QWEN-HF-2026-11-28 | Qwen/Qwen2.5-7B-Instruct (pin candidate a09a3545, UNAPPLIED) | 2026-11-28T00:00:00Z | no |
 | SRC-REGISTRY-2026-11-28 | agents/registry.yaml (MUSE-ICD203-DEEPAGENTS-REGISTRY v1.0) | 2026-11-28T00:00:00Z | no |
 | SRC-MARKET-2026-11-23 | museintelligence/market.py and templates/06_market_sentiment_envelope.json (TOOL-MKT-01) | 2026-11-23T00:00:00Z | no |
+| SRC-CHAINLINK-LINKNYC-2026-10-29 | Chainlink Link:NYC Live (Oct 29, 2026) — video https://www.youtube.com/live/5WLMVKkv2Ss; full summary in the workspace notes | 2026-10-29T00:00:00Z | no |
 | SRC-SKILL-SELF-2026-12-01 | skills/defi-tracker/SKILL.md (this skill) | 2026-12-01T00:00:00Z | no |
 
 Epistemic tag for this skill: SOURCE_REPORTED / GENERATED_ANALYSIS. Nothing in this skill is a verified fact until the Human Supervisor signs off at Gate E3.
+
+## 9. Chainlink oracle eye (Libertas OODA)
+
+Chainlink is the oracle eye for the Libertas OODA DeFi tracker: it supplies the market data the tracker observes in the OODA Observe step. The parameters below are set from the Chainlink Link:NYC event (Oct 29, 2026), source SRC-CHAINLINK-LINKNYC-2026-10-29. They are SOURCE_REPORTED from that event; nothing here is VERIFIED_FACT.
+
+### 9.1 Price source
+
+- **Data Feeds (push, onchain)** for lending and collateral valuation: the tracker reads prices published directly onchain through Data Feeds where it needs an onchain published price (collateral, liquidation).
+- **Data Streams (pull, sub-second)** for high-frequency and prediction-market resolution: the tracker retrieves low-latency pricing offchain directly through Data Streams when needed. Data Streams deliver information only when trades execute (pull), enabling sub-second updates. Data Streams reports identify the current market session and include bid and ask prices during open sessions.
+
+### 9.2 Chainlink 24/7 (continuous pricing)
+
+- Use Chainlink 24/7 as the continuous price series for equities, commodities, and other real-world assets.
+- **Weekday session data (24/5):** pre-market, regular, post-market, and overnight sessions.
+- **Off-hours reference:** from 8:00pm ET Friday to 8:00pm ET Sunday and on market holidays, the price uses quotes from multiple top perpetual-futures (perp) venues, with stale-data filtering and outlier limits. Treat the off-hours reference as a derivatives-derived reference, not a live cash-market quote from the closed traditional exchange.
+- **Session-aware stitching:** Chainlink connects the sources using session-aware stitching, which manages transitions between pricing sources as market sessions change.
+- **Data partners for 24/7:** FTSE Russell, ICE, S&P Global Ratings, Tradeweb, Deutsche Börse, SIX, SGX FX.
+- **Launch adopter:** Aave, using Chainlink 24/7 Data Feeds to price tokenized RWAs used as collateral on Horizon, starting with high-volume US equities.
+- **Session awareness:** consume the Data Streams market-session identifier and bid/ask spread so the tracker can adapt risk settings when sessions change or liquidity thins.
+
+### 9.3 Prediction-market resolution (Polymarket pattern)
+
+- Resolve short-duration prediction markets on Chainlink Data Streams with a time-weighted average price (TWAP) reference to reduce manipulation, orchestrated through the Chainlink Runtime Environment (CRE).
+- Reference pattern: Polymarket's 15-minute gold and silver up/down markets resolve on XAU/USD and XAG/USD Data Streams. Chainlink is Polymarket's official oracle for high-speed up/down markets.
+- The tracker observes resolution feeds; it does not resolve markets itself and does not place bets.
+
+### 9.4 Proof of Reserve (PoR) — attestation, not price
+
+- Use Proof of Reserve as a backing attestation input for tokenized assets and stablecoins, verified against the PoR feed. PoR attests that a tokenized asset's onchain representation matches its underlying backing.
+- Do NOT treat a price feed as proof of backing, and do NOT treat a PoR attestation as a price. The two are different kinds of evidence and must not be conflated.
+- **NOT STATED (do not set from the video):** PoR heartbeat, attestation cadence, reserve-audit frequency, and per-asset PoR parameters were not stated at Link:NYC. Source them from Chainlink's Proof of Reserve documentation for the specific asset before using a PoR feed.
+
+### 9.5 Cross-chain (CCIP 2.0) and compliance (ACE)
+
+- **CCIP 2.0** is the interoperability layer for moving tokenized assets and collateral across chains. It is the only interoperability solution stated to meet ISO 27001 and SOC 2 Type 2 institutional security standards. DTCC uses it as its interoperability layer (Ethereum and Solana called out).
+- **NOT STATED (do not set from the video):** per-chain CCIP lane list, per-lane fees, and transfer limits were not stated. Do not assume a lane or fee schedule from the video.
+- **ACE (Automated Compliance Engine)** is the compliance layer for tokenized-asset operations. **NOT STATED:** no ACE rule or parameter values were stated. Do not set ACE rules from the video.
+- **CRE (Chainlink Runtime Environment)** orchestrates transaction lifecycles and the golden record (for example, the 11-step CustodySync loan flow and Fulcrum's cross-chain financing). The tracker observes CRE-orchestrated flows; it does not orchestrate them.
+
+### 9.6 Provenance of every oracle data point
+
+- The tracker records the provenance of every oracle data point (feed, session, timestamp, source) in the envelope's provenance triad. A stale or wrong price is a solvency risk, not just a data-quality issue.
+- (From the event: FTSE Russell's Kristen Mierzwa — data provenance matters when a data point triggers a smart contract or collateral movement; Robinhood's Johann Kerbrat — if the data is wrong or delayed, catastrophe can happen.)
+- **NOT STATED (do not set from the video):** per-feed heartbeat intervals and deviation thresholds for individual Data Feeds were not stated. Source them from Chainlink's Data Feed documentation for the specific feed before relying on a feed's freshness.
+
+### 9.7 Governance fit
+
+- Oracle data is a market signal (SENTIMENT_ONLY in the tracker's TOOL-MKT-01 terms) unless it is a verified attestation (PoR / DTCC same-CUSIP entitlement). A 24/7 reference price is a pricing input for risk management; the DTCC digital twin carries legal entitlements. The two are different kinds of evidence and must not be conflated.
+- All oracle parameters above are SOURCE_REPORTED from Link:NYC. Nothing here is VERIFIED_FACT until the Human Supervisor signs off at Gate E3.
