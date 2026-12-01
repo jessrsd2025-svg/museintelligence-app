@@ -125,18 +125,25 @@ FORBIDDEN_SUBSTRINGS = ("/*", "*/")
 
 
 def resolve_defaults():
-    """Resolve default paths relative to this script's staging root.
+    """Resolve default paths relative to this script's repo root.
 
-    The script lives in <staging>/tools/, the library and the repo-map
-    migration live alongside it under <staging>/../ (the notes dir).
+    The script lives in <repo>/tools/. The repo-map migration lives
+    in this repo (<repo>/neo4j/). The library snapshot is a separate
+    repo: its path comes from MUSEINTELLIGENCE_LIBRARY when set (CI
+    clones it to a temp dir — see .github/workflows/gates.yml), else
+    from the sibling checkout used on the build VM. Pass --library /
+    --repo-map-cypher explicitly to override either default.
     """
     staging_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     notes_dir = os.path.dirname(staging_root)
+    library = os.environ.get("MUSEINTELLIGENCE_LIBRARY") or os.path.join(
+        notes_dir, "museintelligence-library"
+    )
     return {
         "staging_root": staging_root,
-        "library": os.path.join(notes_dir, "museintelligence-library"),
+        "library": library,
         "repo_map_cypher": os.path.join(
-            notes_dir, "neo4j-migration", "neo4j", "migrate_repository_map.cypher"
+            staging_root, "neo4j", "migrate_repository_map.cypher"
         ),
         "output": os.path.join(staging_root, "neo4j", "migrate_blog_ontology.cypher"),
     }

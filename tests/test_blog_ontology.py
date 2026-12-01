@@ -32,12 +32,22 @@ import unittest
 
 STAGING_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOTES_DIR = os.path.dirname(STAGING_ROOT)
+# The library snapshot is a separate repo (jessrsd2025-svg /
+# museintelligence-library). In CI it is cloned to a temp dir and its
+# path passed via MUSEINTELLIGENCE_LIBRARY (see .github/workflows/
+# gates.yml); locally it may sit beside the app repo as before.
+LIBRARY_ENV = os.environ.get("MUSEINTELLIGENCE_LIBRARY")
 CYPHER_PATH = os.path.join(STAGING_ROOT, "neo4j", "migrate_blog_ontology.cypher")
 GENERATOR_PATH = os.path.join(STAGING_ROOT, "tools", "build_blog_ontology.py")
 RUNNER_PATH = os.path.join(STAGING_ROOT, "tools", "neo4j_migrate.py")
-LIBRARY_ROOT = os.path.join(NOTES_DIR, "museintelligence-library")
+LIBRARY_ROOT = LIBRARY_ENV or os.path.join(
+    NOTES_DIR, "museintelligence-library"
+)
+# The repo-map Cypher lives in THIS repo (neo4j/), not in a sibling
+# staging dir — the old path only existed on the build VM, which is
+# why the gates run on 17cc396 failed in CI with FileNotFoundError.
 REPO_MAP_CYPHER_PATH = os.path.join(
-    NOTES_DIR, "neo4j-migration", "neo4j", "migrate_repository_map.cypher"
+    STAGING_ROOT, "neo4j", "migrate_repository_map.cypher"
 )
 
 # Expected counts for THIS snapshot (library @ e274753, 580 posts,
