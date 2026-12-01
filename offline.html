@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a1a2e" />
+    <title>Offline — MuseIntelligence ICD203</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #fdfdf8;
+        color: #1a1a1a;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      header {
+        background: #1a1a2e;
+        color: #fdfdf8;
+        padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+        font-weight: 700;
+        font-size: 18px;
+      }
+      main {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      .links {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 12px;
+        background: #1a1a2e;
+        color: #9ecbff;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+      }
+      footer {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #444;
+        border-top: 1px solid #ccc;
+        padding-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>MuseIntelligence ICD203</header>
+    <main>
+      <div class="card">
+        <h1 style="font-size: 1.3em; margin: 0 0 8px;">You are offline</h1>
+        <p style="margin: 0;">
+          You are offline. The app shell and your last cached pages are available.
+        </p>
+        <div class="links">
+          <a href="/museintelligence-app/">Dashboard</a>
+          <a href="/museintelligence-app/library">Library (605 documents — cached index)</a>
+          <a href="/museintelligence-app/documents">Documents</a>
+          <a href="/museintelligence-app/renderings">Renderings</a>
+          <a href="/museintelligence-app/provenance">Provenance</a>
+          <a href="/museintelligence-app/quarantine">Quarantine</a>
+          <a href="/museintelligence-app/gates">18-Gate Checklist (last cached snapshot)</a>
+          <a href="/museintelligence-app/market">Market &amp; DeFi Tracker</a>
+          <a href="/museintelligence-app/github">GitHub — TOOL-GH-01 (offline self-test)</a>
+        </div>
+      </div>
+      <footer>
+        All claims are SOURCE_REPORTED until a human reviews the source. Nothing here assigns VERIFIED_FACT.
+      </footer>
+    </main>
+  </body>
+</html>

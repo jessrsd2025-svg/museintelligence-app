@@ -1,0 +1,172 @@
+/* MuseIntelligence ICD203 Service Worker — Cache-first app shell, network-first data, cache-on-open markdowns.
+ * No background sync, no push notifications, no background execution.
+ */
+const SHELL_CACHE = 'museintelligence-v1';
+const DOCS_CACHE = 'museintelligence-docs-v1';
+const DATA_CACHE = 'museintelligence-data-v1';
+const ACTIVE_CACHES = [SHELL_CACHE, DOCS_CACHE, DATA_CACHE];
+
+const SHELL_ASSETS = [
+  '/museintelligence-app/',
+  '/museintelligence-app/index.html',
+  '/museintelligence-app/manifest.json',
+  '/museintelligence-app/offline.html',
+  '/museintelligence-app/icon.svg',
+  '/museintelligence-app/pwa-192x192.png',
+  '/museintelligence-app/pwa-512x512.png',
+  '/museintelligence-app/pwa-maskable-192x192.png',
+  '/museintelligence-app/pwa-maskable-512x512.png',
+  '/museintelligence-app/apple-touch-icon.png',
+  '/museintelligence-app/data/library-index.json',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => !ACTIVE_CACHES.includes(key))
+          .map((key) => caches.delete(key))
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+function isRawGitHubMarkdown(url) {
+  return (
+    url.hostname === 'raw.githubusercontent.com' &&
+    url.pathname.startsWith('/jessrsd2025-svg/') &&
+    url.pathname.endsWith('.md')
+  );
+}
+
+function isStaticShellAsset(url) {
+  if (url.origin !== self.location.origin) return false;
+  return (
+    url.pathname.startsWith('/museintelligence-app/assets/') ||
+    url.pathname === '/museintelligence-app/manifest.json' ||
+    url.pathname === '/museintelligence-app/icon.svg' ||
+    url.pathname === '/museintelligence-app/data/library-index.json' ||
+    url.pathname.endsWith('.png') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.woff2')
+  );
+}
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+
+  // 1. On-demand markdown documents from pinned GitHub commits: network-first, cache-on-open with timestamp
+  if (isRawGitHubMarkdown(url)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(DOCS_CACHE);
+        try {
+          const networkResponse = await fetch(request);
+          if (networkResponse.ok) {
+            const bodyText = await networkResponse.clone().text();
+            const cachedAt = new Date().toISOString();
+            const headers = new Headers(networkResponse.headers);
+            headers.set('X-Muse-Cached-At', cachedAt);
+            headers.set('X-Muse-From-Cache', 'false');
+            const toStore = new Response(bodyText, {
+              status: networkResponse.status,
+              statusText: networkResponse.statusText,
+              headers,
+            });
+            await cache.put(request, toStore);
+            return networkResponse;
+          }
+          return networkResponse;
+        } catch (_err) {
+          const cached = await cache.match(request);
+          if (cached) {
+            const cachedBody = await cached.text();
+            const headers = new Headers(cached.headers);
+            headers.set('X-Muse-From-Cache', 'true');
+            return new Response(cachedBody, {
+              status: 200,
+              headers,
+            });
+          }
+          return new Response(
+            JSON.stringify({
+              error: 'Offline and this document has not been opened yet.',
+            }),
+            {
+              status: 503,
+              headers: { 'Content-Type': 'application/json' },
+            }
+          );
+        }
+      })()
+    );
+    return;
+  }
+
+  // 2. Navigation requests for all 8 pages + Library: network-first, fall back to cached app shell, then /offline.html
+  if (request.mode === 'navigate' && url.origin === self.location.origin) {
+    event.respondWith(
+      (async () => {
+        try {
+          const networkResp = await fetch(request);
+          if (networkResp.ok) {
+            const cache = await caches.open(SHELL_CACHE);
+            cache.put('/museintelligence-app/', networkResp.clone());
+          }
+          return networkResp;
+        } catch (_err) {
+          const shell =
+            (await caches.match('/museintelligence-app/')) ||
+            (await caches.match('/museintelligence-app/index.html')) ||
+            (await caches.match('/museintelligence-app/offline.html'));
+          if (shell) return shell;
+          return new Response('Offline — MuseIntelligence ICD203', {
+            status: 503,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+          });
+        }
+      })()
+    );
+    return;
+  }
+
+  // 3. Static app shell assets & library index: cache-first with background refresh
+  if (isStaticShellAsset(url)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(SHELL_CACHE);
+        const cached = await cache.match(request);
+        const fetchPromise = fetch(request)
+          .then((resp) => {
+            if (resp && resp.ok) {
+              cache.put(request, resp.clone());
+            }
+            return resp;
+          })
+          .catch(() => undefined);
+
+        if (cached) {
+          event.waitUntil(fetchPromise);
+          return cached;
+        }
+        const net = await fetchPromise;
+        if (net) return net;
+        return new Response('Offline asset unavailable', { status: 503 });
+      })()
+    );
+    return;
+  }
+});
