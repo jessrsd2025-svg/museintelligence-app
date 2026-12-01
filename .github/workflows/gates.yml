@@ -15,7 +15,15 @@ jobs:
           python-version: "3.12"
       - name: Compile all Python
         run: python3 -m py_compile $(find museintelligence tests -name "*.py")
+      - name: Check out library snapshot
+        # tests/test_blog_ontology.py verifies every Post content_sha
+        # against the library files, so the library repo must be
+        # present. It is a separate public repo; clone it to a temp
+        # dir (NOT inside this repo, so the linter never scans it).
+        run: git clone --depth 1 https://github.com/jessrsd2025-svg/museintelligence-library /tmp/museintelligence-library
       - name: Unit tests
+        env:
+          MUSEINTELLIGENCE_LIBRARY: /tmp/museintelligence-library
         run: python3 -m unittest discover -s tests -v
       - name: 18-gate acceptance checklist
         # docs/ is a verbatim archive of the blog's published posts
