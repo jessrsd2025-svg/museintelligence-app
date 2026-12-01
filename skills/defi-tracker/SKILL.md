@@ -151,6 +151,7 @@ When the parent delegates a DeFi market-observation task to the research agent, 
 | SRC-CHAINLINK-DTCC-COLLATERAL-2026-10-29 | Chainlink Link:NYC — "From Market Hours to Market Infrastructure: Enabling 24/7 Collateral Mobility" (DTCC, ICE, FTSE Russell, Cboe, Chainlink), video https://www.youtube.com/watch?v=XUwTMsOqs9Y | 2026-10-29T00:00:00Z | no |
 | SRC-DTCC-CONNECTIVE-TISSUE-2026-09 | DTCC — "The Connective Tissue of Digital Finance" (white paper, September 2026) | 2026-09-01T00:00:00Z | no |
 | SRC-SKILL-SELF-2026-12-01 | skills/defi-tracker/SKILL.md (this skill) | 2026-12-01T00:00:00Z | no |
+| SRC-POLYMARKET-PYSDK-2026-12-01 | Polymarket/py-sdk (official unified Python SDK, `polymarket-client==0.15.0`); `examples/market_prices.py` at main (commit 3f2b3f5); docs.polymarket.com "Prices and Order Books" | 2026-12-01T17:51:00Z | no |
 
 Epistemic tag for this skill: SOURCE_REPORTED / GENERATED_ANALYSIS. Nothing in this skill is a verified fact until the Human Supervisor signs off at Gate E3.
 
@@ -215,3 +216,17 @@ Chainlink is DTCC's data and interoperability partner for tokenized collateral. 
 - **Collateral and repo economics (the observed signal).** DTCC holds ~$115T in securities and settles $20T/day; $30T is placed on-chain; $114T in corporate assets is the untapped collateral source. Member firms estimate tokenized repo can save 20–30% of balance-sheet capacity. The tracker observes collateral mobility (movement, valuation, eligibility, repo) — not token issuance. (DTCC's own framing: "selling collateral mobility rather than the token.")
 - **Open problem — gross-vs-net settlement.** Blockchain settles gross; DTCC settles net (it nets down 98% of the trades it sees; there is not enough cash in the universe to settle gross). This is an open problem DTCC is working on with Chainlink and others, not a solved one. The tracker treats settlement as a risk dimension, not a solved one. Do not present it as resolved.
 - **NOT STATED:** per-feed heartbeat/deviation thresholds, PoR numeric parameters, CCIP lane/fees, and ACE rule values were not stated in these videos. Source them from Chainlink's documentation.
+
+### 9.9 Polymarket market-data read path (py-sdk, observation-only)
+
+- **SDK:** Polymarket/py-sdk, the official unified Python SDK — `pip install "polymarket-client==0.15.0"` (Python 3.11+). Pin the version: the SDK is 0.x and its README warns minor releases may include breaking changes. Re-check the latest release at install time; do not float it.
+- **Supersedes:** Polymarket/py-clob-client is ARCHIVED and its README states it "is no longer functional and should not be used for new or existing integrations." Do NOT use it. The stopgap py-clob-client-v2 package is deprecated too.
+- **Read-only client only:** `PublicClient()` (sync) or `AsyncPublicClient()` — no keys, no account, no private key. Discovery via `list_markets()` / `get_market(url=...)`.
+- **Methods the tracker may use** (all from the official credential-free example `examples/market_prices.py` at main):
+  - `get_order_book(asset_id=...)` — resting bids and asks (`.bids` / `.asks`).
+  - `get_price(asset_id=..., side="BUY")` — best executable price (BUY = lowest ask; SELL = highest bid).
+  - `get_midpoint(asset_id=...)` — (best bid + best ask) / 2, the reference price for the envelope.
+  - `get_spread(asset_id=...)` and `get_last_trade_price(asset_id=...)` — spread and last traded price/side (None if the outcome has never traded).
+- **asset_id:** one identifier per outcome — `token_id` for CTF markets, `position_id` for Protocol V2 markets (`yes.position_id if market.version == "v2" else yes.token_id`).
+- **Naming:** the Python SDK uses `get_*`. Polymarket's docs page lists `fetchOrderBook()` / `fetchPrice()` / `fetchMidpoint()` — those are the TypeScript SDK names. Do not copy `fetch*` names into Python code. Batch variants were not confirmed in Python — do not use them until confirmed from `src/polymarket/clients/public.py` or an example.
+- **Out of scope (hard prohibition, §5):** `SecureClient`, order creation/cancellation, wallet flows, and Perps APIs (experimental per the README). The tracker observes prices and books; it never trades. Polymarket/agents (autonomous trading) remains off-limits.
