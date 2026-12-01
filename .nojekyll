@@ -1,0 +1,2 @@
+# Bypass Jekyll: GitHub Pages serves the prebuilt PWA files as-is.
+# (Jekyll build failed on Liquid syntax in docs/wordpress-posts.md.)
