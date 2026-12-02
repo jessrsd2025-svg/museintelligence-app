@@ -136,6 +136,40 @@ five agents). It replaces the first version (four delivery phases:
 Built / Publish / Model & Ingestion / Graph-Neo4j; 32 of 39 files
 named), which is preserved in the repository history.
 
+## Post-quantum encryption
+
+Great news for the transport layer: the two paths this app reaches
+you through — Google Chrome and Cloudflare — already speak
+post-quantum encryption.
+
+- **Google Chrome** negotiates the hybrid key exchange
+  `X25519MLKEM768` by default for TLS 1.3 (Chrome 131, November
+  2024; a draft Kyber hybrid shipped in Chrome 124). The
+  post-quantum half is ML-KEM-768, the key-encapsulation mechanism
+  standardized by NIST as **FIPS 203** (13 August 2024).
+- **Cloudflare** negotiates the same hybrid ML-KEM key exchange
+  across its network — about 70% of browser traffic reaching
+  Cloudflare already uses it — and targets full post-quantum
+  security (encryption *and* authentication) by 2029.
+
+That is the transport the MuseIntelligence PWA rides on (GitHub
+Pages now; Cloudflare Pages next): every session between the
+browser and the app is agreed with a key exchange no known quantum
+algorithm can break efficiently. This is what makes the system
+ready, at the transport layer, for agentic financial trading and
+transactions — the market-signal observation (TOOL-MKT-01,
+SENTIMENT_ONLY) and the Chainlink oracle eye travel over
+post-quantum-encrypted channels.
+
+Scope, stated plainly: post-quantum *key exchange* (encryption)
+is what is live here. Post-quantum *authentication* — replacing
+the classical ECDSA/RSA signatures with ML-DSA (FIPS 204) — is
+the remaining migration; Cloudflare targets 2029 for it, and the
+classical signatures are still in use today. This section is
+SOURCE_REPORTED from the Chrome and Cloudflare public statements;
+it is not a VERIFIED_FACT claim about any live connection — check
+a live session's negotiated group in the browser's security panel.
+
 ## Web UI
 
 `python3 -m museintelligence --serve` starts a stdlib-only UI on
