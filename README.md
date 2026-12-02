@@ -170,6 +170,26 @@ SOURCE_REPORTED from the Chrome and Cloudflare public statements;
 it is not a VERIFIED_FACT claim about any live connection — check
 a live session's negotiated group in the browser's security panel.
 
+It matters most where the money is moving. Stablecoins — digital
+tokens pegged to the U.S. dollar, redeemable on demand at par —
+now carry over $300 billion in supply (about $308 billion in
+August 2026, per DefiLlama), up nearly 12x from $27 billion at
+the end of 2020, with Citi projecting $1.9 trillion by 2030. The
+GENIUS Act (signed July 18, 2025; effective January 18, 2027)
+gives them the first comprehensive federal framework: 100% reserve
+backing, daily redemption at par, monthly attestations. Every
+stablecoin trade, transfer, and settlement instruction travels
+over a TLS session — and ML-KEM (FIPS 203) is the post-quantum key
+exchange that protects those sessions, already the default in
+Chrome and across Cloudflare's network. NIST's IR 8547 deprecates
+today's quantum-vulnerable public-key algorithms after 2030 and
+disallows them after 2035, landing inside the same window in which
+stablecoins are projected to reach $2 trillion. For stablecoin
+investment and trading in the near future, the transport is where
+the quantum risk to real money lives — and it is already closable,
+by default. (Scope: ML-KEM secures the transport/key exchange; the
+on-chain signatures need ML-DSA/FIPS 204, the next migration.)
+
 ## Web UI
 
 `python3 -m museintelligence --serve` starts a stdlib-only UI on
