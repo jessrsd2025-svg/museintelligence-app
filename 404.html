@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MuseIntelligence — Loading…</title>
+    <!--
+      GitHub Pages SPA fallback (FIX 2026-12-02).
+      GitHub Pages has no server-side SPA routing: a refresh or deep link to
+      an in-app route (e.g. /museintelligence-app/library/doc?id=…) returns
+      GitHub's 404 page instead of the app. This file is served for every
+      unknown path under the project site. It stores the originally requested
+      path in sessionStorage and redirects to the app root, where App.tsx
+      reads it back and restores the route — so document links survive a
+      refresh instead of 404ing.
+    -->
+    <script>
+      (function () {
+        try {
+          var target = window.location.pathname + window.location.search + window.location.hash;
+          window.sessionStorage.setItem('muse-spa-redirect', target);
+        } catch (e) {
+          // sessionStorage unavailable (private mode) — fall through to root.
+        }
+        window.location.replace('/museintelligence-app/');
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Loading MuseIntelligence…</p>
+    <p><a href="/museintelligence-app/">Open the app</a></p>
+  </body>
+</html>

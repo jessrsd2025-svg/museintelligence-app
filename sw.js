@@ -117,6 +117,11 @@ self.addEventListener('fetch', (event) => {
   }
 
   // 2. Navigation requests for all 8 pages + Library: network-first, fall back to cached app shell, then /offline.html
+  // FIX 2026-12-02: GitHub Pages returns 404 for SPA routes (e.g.
+  // /library/doc?id=…) because no such file exists. When the network
+  // responds 404 for a same-origin navigation under /museintelligence-app/,
+  // serve the cached app shell (index.html) instead so the SPA router can
+  // render the route — do NOT return GitHub's 404 page to the user.
   if (request.mode === 'navigate' && url.origin === self.location.origin) {
     event.respondWith(
       (async () => {
@@ -125,6 +130,18 @@ self.addEventListener('fetch', (event) => {
           if (networkResp.ok) {
             const cache = await caches.open(SHELL_CACHE);
             cache.put('/museintelligence-app/', networkResp.clone());
+            return networkResp;
+          }
+          // 404 (or other non-OK) on an in-app route: fall through to the
+          // cached shell below instead of showing GitHub's 404 page.
+          if (
+            networkResp.status === 404 &&
+            url.pathname.startsWith('/museintelligence-app/')
+          ) {
+            const shell =
+              (await caches.match('/museintelligence-app/index.html')) ||
+              (await caches.match('/museintelligence-app/'));
+            if (shell) return shell;
           }
           return networkResp;
         } catch (_err) {
