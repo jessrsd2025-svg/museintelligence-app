@@ -80,6 +80,11 @@ may_never:
 specialist_responsibilities:
   - graph_context_reader
 
+skills:
+  - path: skills/museintelligence-sync/SKILL.md
+    commit: 7f899fb5ba82ec3b1d10bd3c6998b3d60078c733
+    note: "Attached per Human Supervisor E3 sign-off, 2026-12-02. Sync skill for MuseIntelligence (parent is sync operator; this contract compares the two repos for sync checks)."
+
 deliverable: GraphContextReport
 human_supervisor_gates:
   - D2

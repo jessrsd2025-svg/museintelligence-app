@@ -297,6 +297,19 @@ approvals:
   - decision: Deep Agents harness pin
     status: CANDIDATE
     note: "Pin candidate bbda2294c784600b507551eb7858d42de44b75d8 (0.7.42 release commit) must be re-verified via TOOL-GH-01 at Gate A3 before install. PC-003 RESOLVED by the 0.7.42 baseline update (2026-11-28): baseline 0.7.42, minimum >=0.7.42, pin bbda2294… agree. The old 87f6080d pin is superseded."
+  - decision: MuseIntelligence sync skill E3 sign-off and attachment
+    status: APPROVED
+    approved_by: Jesse Marshall
+    approved_on: "2026-12-02"
+    skill: skills/museintelligence-sync/SKILL.md
+    skill_commit: 7f899fb5ba82ec3b1d10bd3c6998b3d60078c733
+    skill_size: "201 lines / 29,525 bytes"
+    attached_to:
+      - parent (Muse, sync operator)
+      - agents/contracts/research.yaml
+      - agents/contracts/graph.yaml
+      - agents/contracts/gate.yaml
+    note: "SOURCE_REPORTED / GENERATED_ANALYSIS until further promotion; attachment does not assign VERIFIED_FACT. The §8 DeFi fold (daily Chainlink + DTCC update) is a separate pending update."
 
 release_gates:
   - id: Gate-A
