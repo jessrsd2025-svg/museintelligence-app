@@ -230,3 +230,38 @@ Chainlink is DTCC's data and interoperability partner for tokenized collateral. 
 - **asset_id:** one identifier per outcome — `token_id` for CTF markets, `position_id` for Protocol V2 markets (`yes.position_id if market.version == "v2" else yes.token_id`).
 - **Naming:** the Python SDK uses `get_*`. Polymarket's docs page lists `fetchOrderBook()` / `fetchPrice()` / `fetchMidpoint()` — those are the TypeScript SDK names. Do not copy `fetch*` names into Python code. Batch variants were not confirmed in Python — do not use them until confirmed from `src/polymarket/clients/public.py` or an example.
 - **Out of scope (hard prohibition, §5):** `SecureClient`, order creation/cancellation, wallet flows, and Perps APIs (experimental per the README). The tracker observes prices and books; it never trades. Polymarket/agents (autonomous trading) remains off-limits.
+
+## 10. App landing page — Live Feed and stablecoin snapshot (added 2026-12-06, Human Supervisor direction)
+
+The MuseIntelligence app (PWA) landing page — the Dashboard, the first screen after installation — shows the Live Feed. It is the same daily feed the tracker publishes to the blog Live Feed page, carried into the app so a user who just installed the app sees the current numbers immediately, without opening the blog first.
+
+### 10.1 What the landing page Live Feed shows
+
+- **The daily investment and trading snapshots from the blog daily update.** The same numbers the 09:00 CST tracker run publishes to the blog Live Feed page each morning: Chainlink + DTCC Treasury tokenization, BUIDL and the tokenized Treasury/MM funds, Polymarket, and the crypto-algorithms baseline. Every number carries its source and date. The feed is a daily snapshot, refreshed once a day by the 09:00 tracker run — never a live tick, never a live price widget.
+- **The app Library link under the feed**, so the user can open the full Library (all markdowns) from the landing page.
+- **A link to the blog Live Feed page** (`https://jessrsdincyahoocom.wordpress.com/live-feed/`) and to the Buyer Tools and Trading Tools pages, for the full reference.
+- **The same scope note as the blog feed:** SENTIMENT_ONLY (TOOL-MKT-01). Observation only. Market signals, never event evidence, never a causal claim, never trading advice, never a trade. All claims SOURCE_REPORTED until Human Supervisor sign-off at Gate E3.
+
+### 10.2 Stablecoin snapshot — who, what, when, where, how, why
+
+The landing page Live Feed carries a brief statistical stablecoin snapshot, answering who / what / when / where / how / why for stablecoin purchases. It is observation only (SENTIMENT_ONLY). It makes no recommendation, contains no "buy this" language, and is not trading or investment advice. Every figure carries its source and date; anything unverified is marked NOT STATED, not filled in by inference.
+
+- **Who — who buys and holds stablecoins.** The market is concentrated in two issuers: USDT ~59% and USDC ~24% of stablecoin supply (DefiLlama, Aug 13, 2026). Holders include DeFi users, exchanges, tokenized-fund investors (BUIDL and other tokenized Treasury/MM funds settle and pay in stablecoins), and institutions using them for 24/7 settlement. Holder counts and per-issuer holder breakdowns: NOT STATED unless a named source reports them.
+- **What — what a stablecoin is.** A USD-pegged token, backed 1:1 by reserves. Under the GENIUS Act (signed July 18, 2025; effective January 18, 2027), a payment stablecoin must hold 100% reserve backing in cash and short-term Treasuries, redeem daily at par, and publish monthly attestations. A stablecoin is a tokenized dollar for settlement and collateral, not an investment return — its yield, where one exists, comes from the reserve assets (e.g. a tokenized Treasury fund), not from the stablecoin itself.
+- **When — when the rules and the market changed.** GENIUS Act signed July 18, 2025; effective January 18, 2027. Market supply ~$308B (Aug 13, 2026, DefiLlama). Citi base case: $1.9T by 2030. The tracker reports the current supply and the GENIUS Act dates with their source; it does not project a supply figure beyond a named source's published forecast.
+- **Where — where stablecoins live.** On-chain (Ethereum and other L1s/L2s), on exchanges, in DeFi (lending, collateral, liquidity), and as the settlement leg for tokenized Treasury/MM funds (BUIDL's $100M 24/7 facility swaps BUIDL↔USDC atomically outside market hours). Chain-level supply splits: NOT STATED unless a named source reports them.
+- **How — how a stablecoin purchase works (observed, never executed).** A buyer acquires a stablecoin on an exchange or on-chain (swap, mint, or transfer), holds it in a wallet, and redeems it at par with the issuer (daily redemption at par under the GENIUS Act). The tracker observes the mechanism; it never executes a purchase, never holds a key, never moves funds. Fees, minimums, and eligibility for any specific issuer: NOT STATED unless a named source reports them.
+- **Why — why people buy and hold them.** Stable value (a dollar that does not move with crypto prices), 24/7 settlement outside market hours, collateral use (only ~6% of $46B in tokenized assets is used as collateral today — RedStone estimate, Dec 2, 2026, not DTCC data; 2027 is framed as the year of utilization), and DeFi access. The tracker reports the stated reasons as observed market behaviour; it does not endorse any reason as a recommendation.
+
+### 10.3 Refresh and provenance
+
+- The landing page Live Feed refreshes on the same daily cadence as the blog Live Feed page: the 09:00 CST tracker run. The app shows the snapshot's date and time ("Last updated: <date> — 09:00 CST daily tracker run") and the next refresh time. If nothing new happened in a section, the feed says so in one line rather than padding or fabricating.
+- Every number on the landing page feed carries its source and date, exactly as on the blog Live Feed page. The app does not invent a number, a price, or a market call.
+- The stablecoin snapshot figures are the verified facts in §10.2 (GENIUS Act dates and rules; DefiLlama supply and shares; Citi base case; RedStone collateral-use estimate). Any figure not in §10.2 or not from the day's tracker run is NOT STATED.
+- The landing page feed is read-only. It does not trade, does not place an order, does not hold a key, does not move funds, and does not link to a buy/trade execution flow. Links out go to the blog pages and to public documentation (Chainlink docs, Polymarket, Castle Labs, Chronicle Labs) — never to an exchange checkout or a wallet.
+
+### 10.4 Governance fit
+
+- The landing page Live Feed and stablecoin snapshot are market signals (SENTIMENT_ONLY, TOOL-MKT-01), unless a figure is a verified attestation (PoR / DTCC same-CUSIP entitlement). A stablecoin supply figure is a market observation; a GENIUS Act rule is a published statute, not a market signal — cite the statute, not the market, for the rule.
+- No causal claim (PC-001 fail-closed). A stablecoin does not "cause" a market outcome; the tracker describes observation only.
+- All claims SOURCE_REPORTED until Human Supervisor sign-off at Gate E3. The stablecoin snapshot is not trading advice, not investment advice, and not a recommendation.
