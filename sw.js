@@ -18,26 +18,41 @@ const SHELL_ASSETS = [
   '/museintelligence-app/pwa-maskable-512x512.png',
   '/museintelligence-app/apple-touch-icon.png',
   '/museintelligence-app/data/library-index.json',
+  '/museintelligence-app/assets/index-BFugcGpp.js',
+  '/museintelligence-app/assets/index-CHxtS02Y.css',
+  // (FIX 2026-12-06, error #4: replaced at build time by
+  // scripts/generate-sw-precache.mjs with the hashed Vite output bundles
+  // '/museintelligence-app/assets/index-*.js' and '*.css', so a first-visit
+  // offline launch does not go blank. This file is the source template;
+  // only dist/sw.js carries the generated list.)
 ];
 
 self.addEventListener('install', (event) => {
+  // FIX 2026-12-06 (error #9): skipWaiting chained inside waitUntil so it
+  // cannot race precaching.
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS))
+    caches
+      .open(SHELL_CACHE)
+      .then((cache) => cache.addAll(SHELL_ASSETS))
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
+  // FIX 2026-12-06 (error #9): clients.claim chained inside waitUntil so it
+  // cannot race old-cache cleanup.
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => !ACTIVE_CACHES.includes(key))
-          .map((key) => caches.delete(key))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => !ACTIVE_CACHES.includes(key))
+            .map((key) => caches.delete(key))
+        )
       )
-    )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 function isRawGitHubMarkdown(url) {
@@ -59,6 +74,19 @@ function isStaticShellAsset(url) {
     url.pathname.endsWith('.css') ||
     url.pathname.endsWith('.js') ||
     url.pathname.endsWith('.woff2')
+  );
+}
+
+// FIX 2026-12-06 (error #9): app data JSON files (e.g. a future Live Feed
+// snapshot at /museintelligence-app/data/live-feed.json) get a network-first
+// DATA_CACHE route. library-index.json is excluded — it stays on the
+// shell/cache-first path above (branch 3).
+function isAppDataJson(url) {
+  if (url.origin !== self.location.origin) return false;
+  return (
+    url.pathname.startsWith('/museintelligence-app/data/') &&
+    url.pathname.endsWith('.json') &&
+    url.pathname !== '/museintelligence-app/data/library-index.json'
   );
 }
 
@@ -129,7 +157,9 @@ self.addEventListener('fetch', (event) => {
           const networkResp = await fetch(request);
           if (networkResp.ok) {
             const cache = await caches.open(SHELL_CACHE);
-            cache.put('/museintelligence-app/', networkResp.clone());
+            // FIX 2026-12-06 (error #9): await the write so a failed put
+            // surfaces instead of racing the response.
+            await cache.put('/museintelligence-app/', networkResp.clone());
             return networkResp;
           }
           // 404 (or other non-OK) on an in-app route: fall through to the
@@ -154,6 +184,36 @@ self.addEventListener('fetch', (event) => {
             status: 503,
             headers: { 'Content-Type': 'text/plain; charset=utf-8' },
           });
+        }
+      })()
+    );
+    return;
+  }
+
+  // 2b. App data JSON (e.g. a future Live Feed snapshot): network-first
+  // via DATA_CACHE, falling back to the cached copy, else a 503 JSON.
+  // Must sit before the static-asset branch; library-index.json is excluded
+  // by isAppDataJson and still matches the shell path in branch 3.
+  if (isAppDataJson(url)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(DATA_CACHE);
+        try {
+          const networkResp = await fetch(request);
+          if (networkResp.ok) {
+            await cache.put(request, networkResp.clone());
+            return networkResp;
+          }
+          const cached = await cache.match(request);
+          if (cached) return cached;
+          return networkResp;
+        } catch (_err) {
+          const cached = await cache.match(request);
+          if (cached) return cached;
+          return new Response(
+            JSON.stringify({ error: 'Offline and no cached copy of this data file yet.' }),
+            { status: 503, headers: { 'Content-Type': 'application/json' } }
+          );
         }
       })()
     );
