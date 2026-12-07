@@ -18,8 +18,8 @@ const SHELL_ASSETS = [
   '/museintelligence-app/pwa-maskable-512x512.png',
   '/museintelligence-app/apple-touch-icon.png',
   '/museintelligence-app/data/library-index.json',
-  '/museintelligence-app/assets/index-BFugcGpp.js',
-  '/museintelligence-app/assets/index-CHxtS02Y.css',
+  '/museintelligence-app/assets/index-Bm4RF6GT.css',
+  '/museintelligence-app/assets/index-DzgkeXfd.js',
   // (FIX 2026-12-06, error #4: replaced at build time by
   // scripts/generate-sw-precache.mjs with the hashed Vite output bundles
   // '/museintelligence-app/assets/index-*.js' and '*.css', so a first-visit
@@ -194,6 +194,10 @@ self.addEventListener('fetch', (event) => {
   // via DATA_CACHE, falling back to the cached copy, else a 503 JSON.
   // Must sit before the static-asset branch; library-index.json is excluded
   // by isAppDataJson and still matches the shell path in branch 3.
+  // PORT 2026-12-07 (from AI Studio branch 2.5): store network responses
+  // with X-Muse-Cached-At / X-Muse-From-Cache 'false' headers and return
+  // cache fallbacks with X-Muse-From-Cache 'true', so the Live Feed can
+  // label a cached feed with its cached timestamp.
   if (isAppDataJson(url)) {
     event.respondWith(
       (async () => {
@@ -201,15 +205,43 @@ self.addEventListener('fetch', (event) => {
         try {
           const networkResp = await fetch(request);
           if (networkResp.ok) {
-            await cache.put(request, networkResp.clone());
+            const bodyText = await networkResp.clone().text();
+            const cachedAt = new Date().toISOString();
+            const headers = new Headers(networkResp.headers);
+            headers.set('X-Muse-Cached-At', cachedAt);
+            headers.set('X-Muse-From-Cache', 'false');
+            await cache.put(
+              request,
+              new Response(bodyText, {
+                status: networkResp.status,
+                statusText: networkResp.statusText,
+                headers,
+              })
+            );
             return networkResp;
           }
           const cached = await cache.match(request);
-          if (cached) return cached;
+          if (cached) {
+            const cachedBody = await cached.text();
+            const cachedHeaders = new Headers(cached.headers);
+            cachedHeaders.set('X-Muse-From-Cache', 'true');
+            return new Response(cachedBody, {
+              status: 200,
+              headers: cachedHeaders,
+            });
+          }
           return networkResp;
         } catch (_err) {
           const cached = await cache.match(request);
-          if (cached) return cached;
+          if (cached) {
+            const cachedBody = await cached.text();
+            const cachedHeaders = new Headers(cached.headers);
+            cachedHeaders.set('X-Muse-From-Cache', 'true');
+            return new Response(cachedBody, {
+              status: 200,
+              headers: cachedHeaders,
+            });
+          }
           return new Response(
             JSON.stringify({ error: 'Offline and no cached copy of this data file yet.' }),
             { status: 503, headers: { 'Content-Type': 'application/json' } }
