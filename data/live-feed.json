@@ -2,40 +2,41 @@
   "schema_version": "1.0",
   "epistemic_tag": "SENTIMENT_ONLY",
   "tool_id": "TOOL-MKT-01",
-  "last_updated": "Last updated: Dec 7, 2026 — 09:00 CST daily tracker run",
-  "next_refresh": "Dec 8, 2026 09:00 CST",
-  "snapshot_timestamp_utc": "2026-12-07T15:00:00Z",
+  "last_updated": "Last updated: Dec 8, 2026 — 10:42 CST ReadingRoom run",
+  "next_refresh": "Dec 9, 2026 10:42 CST",
+  "snapshot_timestamp_utc": "2026-12-08T16:42:00Z",
   "groups": [
     {
       "id": "chainlink-dtcc",
       "title": "Chainlink + DTCC",
       "items": [
-        "First 23/5 overnight session opened Sun Dec 6, 9:00pm ET — Nasdaq systems normal, no new halts (MLQ.ai check of Nasdaq status page, 9:38pm ET). Nvidia most active at ~2.76M shares by 9:39pm ET, $136.80 vs Friday's $138.63 close; spreads ~4x wider than regular hours. No exchange-published total overnight volume yet.",
-        "Chainlink Data Streams added new feeds Dec 7, 08:07 CST (docs.chain.link changelog): XAU/USD, XAG/USD, GOOGL, AAPL, NVDA, TSLA, MSFT, MSTR, HOOD, CRCL and more, many with Regular / Extended / Overnight Hours variants; Early Access on Bob, Linea, Unichain.",
-        "No new DTCC announcement. Collateral AppChain timeline unchanged: Q4 2026 production target vs 'early next year' vs H1 2027 (Pickett)."
+        "LCH (LSEG clearinghouse) completed three tokenised-collateral pilots, announced Dec 7, 2026: Euroclear D-FMI gov bonds, tokenised US Treasuries via J.P. Morgan Kinexys TCN, and tokenised central bank money via ECB Pontes/Banque de France — all outside settlement hours, on non-Chainlink rails. No launch timetable, no volumes stated.",
+        "Chainlink Data Streams changelog Dec 7, 2026 21:53 UTC: large batch incl. USTB/USD, deJTRSY/USD, TLT/USD, XAU/XAG, FX, equity Regular/Extended/Overnight variants, tokenized-equity feeds. Per-feed brand-new status NOT STATED.",
+        "Lido wstETH CCIP 2.0 upgrade today Dec 8: lanes paused 10:00-24:00 UTC (Monad, MegaETH, Robinhood Chain, Ethereum); other routes operational; completion NOT STATED yet.",
+        "No new DTCC announcement. Collateral AppChain timeline conflicted: Q4 2026 first-deployment target vs H1 2027 go-live (Tom Pikett)."
       ]
     },
     {
       "id": "buidl-treasuries",
       "title": "BUIDL / tokenized Treasuries",
       "items": [
-        "BUIDL $1.66B, flat for a third straight day, 9 chains (Castle Labs, Dec 7). 12 largest tokenized Treasury/MM funds $12.00B, unchanged. USDY $2.36B, USYC $2.23B.",
-        "Amundi SAFO $2.2B euro share class passed BUIDL in the tokenized-fund ranking — ranking context only, different product (overnight swap fund)."
+        "BUIDL $1.81B on-chain (Castle Labs, Dec 8, 2026; 15.0%, +17.1% 7d, Ethereum 39.7% + 8 more chains), up from $1.66B flat Dec 5-7. 12 largest tokenized Treasury/MM funds $12.11B; USDY $2.36B, USYC $2.23B.",
+        "BUIDL AUM unreconciled vs >$2.5B panel claims — carried, no reconciliation published."
       ]
     },
     {
       "id": "polymarket",
       "title": "Polymarket",
       "items": [
-        "No new Polymarket item in the last 24 hours."
+        "No new Polymarket item in the last 24 hours. Zero live reads pulled Dec 8; py-sdk PublicClient placeholders only."
       ]
     },
     {
       "id": "crypto-algorithms",
       "title": "Crypto algorithms",
       "items": [
-        "OpenAI + Anthropic joint statement Dec 5 (anthropic.com): researchers at both labs separately found weaknesses in some internet cryptography while testing unreleased models; the weaknesses do NOT affect NIST's post-quantum standards and are not an immediate threat; unrelated to Anthropic's Nov 30 lattice papers; no algorithm named; both labs accelerating their own PQC migrations to H1 2027.",
-        "CIRG: still exactly one statement (verified live Dec 7). No FIPS 206/207 draft. EO 14412 clocks unchanged — FAR rule due Dec 19, 2026."
+        "Chrome/Edge will stop trusting ECDSA P-256 CA keys from Mar 15, 2027 (Chrome announced Dec 3, 2026; corroborated Dec 4-7). No practical P-256 break established; no established link to undisclosed discoveries.",
+        "Nothing new from CIRG/NIST/NSA/ONCD/CISA. CIRG Statement 1 only, no Statement 2. No FIPS 206/207 draft. EO 14412 clocks: FAR rule due Dec 19, 2026; CNSA 2.0 gate Jan 1, 2027; CBoM guidance Mar 19, 2027."
       ]
     }
   ],
