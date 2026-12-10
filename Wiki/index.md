@@ -1,64 +1,35 @@
-# Wiki / Index — MuseIntelligence ICD203
+# Wiki/index.md — MuseIntelligence ICD 203 Knowledge Base
 
-Renderings of Strategic Dynamics. Configured platform on Neo4j.
-Public corpus, public repository, live graph.
-Keyphrase: Fail-Closed Same-PIID Notary: Pinned AI Assists, Verified
-Graphs Gate, Oracles Attest, Humans Adjudicate.
+## 1. Executive Overview & Analytic Standards
+### 1.1 ICD 203 Compliance Charter (Sourcing, Uncertainty, Non-Corroboration)
+### 1.2 Scope of Single Point of Entry (Touchpoints Served Inventory)
+### 1.3 Program Record: GSA VFRI Submission (Dec 8–9, 2026)
+## 2. Architecture & Design Patterns
+### 2.1 Same-PIID Digital Twin Architecture (Adapted from DTCC Same-CUSIP Pattern)
+### 2.2 Blockchain as Tamper-Evident Notary, Never Judge
+### 2.3 Merkle Transparency Log Alternative Architecture
+### 2.4 Chainlink Oracle Attestation Flow
+## 3. Data & Verification Baselines
+### 3.1 Neo4j Knowledge Graph Baseline (Point-in-Time: 1,792 Nodes / 7,743 Rels)
+### 3.2 Prohibited Predicates Verification Log (Zero Verified)
+### 3.3 Gate Matrix Specification (16 PASS / 2 MANUAL)
+## 4. AI, Retrieval & Staging Controls
+### 4.1 Hugging Face Open-Source Layer Policy (Pinned SHAs & Air-Gapped Option)
+### 4.2 Evidentiary Boundary: Embeddings != Evidence; Similarity != Corroboration
+### 4.3 `SENTIMENT_ONLY` Handling Standard
+### 4.4 AI-Studio-First Workflow Prior to Publish or Send
+## 5. Security, Fail-Closed & Post-Quantum Roadmap
+### 5.1 PC-001 Fail-Closed Control Specification
+### 5.2 EO 14412 PQC Roadmap Alignment (ML-KEM 2030 / ML-DSA 2031 — Not PQC-Complete)
+## 6. Reference Artifacts & Runbooks
+### 6.1 Links to `AGENTS.md` and `Skills.md`
+### 6.2 Overstatement Red-Lines & Review Checklist
+### 6.3 Glossary of Canonical Terms
 
-## Overview
-Fail-closed indicator governance: provenance before promotion,
-two-source corroboration before a flag surfaces, prohibited causal
-inferences refused at the schema level, human-only determinations.
-The indicator is a flag for human due diligence, never a fraud
-determination. Corpus: 593 blog posts; app Library 605 documents
-(snapshot; posts are a subset, not additive).
+## Exact correction lines (Gemini 4 Neon, AI Studio, Dec 10, 2026)
 
-## Same-PIID digital twin
-Following the DTCC Digital Twin pattern (same CUSIP on-chain twin),
-each covered contract keeps its PIID; the twin carries only canonical
-hashes, timestamps, and state transitions (registered, awarded,
-modified, flagged for review, cleared after correction). Analogy
-limit stated: PIIDs are non-tradable sovereign legal instruments,
-not collateral. Twin reconciliation is read/propose; humans adjudicate.
-
-## Blockchain notary, never judge
-Hash anchoring proves a record existed unchanged; humans decide what
-it means. Tamper-evident, not un-rewritable (validator governance,
-finality/reorg, metadata exposure are real risks). A Merkle
-transparency log (RFC 6962 / Sigstore pattern) may deliver the notary
-function with lower attack surface — dual-notary design keeps both.
-
-## Chainlink flow
-Signed, timestamped oracle attestations for registration/exclusion
-status; Data Feeds/Data Streams/Proof of Reserve patterns; CCIP where
-cross-chain anchoring is required. Classical ECDSA/EdDSA signatures
-sit in tension with EO 14412 until NIST PQC migration — stated plainly,
-no PQC signature capability claimed today.
-
-## Baselines (point-in-time)
-Neo4j AuraDB live Dec 8, 2026: 1,792 nodes, 7,743 relationships,
-three layers (repository map, blog ontology, knowledge graph).
-Prohibited predicates verified zero at that snapshot — dated audit
-result, allowlist-enforced, not an unbounded runtime guarantee.
-Gates 16 PASS / 2 MANUAL human.
-
-## Hugging Face policy
-Open-source retrieval layer (LIBERTAS lattice): hash-pinned weights,
-air-gapped local inference, reproducible-with-caveats scores.
-Embeddings retrieval only, never evidence; similarity is not
-corroboration. SENTIMENT_ONLY for market signals (TOOL-MKT-01).
-
-## Process
-AI-Studio-first: JustAskGemini + JustAskMuse grading, corrections
-folded, before publish/send. PC-001 fail-closed. EO 14412 roadmap:
-ML-KEM by Dec 31, 2030, ML-DSA/SLH-DSA by Dec 31, 2031; aligned
-blueprint, not federal compliance claim, not PQC-complete.
-
-## Milestone
-GSA VFRI response submitted Dec 8-9, 2026 to the point of contact
-ahead of the Dec 10, 2026 deadline. Submission milestone only —
-no GSA endorsement, interest, or selection is claimed.
-
-## Limits, plainly
-Prototype on our own corpus. No vendor data. No federal past
-performance. No performance statistics, because none exist honestly.
+- **Live Graph Snapshot (Point-in-Time):** Neo4j AuraDB recorded `1,792` nodes and `7,743` relationships as of `[YYYY-MM-DD UTC]`. Prohibited predicates were verified at `0` at that point-in-time snapshot; this is a dated audit result, not an unbounded runtime guarantee.
+- **Corpus Inventory:** `593` posts and `605` documents as of `[YYYY-MM-DD]` *(explicitly state whether mutually exclusive = 1,198 items, or 593 posts subset within 605 total documents)*.
+- **Stack Layer Boundaries:** Hugging Face serves strictly as the open-source retrieval layer. Blockchain integration operates exclusively as a tamper-evident notary for artifact integrity—not as an analytic truth oracle.
+- **Post-Quantum Roadmap:** Cryptographic planning tracks `ML-KEM` (2030) and `ML-DSA` (2031) milestones under `[verify exact EO 14412 citation prior to publish]`; current systems are roadmap-aligned, not PQC-complete.
+- **Procurement Status (PC-001 Hold):** GSA VFRI record (`Dec 8-9, 2026`) is held pending date/tense verification *(confirm past submission year vs. scheduled target window before public release)*.

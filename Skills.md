@@ -1,56 +1,31 @@
-# Skills.md — MuseIntelligence ICD203
+# Skills.md — Verified Skill Catalog & Execution Contracts
 
-Deterministic skills verify; probabilistic skills propose. No skill
-holds direct execution authority. PC-001 fail-closed throughout.
-Keyphrase: Fail-Closed Same-PIID Notary: Pinned AI Assists, Verified
-Graphs Gate, Oracles Attest, Humans Adjudicate.
+## 1. Skill Classification & Risk Tiers
+### 1.1 Deterministic Skills (Verifiable, Replayable, Auditable)
+### 1.2 Probabilistic Skills (Non-Evidentiary, `SENTIMENT_ONLY` / Retrieval)
+### 1.3 Prohibited Actions (Direct Contract Execution, Unpinned Weights, Adjudication)
+## 2. Hugging Face Retrieval & Model Skills
+### 2.1 `hf.verify_pinned_sha` — Hash Verification Against Approved Manifest
+### 2.2 `hf.retrieve_candidates` — Non-Evidentiary Document/Clause Candidate Fetch
+### 2.3 `hf.tag_sentiment_only` — Strict `SENTIMENT_ONLY` Classification Wrapper
+### 2.4 `hf.run_airgapped_inference` — Offline Containerized Inference Dispatch
+## 3. Neo4j Graph Verification Skills
+### 3.1 `graph.snapshot_audit` — Point-in-Time Baseline Check (1,792 Nodes / 7,743 Rels)
+### 3.2 `graph.verify_prohibited_predicates` — Zero-Tolerance Prohibited Predicate Scan
+### 3.3 `graph.evaluate_gates` — Deterministic 16 PASS / 2 MANUAL Gate Reporter
+## 4. Digital Twin & Notary Skills
+### 4.1 `twin.map_same_piid` — DTCC Same-CUSIP Pattern Adapted to Same-PIID Binding
+### 4.2 `oracle.verify_chainlink_attestation` — Signed Attestation Proof Validation
+### 4.3 `notary.submit_hash_anchor` — Blockchain Tamper-Evident Notary Anchor (Post-HITL)
+### 4.4 `notary.append_merkle_log` — Merkle Transparency Log Alternative Anchor
+## 5. Governance, Staging & Crypto-Agility Skills
+### 5.1 `stage.ai_studio_preflight` — Mandatory Staging Package Before Publish/Send
+### 5.2 `gate.pc001_fail_closed` — Hard Stop on Missing Proof, Hash Mismatch, or Manual Gate
+### 5.3 `crypto.check_eo14412_profile` — Crypto-Agility Readiness Check (ML-KEM 2030 / ML-DSA 2031)
 
-## Prohibited actions (all skills)
-Minting CONTROLS/OWNS/FINANCES/EXECUTES_C2; downgrading prohibited
-predicates to RELATED_TO; promoting similarity to corroboration;
-treating sentiment as event evidence; publishing/sending without
-AI-Studio-first grading; graph writes from agent environments;
-unpinned model execution on vendor data; claiming PQC-complete status.
+## Exact correction lines (Gemini 4 Neon, AI Studio, Dec 10, 2026)
 
-## Hugging Face skills (probabilistic, advisory)
-- `hf.verify_pinned_sha` — deterministic check: model/tokenizer/runtime
-  hashes match pinned manifest (safetensors). Fail = halt.
-- `hf.retrieve_candidates` — embedding similarity retrieval; candidates
-  only, labeled analysis, confidence 0.0, never evidence.
-- `hf.tag_sentiment_only` — SENTIMENT_ONLY classification (TOOL-MKT-01);
-  never a causal claim, never trading advice.
-- `hf.run_airgapped_inference` — local inference, no egress; provenance
-  (model, version, date, hash) attached to every output.
-
-## Graph skills (deterministic, read-only)
-- `graph.snapshot_audit` — dated node/relationship counts vs committed
-  migrations; point-in-time, not a runtime guarantee.
-- `graph.verify_prohibited_predicates` — CONTROLS/OWNS/FINANCES/
-  EXECUTES_C2/RELATED_TO count; expected zero, verified per snapshot.
-- `graph.evaluate_gates` — AEQUITAS 18 gates; 16 PASS automated,
-  D2/E3 MANUAL; automated pass never substitutes for human gates.
-
-## Digital twin skills
-- `twin.map_same_piid` — propose same-PIID twin mapping (DTCC same-CUSIP
-  pattern adapted); read/propose only, humans adjudicate. PIIDs are
-  non-tradable sovereign legal instruments; twin carries hashes,
-  timestamps, state transitions only — never PII on-chain.
-
-## Oracle and notary skills
-- `oracle.verify_chainlink_attestation` — verify signed, timestamped
-  Chainlink-style attestation (registration/exclusion status); classical
-  ECDSA tension with EO 14412 stated until PQC migration.
-- `notary.submit_hash_anchor` — canonical (RFC 8785) hash anchoring of
-  award/modification/evidence packets; tamper-evident, not un-rewritable.
-- `notary.append_merkle_log` — append-only Merkle transparency log
-  (RFC 6962 pattern) as simpler notary alternative; inclusion proofs.
-
-## Staging and gate skills
-- `stage.ai_studio_preflight` — JustAskGemini + JustAskMuse grading of
-  complete draft, corrections folded, before publish/send; hold if
-  neither Gemini surface can grade.
-- `gate.pc001_fail_closed` — six-trigger halt; quarantine; no downgrade.
-- `crypto.check_eo14412_profile` — ML-KEM (FIPS 203) key establishment
-  by Dec 31, 2030; ML-DSA/SLH-DSA (FIPS 204/205) signatures by
-  Dec 31, 2031; roadmap-aligned, not PQC-complete; ML-KEM transport-only,
-  never on-chain signatures.
+- **Retrieval Boundary (Hard Firewall):** Embeddings generated through the Hugging Face open-source retrieval layer are strictly for candidate retrieval—never cited, weighted, or promoted as evidence under ICD 203.
+- **DeFi Tracker Classification:** All DeFi tracker outputs are tagged `SENTIMENT_ONLY`. They represent market/social signal monitoring only and do not constitute verified evidence, causal findings, or investment advice.
+- **Sync Convergence Scope:** Sync convergence aligns technical state across configured artifacts and graph layers only; analytic release still requires `16 PASS` automated gates, `2 MANUAL` human approvals, and `PC-001` fail-closed clearance.
+- **Governance Skill Authority:** Governance skills execute checks within `Human Policy > AGENTS.md > AEQUITAS > Task Contract > CHAIN.md > Model Preference` and cannot publish or send without AI-Studio-first review (`JustAskGemini` + `JustAskMuse`).
