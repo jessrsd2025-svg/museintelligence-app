@@ -2,41 +2,40 @@
   "schema_version": "1.0",
   "epistemic_tag": "SENTIMENT_ONLY",
   "tool_id": "TOOL-MKT-01",
-  "last_updated": "Last updated: Dec 8, 2026 — 10:42 CST ReadingRoom run",
-  "next_refresh": "Dec 9, 2026 10:42 CST",
-  "snapshot_timestamp_utc": "2026-12-08T16:42:00Z",
+  "last_updated": "Last updated: Dec 10, 2026 — 10:44 CST",
+  "next_refresh": "Dec 11, 2026 10:42 CST",
+  "snapshot_timestamp_utc": "2026-12-10T16:44:00Z",
   "groups": [
     {
       "id": "chainlink-dtcc",
       "title": "Chainlink + DTCC",
       "items": [
-        "LCH (LSEG clearinghouse) completed three tokenised-collateral pilots, announced Dec 7, 2026: Euroclear D-FMI gov bonds, tokenised US Treasuries via J.P. Morgan Kinexys TCN, and tokenised central bank money via ECB Pontes/Banque de France — all outside settlement hours, on non-Chainlink rails. No launch timetable, no volumes stated.",
-        "Chainlink Data Streams changelog Dec 7, 2026 21:53 UTC: large batch incl. USTB/USD, deJTRSY/USD, TLT/USD, XAU/XAG, FX, equity Regular/Extended/Overnight variants, tokenized-equity feeds. Per-feed brand-new status NOT STATED.",
-        "Lido wstETH CCIP 2.0 upgrade today Dec 8: lanes paused 10:00-24:00 UTC (Monad, MegaETH, Robinhood Chain, Ethereum); other routes operational; completion NOT STATED yet.",
-        "No new DTCC announcement. Collateral AppChain timeline conflicted: Q4 2026 first-deployment target vs H1 2027 go-live (Tom Pikett)."
+        "No new DTCC announcement in the Dec 9-10 window. Collateral AppChain timeline both attributed: Q4 2026/before year-end target vs H1 2027/early next year. DTS volumes NOT STATED.",
+        "ADGM OASER (Dec 9, 2026): 13 institutions convened to develop a SOFR-anchored onchain secured funding reference; initial use tokenized U.S. Treasuries intraday/term repo. Proposed framework; no final methodology or rate yet.",
+        "Chainlink Data Streams changelog batches Dec 10, 2026 08:05 UTC incl. SGOV/AGG/PoR feeds — bulk coverage widening."
       ]
     },
     {
       "id": "buidl-treasuries",
       "title": "BUIDL / tokenized Treasuries",
       "items": [
-        "BUIDL $1.81B on-chain (Castle Labs, Dec 8, 2026; 15.0%, +17.1% 7d, Ethereum 39.7% + 8 more chains), up from $1.66B flat Dec 5-7. 12 largest tokenized Treasury/MM funds $12.11B; USDY $2.36B, USYC $2.23B.",
-        "BUIDL AUM unreconciled vs >$2.5B panel claims — carried, no reconciliation published."
+        "BUIDL $2.0B onchain (Castle Labs, Dec 10, 2026; 16.3%, Ethereum 45.9% + 8 chains), up from $1.96B Dec 9; rwatracker $1.99B corroborates. 12 largest tokenized Treasury/MM funds $12.27B flat vs Dec 9; USYC $2.37B largest, USDY $2.35B.",
+        "BUIDL live on ADI Chain Dec 10, 2026 via Securitize (ADI Foundation release); amount on ADI NOT STATED. Still below >$2.5B panel claim, unreconciled."
       ]
     },
     {
       "id": "polymarket",
       "title": "Polymarket",
       "items": [
-        "No new Polymarket item in the last 24 hours. Zero live reads pulled Dec 8; py-sdk PublicClient placeholders only."
+        "No new Polymarket item in the Dec 9-10 window. Zero live reads pulled; py-sdk PublicClient placeholders only."
       ]
     },
     {
       "id": "crypto-algorithms",
       "title": "Crypto algorithms",
       "items": [
-        "Chrome/Edge will stop trusting ECDSA P-256 CA keys from Mar 15, 2027 (Chrome announced Dec 3, 2026; corroborated Dec 4-7). No practical P-256 break established; no established link to undisclosed discoveries.",
-        "Nothing new from CIRG/NIST/NSA/ONCD/CISA. CIRG Statement 1 only, no Statement 2. No FIPS 206/207 draft. EO 14412 clocks: FAR rule due Dec 19, 2026; CNSA 2.0 gate Jan 1, 2027; CBoM guidance Mar 19, 2027."
+        "Nothing new in ~24h from CIRG/NIST/NSA/ONCD/CISA as of Dec 10, 2026. CIRG Statement 1 only; no FIPS 206/207 draft.",
+        "EO 14412 clocks: FAR rule due Dec 19, 2026 (T-9); CNSA 2.0 gate Jan 1, 2027; CBoM guidance Mar 19, 2027. EO-aligned, not mandated. ML-KEM transport-only; on-chain signature gap unchanged."
       ]
     }
   ],
