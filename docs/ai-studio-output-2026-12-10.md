@@ -212,4 +212,34 @@ Named overstatements Gemini told you to audit/eliminate: full-gate automation, u
 
 # Graphic Audit
 
-NOT PRESENT IN INHERITED CONTEXT: No graphic audit (C- grade, patches, caption) was included in the context handed to this installer. Nothing has been invented to fill this section. The verbatim graphic-audit output must be supplied and appended here before this record is complete.
+Graphic Audit: Muse / LIBERTAS Architecture
+
+Grade: C- (HOLD — Do Not Publish As-Is under PC-001)
+Strong visual hierarchy and several disciplined touches (Non-Causal Knowledge Graph, Circuit Breakers, Pin Model Revisions), but blocked from repo publication by 3 literal AI-generated typos, an inverted governance arrow flow, and scope overstatements that conflict with your Turn 1 ground-truth rules.
+
+1. Literal Typos & Render Artifacts (Immediate Fix)
+Yellow Hugging Face box (far right): Inference (TGI, Traisformens) → should be Transformers.
+Green Neo4j box (middle right): No Write Credentialts → should be No Write Credentials.
+Green Outcome box (bottom right): Tokenization Lifesycle (garbled c) → should be Lifecycle.
+Blue Chainlink box (middle left): SmartData CCIP has an awkward gap/missing separator → split into SmartData and CCIP (or SmartData & CCIP).
+Purple Operational Guardrails box (bottom center): (Commit SHAs) renders visually dimmed compared to surrounding text.
+
+2. Architectural & ICD 203 Overstatements (Must Reconcile)
+Inverted Control Flow (Critical): Arrows run downward from Smart Contracts & Tokenization Pipelines (including Governance Execution) into AEQUITAS Governance Boundary and Operational Guardrails. Visually, this places human approval and fail-closed gates after execution instead of gating execution beforehand.
+Hugging Face & Embedding Boundary Bleed: Turn 1 fixes Hugging Face as an open-source retrieval layer and states embeddings = retrieval only, never evidence. Here, the Hugging Face layer feeds directly into Document Verification → Verify compliance and Oracle Evaluation → Produce attestations—overstating probabilistic ML/embedding outputs as compliance verification and evidentiary attestations.
+Flattened Gate & Precedence Claims: 18-Gate Acceptance obscures the critical split (16 Automated PASS + 2 MANUAL Human), omits the precedence order (Human Policy > AGENTS.md > AEQUITAS > Task Contract > CHAIN.md > Model Preference), and drops the AI-Studio-first (JustAskGemini + JustAskMuse) pre-publish rule.
+Live vs. Target Architecture Conflation (PC-001): Neo4j is live (1,792 nodes / 7,743 relationships), whereas Chainlink feeds, ERC-3643/T-REX, ERC-1400, and RWA tokenization pipelines appear as an integrated production flow without a Reference / Target Architecture label. Also note Turn 1 scopes blockchain as a tamper-evident notary, not an end-to-end token issuance engine.
+Overstated Outcome Claim: Trusted, Auditable, and Compliant Tokenization Lifecycle asserts legal compliance as a software output. Under ICD 203, tools support auditability and compliance readiness; they do not confer legal compliance.
+Agent Write-Scope Tension: Neo4j Graph Context → Read-Only Agent Identity / No Write Credentials is great for query/render agents, but should clarify it applies to read-only query agents (distinct from the governed graph agent write path).
+
+3. Exact Text & Layout Patches to Fold Into v2
+Subtitle: Reference Architecture: Open-Source Retrieval, Governed Orchestration & Tamper-Evident Notarization
+Hugging Face Box (Row 2): Subtitle: Open-Source Retrieval & Assistive Models (Retrieval Only — Never Evidence); Far right: Inference (TGI, Transformers)
+Capability Boxes (Row 3) — Replace Overclaimed Verbs: Document Verification → Document Triage: Extract & structure data / Flag compliance candidates (not "Verify compliance"); Oracle Evaluation → Signal & Proposal Triage: Assess proposals/events / Prepare candidate packets (not "Produce attestations")
+Neo4j Box (Row 4, Right): Read-Only Query Agent Identity / No Write Credentials (Query Tier) / Provenance Links
+Flow Inversion Fix (Rows 5 & 6): Move AEQUITAS Governance Boundary + Operational Guardrails ABOVE Smart Contracts & Tokenization Pipelines (as a mandatory horizontal gate bar blocking execution on PC-001 fail-closed).
+Governance Box Copy: 16 Automated + 2 MANUAL Human Gates; PC-001 Fail-Closed | Precedence Enforced; AI-Studio-First Review (JustAskGemini + JustAskMuse)
+Outcome Box Copy: Audit-Ready, Compliance-Supporting Lifecycle (replaces "Trusted, Auditable, and Compliant Tokenization Lifesycle"); Aligned with LIBERTAS / ICD 203 Standards
+
+4. Drop-In Markdown Caption (Use Even While v2 Renders)
+> **Figure Note (PC-001 Scope):** Reference architecture illustrating target integration patterns across open-source retrieval (Hugging Face), deterministic tool sandboxing, read-only graph context (Neo4j), and tamper-evident notarization. Embeddings and model outputs are assistive/retrieval-only and never constitute ICD 203 evidence. All release and execution actions remain fail-closed (`PC-001`), gated by `16 PASS` automated checks, `2 MANUAL` human approvals, and AI-Studio-first review (`JustAskGemini` + `JustAskMuse`).
