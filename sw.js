@@ -18,8 +18,8 @@ const SHELL_ASSETS = [
   '/museintelligence-app/pwa-maskable-512x512.png',
   '/museintelligence-app/apple-touch-icon.png',
   '/museintelligence-app/data/library-index.json',
-  '/museintelligence-app/assets/index-CNgQU35h.js',
-  '/museintelligence-app/assets/index-ceH0HYzF.css',
+  '/museintelligence-app/assets/index-9oLi-Wwq.js',
+  '/museintelligence-app/assets/index-CrTR7Qjw.css',
   // (FIX 2026-12-06, error #4: replaced at build time by
   // scripts/generate-sw-precache.mjs with the hashed Vite output bundles
   // '/museintelligence-app/assets/index-*.js' and '*.css', so a first-visit
