@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from enum import Enum
+import math
 from typing import Any
 
 from gates.gate_b2 import GateB2Validator, sha256_canonical
@@ -140,19 +141,40 @@ class OneTwinCollateralEngine:
         attestation: ChainlinkCollateralAttestation,
         stress_regime: bool = False,
     ) -> tuple[float, float]:
+        if attestation.answered_at.tzinfo is None or attestation.answered_at.utcoffset() is None:
+            raise StaleAttestationError("Chainlink attestation timestamp must be timezone-aware")
         now = datetime.now(timezone.utc)
-        age = (now - attestation.answered_at).total_seconds()
+        age = (now - attestation.answered_at.astimezone(timezone.utc)).total_seconds()
+        if age < 0:
+            raise StaleAttestationError("Chainlink attestation timestamp is in the future")
         if age > self.MAX_ORACLE_AGE_SEC:
             raise StaleAttestationError(f"Chainlink attestation stale: {age:.1f}s > {self.MAX_ORACLE_AGE_SEC}s")
-        if not attestation.eligibility_verified:
-            raise StaleAttestationError("Chainlink eligibility check failed")
+        if not attestation.round_id or not attestation.proof_hash:
+            raise StaleAttestationError("Chainlink attestation round_id and proof_hash are required")
+        numeric_values = (
+            twin.quantity,
+            twin.remaining_maturity_years,
+            attestation.clean_price_per_unit,
+            attestation.accrued_interest_per_unit,
+            attestation.por_verified_qty,
+        )
+        if not all(math.isfinite(value) for value in numeric_values):
+            raise StaleAttestationError("Non-finite quantity, maturity, price, interest, or PoR quantity")
+        if twin.quantity <= 0 or twin.remaining_maturity_years < 0 or attestation.clean_price_per_unit <= 0:
+            raise StaleAttestationError("Quantity and clean price must be positive; maturity cannot be negative")
         if attestation.por_verified_qty < twin.quantity:
             raise StaleAttestationError(
                 f"Chainlink PoR shortfall: verified {attestation.por_verified_qty} < lot {twin.quantity}"
             )
+        if attestation.active_lien_count < 0:
+            raise StaleAttestationError("Chainlink active_lien_count cannot be negative")
+        if not attestation.eligibility_verified:
+            raise StaleAttestationError("Chainlink eligibility check failed")
         haircut = tenor_haircut_rate(twin.remaining_maturity_years, stress_regime=stress_regime)
         dirty_price = attestation.clean_price_per_unit + attestation.accrued_interest_per_unit
         haircutted_val = dirty_price * twin.quantity * (1.0 - haircut)
+        if not math.isfinite(haircutted_val) or haircutted_val <= 0:
+            raise StaleAttestationError("Calculated collateral value is not finite and positive")
         return round(haircutted_val, 2), haircut
 
     def stage_gsa_pledge(
@@ -165,6 +187,12 @@ class OneTwinCollateralEngine:
         ttl_seconds: int = 300,
     ) -> dict[str, Any]:
         self._kill_switch.assert_armed("dtcc_collateral_rail")
+        if not math.isfinite(required_coverage_usd) or required_coverage_usd <= 0:
+            raise CollateralCoverageError("Required coverage must be finite and greater than zero")
+        if ttl_seconds <= 0:
+            raise ValueError("Proposal TTL must be a positive number of seconds")
+        if not proposal_id or not gsa_contract_id:
+            raise ValueError("proposal_id and gsa_contract_id are required")
         twin = self.get_twin(twin_id)
         self._assert_lot_unencumbered(twin, attestation)
         haircutted_val, haircut = self.compute_haircutted_value(twin, attestation)
@@ -203,11 +231,35 @@ class OneTwinCollateralEngine:
         token: E3ApprovalToken,
     ) -> tuple[DTCCPositionTwin, ExecutionReceipt]:
         """Initial GSA pledge ALWAYS requires E3-LIVE principal approval."""
+        if not math.isfinite(required_coverage_usd) or required_coverage_usd <= 0:
+            raise CollateralCoverageError("Required coverage must be finite and greater than zero")
+        if not proposal_id or not proposal_hash or not gsa_contract_id:
+            raise ValueError("proposal_id, proposal_hash, and gsa_contract_id are required")
         twin = self.get_twin(twin_id)
         self._assert_lot_unencumbered(twin, attestation)
-        haircutted_val, _ = self.compute_haircutted_value(twin, attestation)
+        haircutted_val, haircut = self.compute_haircutted_value(twin, attestation)
         if haircutted_val / required_coverage_usd < self.INITIAL_COVERAGE_FLOOR:
             raise CollateralCoverageError("Haircutted coverage dropped below 103% floor prior to execution")
+
+        # Reconstruct the exact staged payload immediately before consuming
+        # Gate E3 approval. This binds the approval to the contract, lot,
+        # coverage floor, valuation, haircut and oracle round actually used.
+        execution_hash = sha256_canonical(
+            {
+                "action": "INITIAL_GSA_PLEDGE",
+                "twin_id": twin.twin_id,
+                "cusip": twin.cusip,
+                "lot_key": twin.lot_key,
+                "gsa_contract_id": gsa_contract_id,
+                "required_coverage_usd": round(required_coverage_usd, 2),
+                "haircutted_value_usd": haircutted_val,
+                "haircut_rate": haircut,
+                "lien_priority": 1,
+                "round_id": attestation.round_id,
+            }
+        )
+        if execution_hash != proposal_hash:
+            raise ValueError("Execution payload does not match the staged Gate E3 proposal hash")
 
         receipt = self._gate_e3.authorize_live(
             proposal_id=proposal_id,
