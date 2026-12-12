@@ -1,41 +1,44 @@
 {
   "schema_version": "1.0",
-  "epistemic_tag": "SENTIMENT_ONLY",
-  "tool_id": "TOOL-MKT-01",
-  "last_updated": "Last updated: Dec 10, 2026 — 10:44 CST",
-  "next_refresh": "Dec 11, 2026 10:42 CST",
-  "snapshot_timestamp_utc": "2026-12-10T16:44:00Z",
+  "keyphrase": "MUSE_ATTESTED_GRAPH_ONE_TWIN_GATE_E3",
+  "evidence_class": "ATTESTED_STATE",
+  "provenance_status": "SYNTHETIC",
+  "authorization_state": "PENDING_E3",
+  "execution_state": "STAGED",
+  "last_updated": "Last updated: Dec 12, 2026 — 09:00 CST",
+  "next_refresh": "Dec 13, 2026 10:42 CST",
+  "snapshot_timestamp_utc": "2026-12-12T15:00:00Z",
   "groups": [
     {
       "id": "chainlink-dtcc",
       "title": "Chainlink + DTCC",
       "items": [
-        "No new DTCC announcement in the Dec 9-10 window. Collateral AppChain timeline both attributed: Q4 2026/before year-end target vs H1 2027/early next year. DTS volumes NOT STATED.",
-        "ADGM OASER (Dec 9, 2026): 13 institutions convened to develop a SOFR-anchored onchain secured funding reference; initial use tokenized U.S. Treasuries intraday/term repo. Proposed framework; no final methodology or rate yet.",
-        "Chainlink Data Streams changelog batches Dec 10, 2026 08:05 UTC incl. SGOV/AGG/PoR feeds — bulk coverage widening."
+        "DTCC + Broadridge (DTCC release Dec 7, 2026): on-chain asset servicing/governance starting with proxy voting for DTS-tokenized equities, H1 2027 pending regulatory review/approval; same CUSIP/entitlements. Treasury collateral volume NOT STATED.",
+        "No new DTCC Collateral AppChain/Fulcrum announcement in the Dec 11-12 window. Timeline both attributed: Q4 2026/before year-end target vs H1 2027 go-live.",
+        "Chainlink Data Streams changelog batches Dec 11, 2026 17:11 UTC incl. ONYC/USD, USTB/USD, BIL/USD hours — bulk coverage widening."
       ]
     },
     {
       "id": "buidl-treasuries",
       "title": "BUIDL / tokenized Treasuries",
       "items": [
-        "BUIDL $2.0B onchain (Castle Labs, Dec 10, 2026; 16.3%, Ethereum 45.9% + 8 chains), up from $1.96B Dec 9; rwatracker $1.99B corroborates. 12 largest tokenized Treasury/MM funds $12.27B flat vs Dec 9; USYC $2.37B largest, USDY $2.35B.",
-        "BUIDL live on ADI Chain Dec 10, 2026 via Securitize (ADI Foundation release); amount on ADI NOT STATED. Still below >$2.5B panel claim, unreconciled."
+        "Tokenized Treasuries ~$443M net inflows week ended Dec 11, 2026, ~3x prior week $164M (Centrifuge via CryptoBriefing Dec 11); category AUM estimates diverge $9.4-15B, NOT reconciled.",
+        "BUIDL flat $2.08B onchain Dec 12, 2026 (Castle Labs; 16.6%, Ethereum 48% + 8 chains); 12 largest $12.55B, USYC $2.52B largest, USDY $2.35B."
       ]
     },
     {
       "id": "polymarket",
       "title": "Polymarket",
       "items": [
-        "No new Polymarket item in the Dec 9-10 window. Zero live reads pulled; py-sdk PublicClient placeholders only."
+        "No new Polymarket item in the Dec 11-12 tracker window. Zero live reads pulled; py-sdk PublicClient placeholders only."
       ]
     },
     {
       "id": "crypto-algorithms",
       "title": "Crypto algorithms",
       "items": [
-        "Nothing new in ~24h from CIRG/NIST/NSA/ONCD/CISA as of Dec 10, 2026. CIRG Statement 1 only; no FIPS 206/207 draft.",
-        "EO 14412 clocks: FAR rule due Dec 19, 2026 (T-9); CNSA 2.0 gate Jan 1, 2027; CBoM guidance Mar 19, 2027. EO-aligned, not mandated. ML-KEM transport-only; on-chain signature gap unchanged."
+        "Sonic Labs roadmap Dec 10, 2026: post-quantum validator keys targeted Q1 2027 network upgrade + benchmark testnet Q1 2027; planned, not live mainnet PQC signing.",
+        "Nothing new from CIRG/NIST/NSA/ONCD/CISA in window. CIRG Statement 1 only; no FIPS 206/207 public draft. FAR PQ proposed rule due Dec 19, 2026; CNSA 2.0 gate Jan 1, 2027; CBoM guidance Mar 19, 2027. EO 14412-aligned, not mandated. ML-KEM transport-only."
       ]
     }
   ],
@@ -68,7 +71,7 @@
       }
     ]
   },
-  "scope_note": "SENTIMENT_ONLY (TOOL-MKT-01). Observation only. Market signals, never event evidence, never a causal claim, never trading advice, never a trade. All claims SOURCE_REPORTED until Human Supervisor sign-off at Gate E3.",
+  "scope_note": "Governed by MuseIntelligence Authorized Stand-In framework. All Reads/Writes (including GSA Read/Write) are strictly gated via MCP Gateway (graph_read, provenance_verify, pc001_audit, propose_change staging only, commit_proposal Gate E3 only). Every Neo4j mutation requires Gate E3. Contractor collateral gate applies strictly before any collateral claim or action. Typed signals only. No publishing. SENTIMENT_ONLY retired; CROWD_SENTIMENT retained for Polymarket. PC-001 fail-closed enforced via pc001_audit (exact quarantine on CONTROLS, OWNS, FINANCES, EXECUTES_C2; RELATED_TO prohibited as evasion). Zero autonomous execution: commit_proposal requires human Gate E3 principal approval and emits SHA-256 ExecutionReceipts. Risk limits UNSET. Sandbox state proposed/staged; unverified = NOT STATED.",
   "links": {
     "blog": [
       {
