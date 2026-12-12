@@ -860,26 +860,31 @@ def gate_e2(root: Path, files: list[Path]) -> GateResult:
 
 
 def gate_e3(root: Path, files: list[Path]) -> GateResult:
-    """E3 Human Sign-Off: final promotion to reviewed publication status
-    contains a verifiable human reviewer signature and timestamp. A
-    static scan can find a signature, not verify the human behind it —
-    MANUAL unless a signed record is present, in which case PASS with
-    the caveat recorded."""
-    result = GateResult("E3", "Human Sign-Off")
+    """E3 Human Sign-Off: always MANUAL. A static scan may locate a
+    purported reviewer/signature record, but it cannot authenticate the
+    human, validate the signing authority, or establish that the approval
+    applies to the exact artifact being promoted."""
+    result = GateResult("E3", "Human Sign-Off", MANUAL)
     signed = re.compile(
         r"(human_reviewer|reviewed_by|approved_by)\s*[:=]\s*\S+.{0,120}?"
         r"\d{4}-\d{2}-\d{2}", re.IGNORECASE | re.DOTALL)
-    for path in files:
-        text = read_text(path)
-        if text and signed.search(text):
-            result.note = (f"signed review record found in {rel(root, path)} — "
-                           "signature presence only; verifying the human is out "
-                           "of scope for a static linter")
-            return result
-    result.status = MANUAL
-    result.note = ("MANUAL: no signed human-review record found in the tree — "
-                   "confirm a human reviewer signed off with a timestamp "
-                   "before any promotion to reviewed publication status")
+    matches = [
+        rel(root, path)
+        for path in files
+        if (text := read_text(path)) and signed.search(text)
+    ]
+    if matches:
+        result.note = (
+            "MANUAL: purported review record(s) found in "
+            + ", ".join(matches)
+            + "; a human must authenticate the reviewer, authority, "
+              "timestamp, and exact artifact scope"
+        )
+    else:
+        result.note = (
+            "MANUAL: no purported signed review record found; a human "
+            "must confirm sign-off before any promotion"
+        )
     return result
 
 
