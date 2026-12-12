@@ -8,6 +8,7 @@ from collateral_twin import (
     CollateralCoverageError,
     DoublePledgeError,
     DTCCPositionTwin,
+    GSAReleaseAttestation,
     EncumbranceState,
     OneTwinCollateralEngine,
     StaleAttestationError,
@@ -251,7 +252,10 @@ class TestGatesAndTwin(unittest.TestCase):
         b2 = GateB2Validator()
         e3 = GateE3Controller(secret_key=SECRET)
         ks = KillSwitchController()
-        engine = OneTwinCollateralEngine(b2, e3, ks)
+        engine = OneTwinCollateralEngine(
+            b2, e3, ks,
+            release_signature_verifier=lambda key_id, message, signature: signature == "test-signature",
+        )
 
         twin_a = DTCCPositionTwin(
             twin_id="twin-tbill-a",
@@ -362,7 +366,15 @@ class TestGatesAndTwin(unittest.TestCase):
         self.assertEqual(new_locked.encumbrance_state, EncumbranceState.LOCKED_GSA_LIEN_1)
         self.assertEqual(old_released.encumbrance_state, EncumbranceState.SUBSTITUTED)
 
-        final_released = engine.release_on_performance("twin-tbill-b", "gsa-co-release-sha256-verified-001")
+        release_attestation = GSAReleaseAttestation(
+            twin_id="twin-tbill-b",
+            gsa_contract_id="47QTCA26D0001",
+            receipt_hash="a" * 64,
+            released_at=_now(),
+            signer_key_id="test-gsa-key",
+            signature="test-signature",
+        )
+        final_released = engine.release_on_performance("twin-tbill-b", release_attestation)
         self.assertEqual(final_released.encumbrance_state, EncumbranceState.RELEASED)
         self.assertEqual(final_released.lien_priority, 0)
 
