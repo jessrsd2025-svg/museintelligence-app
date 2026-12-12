@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from enum import Enum
 import math
-from typing import Any
+from typing import Any, Callable
 
 from gates.gate_b2 import GateB2Validator, sha256_canonical
 from gates.gate_e3 import (
@@ -54,6 +54,27 @@ class ChainlinkCollateralAttestation:
     eligibility_verified: bool
     answered_at: datetime
     proof_hash: str
+
+
+@dataclass(frozen=True)
+class GSAReleaseAttestation:
+    twin_id: str
+    gsa_contract_id: str
+    receipt_hash: str
+    released_at: datetime
+    signer_key_id: str
+    signature: str
+
+    def canonical_message(self) -> str:
+        return sha256_canonical(
+            {
+                "twin_id": self.twin_id,
+                "gsa_contract_id": self.gsa_contract_id,
+                "receipt_hash": self.receipt_hash,
+                "released_at": self.released_at.astimezone(timezone.utc).isoformat(),
+                "signer_key_id": self.signer_key_id,
+            }
+        )
 
 
 @dataclass(frozen=True)
@@ -108,11 +129,15 @@ class OneTwinCollateralEngine:
         gate_b2: GateB2Validator,
         gate_e3: GateE3Controller,
         kill_switch: KillSwitchController,
+        release_signature_verifier: Callable[[str, str, str], bool] | None = None,
     ) -> None:
         self.pilot_scope = PILOT_SCOPE
         self._gate_b2 = gate_b2
         self._gate_e3 = gate_e3
         self._kill_switch = kill_switch
+        # Production must inject a verifier backed by the trusted GSA/DTC
+        # signer registry. No verifier means releases fail closed.
+        self._release_signature_verifier = release_signature_verifier
         self._twins: dict[str, DTCCPositionTwin] = {}
         self._active_lot_keys: set[tuple[str, str, str]] = set()
         self._dtc_custody_locks: dict[tuple[str, str, str], str] = {}
@@ -326,7 +351,13 @@ class OneTwinCollateralEngine:
         token: E3ApprovalToken | None = None,
         mandate_id: str | None = None,
     ) -> tuple[DTCCPositionTwin, DTCCPositionTwin, ExecutionReceipt]:
-        """Atomic Delivery-versus-Release: locks incoming replacement lot BEFORE releasing outgoing lot."""
+        """In-memory Delivery-versus-Release simulation.
+
+        The replacement is staged in local process memory before the old
+        twin is released. This is NOT an atomic DTC, Neo4j, or smart-contract
+        transaction; production requires a transactional adapter and
+        reconciliation protocol across those systems."""
+
         self._kill_switch.assert_armed("dtcc_collateral_rail")
         old_twin = self.get_twin(old_twin_id)
         new_twin = self.get_twin(new_twin_id)
@@ -395,12 +426,35 @@ class OneTwinCollateralEngine:
         self._dtc_custody_locks.pop(old_twin.lot_key, None)
         return locked_new, released_old, receipt
 
-    def release_on_performance(self, twin_id: str, gsa_release_receipt_hash: str) -> DTCCPositionTwin:
-        if not gsa_release_receipt_hash or len(gsa_release_receipt_hash) < 16:
-            raise ValueError("Verified GSA Contracting Officer release receipt hash required")
+    def release_on_performance(
+        self,
+        twin_id: str,
+        attestation: GSAReleaseAttestation,
+    ) -> DTCCPositionTwin:
+        """Release only after a trusted external signer verifier authenticates the receipt."""
+        if self._release_signature_verifier is None:
+            raise RuntimeError("No trusted GSA/DTC release-signature verifier configured; release blocked")
         twin = self.get_twin(twin_id)
-        if twin.encumbrance_state != EncumbranceState.LOCKED_GSA_LIEN_1:
+        if twin.encumbrance_state != EncumbranceState.LOCKED_GSA_LIEN_1 or not twin.gsa_contract_id:
             raise ValueError(f"Twin {twin_id} is not locked on a GSA contract")
+        if attestation.twin_id != twin_id or attestation.gsa_contract_id != twin.gsa_contract_id:
+            raise ValueError("GSA release attestation does not match the locked twin and contract")
+        if len(attestation.receipt_hash) != 64 or not all(
+            char in "0123456789abcdefABCDEF" for char in attestation.receipt_hash
+        ):
+            raise ValueError("GSA release receipt must be a 64-character SHA-256 hex digest")
+        if not attestation.signer_key_id or not attestation.signature:
+            raise ValueError("GSA release signer key ID and signature are required")
+        if attestation.released_at.tzinfo is None or attestation.released_at.utcoffset() is None:
+            raise ValueError("GSA release timestamp must be timezone-aware")
+        if attestation.released_at.astimezone(timezone.utc) > datetime.now(timezone.utc):
+            raise ValueError("GSA release timestamp cannot be in the future")
+        if not self._release_signature_verifier(
+            attestation.signer_key_id,
+            attestation.canonical_message(),
+            attestation.signature,
+        ):
+            raise PermissionError("GSA release signature verification failed; release blocked")
         released = replace(
             twin,
             encumbrance_state=EncumbranceState.RELEASED,
@@ -413,7 +467,9 @@ class OneTwinCollateralEngine:
             {
                 "event": "RELEASE_ON_PERFORMANCE",
                 "twin_id": twin_id,
-                "gsa_release_receipt_hash": gsa_release_receipt_hash,
+                "gsa_contract_id": attestation.gsa_contract_id,
+                "gsa_release_receipt_hash": attestation.receipt_hash,
+                "signer_key_id": attestation.signer_key_id,
             }
         )
         return released
