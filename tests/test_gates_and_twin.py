@@ -248,6 +248,29 @@ class TestGatesAndTwin(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "CROWD_SENTIMENT"):
             risk.validate(buidl_prop, [pm_sig])
 
+    def test_unknown_auth_track_is_rejected_before_collateral_action(self) -> None:
+        engine = OneTwinCollateralEngine(
+            GateB2Validator(),
+            GateE3Controller(secret_key=SECRET),
+            KillSwitchController(),
+        )
+        with self.assertRaisesRegex(ValueError, "auth_track must be"):
+            engine.authorize_aave_working_capital_borrow(
+                twin_id="not-loaded",
+                borrow_usdc=100.0,
+                projected_health_factor=2.0,
+                attestation=_fresh_attestation(),
+                auth_track="UNRECOGNIZED",  # type: ignore[arg-type]
+            )
+        with self.assertRaisesRegex(ValueError, "auth_track must be"):
+            engine.substitute_twin_atomic_dvr(
+                old_twin_id="old",
+                new_twin_id="new",
+                required_coverage_usd=100.0,
+                new_attestation=_fresh_attestation(),
+                auth_track="UNRECOGNIZED",  # type: ignore[arg-type]
+            )
+
     def test_release_fails_closed_without_trusted_external_verifier(self) -> None:
         engine = OneTwinCollateralEngine(
             GateB2Validator(),
