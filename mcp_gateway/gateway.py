@@ -227,7 +227,7 @@ def neo4j_live_counts(cred_path="/home/hatch/workspace/neo4j-aura/.credentials.t
                       ("relationships","MATCH ()-[r]->() RETURN count(r) AS c"),
                       ("labels","CALL db.labels() YIELD label RETURN collect(label) AS c"),
                       ("rel_types","CALL db.relationshipTypes() YIELD relationshipType RETURN collect(relationshipType) AS c")]:
-        r=requests.post(url,json={"statement":stmt},auth=auth,timeout=60)
+        r=requests.post(url,json={"statement":stmt},auth=auth,timeout=60)  # aequitas: allow-network
         r.raise_for_status(); out[name]=r.json()["data"]["values"][0][0]
     out["pc001_present"]=[t for t in out["rel_types"] if t in PC001]
     return out
