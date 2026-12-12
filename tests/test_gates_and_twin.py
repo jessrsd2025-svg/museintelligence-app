@@ -285,6 +285,19 @@ class TestGatesAndTwin(unittest.TestCase):
         att_a = _fresh_attestation(qty=1000.0, active_liens=0)
         staged = engine.stage_gsa_pledge("pledge-1", "twin-tbill-a", "47QTCA26D0001", 90_000.0, att_a)
         token = _sign_live_token(staged["proposal_hash"], nonce="pledge-n1")
+
+        # A valid approval for the staged payload must not authorize a
+        # changed contract ID at execution time.
+        with self.assertRaisesRegex(ValueError, "does not match the staged"):
+            engine.execute_gsa_pledge(
+                "pledge-1", staged["proposal_hash"], "twin-tbill-a",
+                "47QTCA26D9999", 90_000.0, att_a, token
+            )
+        self.assertEqual(
+            engine.get_twin("twin-tbill-a").encumbrance_state,
+            EncumbranceState.UNENCUMBERED,
+        )
+
         locked, _ = engine.execute_gsa_pledge(
             "pledge-1", staged["proposal_hash"], "twin-tbill-a", "47QTCA26D0001", 90_000.0, att_a, token
         )
