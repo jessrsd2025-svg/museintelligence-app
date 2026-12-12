@@ -87,7 +87,7 @@
 <text x="990" y="618" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">emit no signals</text>
 <text x="1370" y="566" font-size="18" fill="#eaf1fb" font-weight="bold" text-anchor="middle">Provenance precedes promotion</text>
 <text x="1370" y="594" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">allegations never ground truth</text>
-<text x="1370" y="618" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">gates 16 PASS / 2 MANUAL</text>
+<text x="1370" y="618" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">18 gates · status is per CI run</text>
 <rect x="40" y="680" width="1520" height="150" rx="14" fill="#12294d" stroke="#3d6db5" stroke-width="2"/>
 <text x="800" y="716" font-size="20" fill="#57b6ff" font-weight="bold" text-anchor="middle">ILLUSTRATED USES — FIVE-ACT DEMONSTRATION  (RFI §5 illustrative demo)</text>
 <text x="200" y="764" font-size="19" fill="#3ddc97" font-weight="bold" text-anchor="middle">1 · FLAG</text>
@@ -102,5 +102,5 @@
 <text x="1400" y="794" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">snapshots + delta</text>
 <text x="800" y="890" font-size="18" fill="#eaf1fb" font-weight="normal" text-anchor="middle">Pilot: bounded public data → retrospective validation → shadow mode → limited live with vendor challenge process</text>
 <text x="800" y="922" font-size="16" fill="#ffd166" font-weight="normal" text-anchor="middle">Limits, plainly: prototype on our own corpus · no vendor data yet · no federal past performance · no performance statistics</text>
-<text x="800" y="962" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">Jesse A. Marshall, Founder · jessrsd2025@gmail.com · All figures SOURCE_REPORTED · GENERATED_ANALYSIS</text>
+<text x="800" y="962" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">Jesse A. Marshall, Founder · All figures SOURCE_REPORTED · GENERATED_ANALYSIS · CI status: see latest Actions run</text>
 </svg>
