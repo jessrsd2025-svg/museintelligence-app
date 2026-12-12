@@ -191,10 +191,10 @@ class OneTwinCollateralEngine:
             raise StaleAttestationError(
                 f"Chainlink PoR shortfall: verified {attestation.por_verified_qty} < lot {twin.quantity}"
             )
-        if attestation.active_lien_count < 0:
-            raise StaleAttestationError("Chainlink active_lien_count cannot be negative")
-        if not attestation.eligibility_verified:
-            raise StaleAttestationError("Chainlink eligibility check failed")
+        if type(attestation.active_lien_count) is not int or attestation.active_lien_count < 0:
+            raise StaleAttestationError("Chainlink active_lien_count must be a non-negative integer")
+        if attestation.eligibility_verified is not True:
+            raise StaleAttestationError("Chainlink eligibility check must be explicitly true")
         haircut = tenor_haircut_rate(twin.remaining_maturity_years, stress_regime=stress_regime)
         dirty_price = attestation.clean_price_per_unit + attestation.accrued_interest_per_unit
         haircutted_val = dirty_price * twin.quantity * (1.0 - haircut)
