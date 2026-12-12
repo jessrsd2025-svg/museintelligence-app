@@ -561,7 +561,7 @@ _GENERATED_SUMMARY = re.compile(
 # itself a generated-summary payload. Keep this exception narrow so actual
 # unlabeled summaries continue to fail closed.
 _SUMMARY_POLICY_STATEMENT = re.compile(
-    r"generated summary\\s+is\\s+not\\s+source evidence", re.IGNORECASE)
+    r"generated summary\s+is\s+not\s+source evidence", re.IGNORECASE)
 
 
 def gate_b4(root: Path, files: list[Path]) -> GateResult:
