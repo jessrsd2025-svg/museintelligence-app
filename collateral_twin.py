@@ -351,14 +351,14 @@ class OneTwinCollateralEngine:
         token: E3ApprovalToken | None = None,
         mandate_id: str | None = None,
     ) -> tuple[DTCCPositionTwin, DTCCPositionTwin, ExecutionReceipt]:
-        if auth_track not in (AuthTrack.E3_LIVE, AuthTrack.E3_MANDATE):
-            raise ValueError("auth_track must be E3_LIVE or E3_MANDATE")
         """In-memory Delivery-versus-Release simulation.
 
         The replacement is staged in local process memory before the old
         twin is released. This is NOT an atomic DTC, Neo4j, or smart-contract
         transaction; production requires a transactional adapter and
         reconciliation protocol across those systems."""
+        if auth_track not in (AuthTrack.E3_LIVE, AuthTrack.E3_MANDATE):
+            raise ValueError("auth_track must be E3_LIVE or E3_MANDATE")
 
         self._kill_switch.assert_armed("dtcc_collateral_rail")
         old_twin = self.get_twin(old_twin_id)
