@@ -76,9 +76,9 @@
 <text x="1435" y="479" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">contracting action</text>
 <rect x="40" y="490" width="1520" height="150" rx="14" fill="#12294d" stroke="#ff7a7a" stroke-width="2"/>
 <text x="800" y="526" font-size="20" fill="#ff7a7a" font-weight="bold" text-anchor="middle">THE DISCIPLINE — FAIL-CLOSED BY DESIGN  (RFI §3.4 governance)</text>
-<text x="230" y="566" font-size="18" fill="#eaf1fb" font-weight="bold" text-anchor="middle">PC-001 allowlist</text>
+<text x="230" y="566" font-size="18" fill="#eaf1fb" font-weight="bold" text-anchor="middle">PC-001 fail-closed</text>
 <text x="230" y="594" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">CONTROLS / OWNS / FINANCES /</text>
-<text x="230" y="618" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">EXECUTES_C2 = 0 in live graph</text>
+<text x="230" y="618" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">EXECUTES_C2 · no downgrade · quarantine</text>
 <text x="610" y="566" font-size="18" fill="#eaf1fb" font-weight="bold" text-anchor="middle">Similarity ≠ corroboration</text>
 <text x="610" y="594" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">two independent records</text>
 <text x="610" y="618" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">868 single-source signals held back</text>
