@@ -248,6 +248,15 @@ class TestGatesAndTwin(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "CROWD_SENTIMENT"):
             risk.validate(buidl_prop, [pm_sig])
 
+    def test_release_fails_closed_without_trusted_external_verifier(self) -> None:
+        engine = OneTwinCollateralEngine(
+            GateB2Validator(),
+            GateE3Controller(secret_key=SECRET),
+            KillSwitchController(),
+        )
+        with self.assertRaisesRegex(RuntimeError, "No trusted GSA/DTC"):
+            engine.release_on_performance("not-needed-before-verifier-check", None)  # type: ignore[arg-type]
+
     def test_one_twin_pledge_double_pledge_prevention_dvr_and_release(self) -> None:
         b2 = GateB2Validator()
         e3 = GateE3Controller(secret_key=SECRET)
@@ -374,6 +383,21 @@ class TestGatesAndTwin(unittest.TestCase):
             signer_key_id="test-gsa-key",
             signature="test-signature",
         )
+        bad_release_attestation = GSAReleaseAttestation(
+            twin_id="twin-tbill-b",
+            gsa_contract_id="47QTCA26D0001",
+            receipt_hash="b" * 64,
+            released_at=_now(),
+            signer_key_id="test-gsa-key",
+            signature="invalid-signature",
+        )
+        with self.assertRaises(PermissionError):
+            engine.release_on_performance("twin-tbill-b", bad_release_attestation)
+        self.assertEqual(
+            engine.get_twin("twin-tbill-b").encumbrance_state,
+            EncumbranceState.LOCKED_GSA_LIEN_1,
+        )
+
         final_released = engine.release_on_performance("twin-tbill-b", release_attestation)
         self.assertEqual(final_released.encumbrance_state, EncumbranceState.RELEASED)
         self.assertEqual(final_released.lien_priority, 0)
