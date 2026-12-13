@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muse Intelligence - Prompt Window (Gate E3)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --badge-read: #0284c7;
+      --badge-write: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding: 20px; line-height: 1.5; }
+    .container { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    
+    /* Gate E3 Status Banner */
+    .banner {
+      background: linear-gradient(90deg, #1e3a8a, #065f46);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .banner-title { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+    .banner-badge { background: #059669; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+    
+    /* Status Header */
+    .status-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.875rem;
+    }
+    .status-item { display: flex; flex-direction: column; }
+    .status-label { color: var(--text-muted); font-size: 0.75rem; }
+    .status-val { font-weight: 600; color: var(--text); }
+    
+    /* Main Prompt Window Area */
+    .prompt-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+    .section-title { font-size: 1.1rem; font-weight: 600; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
+    
+    .toggles-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      user-select: none;
+    }
+    .toggle-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .toggle-label input[type="checkbox"]:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+    
+    /* Incompatibility Fail-closed Warning Box */
+    .alert-box {
+      display: none;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    
+    /* Textarea & Plus Add Files Container */
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    textarea#promptInput {
+      width: 100%;
+      min-height: 120px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 0.95rem;
+      resize: vertical;
+      outline: none;
+    }
+    textarea#promptInput:focus {
+      border-color: var(--primary);
+    }
+    
+    /* Action Bar under Prompt */
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+    .plus-btn-wrapper { position: relative; }
+    .btn-plus {
+      background: #334155;
+      color: var(--text);
+      border: 1px solid #475569;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-plus:hover, .btn-plus:focus {
+      background: var(--primary);
+      color: #0f172a;
+      outline: none;
+    }
+    
+    /* Add Files Dropdown Menu */
+    .plus-menu {
+      display: none;
+      position: absolute;
+      top: 44px;
+      left: 0;
+      width: 250px;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      z-index: 100;
+      padding: 6px 0;
+    }
+    .plus-menu.show { display: block; }
+    .menu-item {
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+    .menu-item:hover:not(:disabled) {
+      background: #334155;
+    }
+    .menu-item:disabled {
+      color: var(--text-muted);
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+    .menu-item .placeholder-tag {
+      font-size: 0.65rem;
+      background: #475569;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    
+    /* File Filter / Search Box */
+    .files-section {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .files-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-input {
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      width: 200px;
+      outline: none;
+    }
+    .filter-input:focus { border-color: var(--primary); }
+    
+    /* Attached Files List */
+    .file-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 160px;
+      overflow-y: auto;
+    }
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      border-left: 3px solid var(--primary);
+    }
+    .file-item.pdf-file {
+      border-left-color: var(--danger);
+    }
+    .file-meta { display: flex; gap: 10px; align-items: center; }
+    .file-size-type { color: var(--text-muted); font-size: 0.75rem; }
+    .btn-remove-file {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .btn-remove-file:hover { color: var(--danger); background: rgba(239, 68, 68, 0.1); }
+    
+    /* Submit Staged Action Button */
+    .btn-submit {
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--primary-hover); }
+
+    /* Entry Points Panels */
+    .panels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 20px;
+    }
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ep-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.825rem;
+    }
+    .ep-table th, .ep-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .ep-table th { color: var(--text-muted); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-read { background: rgba(2, 132, 199, 0.25); color: #38bdf8; border: 1px solid #0284c7; }
+    .badge-write { background: rgba(217, 119, 6, 0.25); color: #fbbf24; border: 1px solid #d97706; }
+    
+    /* Inline SVG Diagram Box */
+    .svg-diagram-wrapper {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .svg-diagram-wrapper svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Staged Log Area */
+    .log-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      max-height: 120px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+    .log-entry { margin-bottom: 4px; }
+    .log-entry.staged { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Gate E3 Status Banner -->
+    <div class="banner" role="banner" aria-label="Gate E3 Authorization">
+      <div class="banner-title">
+        <span>Gate E3 GO — Jesse authorized merge PR #5 deploy live</span>
+      </div>
+      <div>
+        <span class="banner-badge">CANONICAL MERGE AUTHORIZED</span>
+      </div>
+    </div>
+
+    <!-- Status Header -->
+    <header class="status-bar" aria-label="System Status">
+      <div class="status-item">
+        <span class="status-label">API Key Status</span>
+        <span class="status-val" id="apiKeyStatus">My Project 90075 — selected</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Repository / PR</span>
+        <span class="status-val">jessrsd2025-svg/museintelligence-app (PR #5)</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Canonical Writes Counter</span>
+        <span class="status-val" id="canonicalWritesCounter">canonical_writes=0</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Doctrine / Governance</span>
+        <span class="status-val">PC-001 Fail-Closed | FAR 28.204-1 LOCKED</span>
+      </div>
+    </header>
+
+    <!-- Main Prompt Window Card -->
+    <main class="prompt-card" aria-label="Interactive Prompt Workspace">
+      <div class="section-title">
+        <span>Prompt Window Workspace</span>
+        <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: normal;">Write Actions: Staged-Only</span>
+      </div>
+
+      <!-- Feature Toggles & Warnings -->
+      <div class="toggles-group" role="group" aria-label="Runtime Toggles">
+        <label class="toggle-label" for="toggleSearch">
+          <input type="checkbox" id="toggleSearch" checked aria-checked="true">
+          <span>Grounding with Google Search ON</span>
+        </label>
+        <label class="toggle-label" for="toggleCode">
+          <input type="checkbox" id="toggleCode" checked aria-checked="true">
+          <span id="codeToggleLabel">Code Execution ON</span>
+        </label>
+      </div>
+
+      <!-- Fail-Closed Warning Box (PDF + Code Execution Incompatibility) -->
+      <div id="pdfWarningBox" class="alert-box" role="alert" aria-live="assertive">
+        <strong>Fail-Closed Policy Triggered:</strong> Code execution is incompatible with attached PDF files (mime: application/pdf). Grounding with Google Search remains supported. Code execution has been automatically disabled.
+      </div>
+
+      <!-- Textarea Input Wrapper -->
+      <div class="input-wrapper">
+        <label for="promptInput" class="status-label" style="font-weight: 600;">System & User Prompt</label>
+        <textarea id="promptInput" placeholder="Enter instructions or prompt here..."></textarea>
+      </div>
+
+      <!-- Action Bar with Plus Button -->
+      <div class="action-bar">
+        <div class="plus-btn-wrapper">
+          <button type="button" class="btn-plus" id="btnPlus" aria-label="Add files menu" aria-haspopup="true" aria-expanded="false" title="Add files">+</button>
+          <!-- Hidden Native File Input -->
+          <input type="file" id="fileUploadInput" multiple style="display: none;" aria-hidden="true">
+          
+          <!-- Add Files Dropdown Menu -->
+          <div class="plus-menu" id="plusMenu" role="menu" aria-label="Add Files Menu">
+            <button type="button" class="menu-item" role="menuitem" id="menuUploadFile">
+              <span>Upload files</span>
+              <span class="placeholder-tag">Native Input</span>
+            </button>
+            <button type="button" class="menu-item" role="menuitem" id="menuDriveSearch">
+              <span>Drive search</span>
+              <span class="placeholder-tag">Link</span>
+            </button>
+            <button type="button" class="menu-item" role="menuitem" disabled>
+              <span>Record audio</span>
+              <span class="placeholder-tag">NOT STATED</span>
+            </button>
+            <button type="button" class="menu-item" role="menuitem" disabled>
+              <span>Camera capture</span>
+              <span class="placeholder-tag">NOT STATED</span>
+            </button>
+            <button type="button" class="menu-item" role="menuitem" disabled>
+              <span>YouTube video</span>
+              <span class="placeholder-tag">NOT STATED</span>
+            </button>
+            <button type="button" class="menu-item" role="menuitem" disabled>
+              <span>Sample prompt</span>
+              <span class="placeholder-tag">NOT STATED</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <button type="button" class="btn-submit" id="btnStagePrompt">Stage Prompt Action</button>
+        </div>
+      </div>
+
+      <!-- Attached Files Section with Search Filter -->
+      <div class="files-section">
+        <div class="files-header">
+          <span style="font-size: 0.9rem; font-weight: 600;">Attached Files (<span id="filesCount">0</span>)</span>
+          <input type="search" class="filter-input" id="fileSearchFilter" placeholder="Filter attached files..." aria-label="Filter attached files by name">
+        </div>
+        <ul class="file-list" id="fileList" aria-label="Attached files list">
+          <li style="color: var(--text-muted); font-size: 0.825rem; font-style: italic;" id="emptyFileListMsg">No files attached yet. Click (+) to upload or attach.</li>
+        </ul>
+      </div>
+
+      <!-- Staged Activity Log -->
+      <div>
+        <span class="status-label" style="font-weight: 600; margin-bottom: 4px; display: block;">Staged Actions Log (Write Operations UI Staged-Only, No POST)</span>
+        <div class="log-box" id="stagedLog" role="log" aria-live="polite">
+          <div class="log-entry">[LOG INIT] Session ready. Canonical writes = 0. Gate E3 merge authorized.</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Entry Points & Architecture Panels -->
+    <div class="panels-grid">
+      <!-- SVG Read/Write Panel -->
+      <section class="panel" aria-label="SVG Entry Points Panel">
+        <div class="section-title">
+          <span>SVG Read/Write Entry Points</span>
+          <span class="badge badge-read">5 Entry Points</span>
+        </div>
+        <table class="ep-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Direction</th>
+              <th>Operation / Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="row-EP-SVG-01">
+              <td><strong>EP-SVG-01</strong></td>
+              <td><span class="badge badge-read">READ</span></td>
+              <td>Parse SVG & DOM inspect (non-mutating)</td>
+            </tr>
+            <tr id="row-EP-SVG-02">
+              <td><strong>EP-SVG-02</strong></td>
+              <td><span class="badge badge-read">READ</span></td>
+              <td>Extract Geometry & Bounding Coordinates</td>
+            </tr>
+            <tr id="row-EP-SVG-03">
+              <td><strong>EP-SVG-03</strong></td>
+              <td><span class="badge badge-read">READ</span></td>
+              <td>Sanitization Rule Validation (Check no scripts)</td>
+            </tr>
+            <tr id="row-EP-SVG-04">
+              <td><strong>EP-SVG-04</strong></td>
+              <td><span class="badge badge-write">WRITE</span></td>
+              <td>Transform & Path Optimization (Staged)</td>
+            </tr>
+            <tr id="row-EP-SVG-05">
+              <td><strong>EP-SVG-05</strong></td>
+              <td><span class="badge badge-write">WRITE</span></td>
+              <td>Render & SVG Artifact Export (Staged)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Inline Sanitized SVG Diagram (No script tags, no external refs) -->
+        <div class="svg-diagram-wrapper">
+          <span style="font-size: 0.75rem; color: var(--text-muted); align-self: flex-start;">Inline Sanitized SVG Diagram (EP-SVG-01..05 Architecture)</span>
+          <svg width="400" height="130" viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram of SVG entry points">
+            <rect x="5" y="5" width="390" height="120" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+            <!-- Read Box -->
+            <rect x="20" y="25" width="160" height="80" rx="6" fill="#0f172a" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="100" y="48" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">SVG READ (8 R TOTAL)</text>
+            <text x="100" y="70" fill="#94a3b8" font-size="10" text-anchor="middle">EP-SVG-01: Parse Non-mutating</text>
+            <text x="100" y="85" fill="#94a3b8" font-size="10" text-anchor="middle">EP-SVG-02, 03: Geoms & Rules</text>
+            <!-- Arrow -->
+            <path d="M 185 65 L 215 65" stroke="#94a3b8" stroke-width="2"/>
+            <polygon points="215,65 208,60 208,70" fill="#94a3b8"/>
+            <!-- Write Box -->
+            <rect x="220" y="25" width="160" height="80" rx="6" fill="#0f172a" stroke="#d97706" stroke-width="1.5"/>
+            <text x="300" y="48" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">SVG WRITE (4 W TOTAL)</text>
+            <text x="300" y="70" fill="#94a3b8" font-size="10" text-anchor="middle">EP-SVG-04: Transform (Staged)</text>
+            <text x="300" y="85" fill="#94a3b8" font-size="10" text-anchor="middle">EP-SVG-05: Render Export (Staged)</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- MCP & SYNC Entry Points Panel -->
+      <section class="panel" aria-label="MCP and Sync Entry Points Panel">
+        <div class="section-title">
+          <span>MCP & SYNC Entry Points</span>
+          <span class="badge badge-read">7 Entry Points</span>
+        </div>
+        <table class="ep-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Direction</th>
+              <th>Operation / Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="row-EP-MCP-01">
+              <td><strong>EP-MCP-01</strong></td>
+              <td><span class="badge badge-read">READ</span></td>
+              <td>Tool Discovery Protocol (list_tools)</td>
+            </tr>
+            <tr id="row-EP-MCP-02">
+              <td><strong>EP-MCP-02</strong></td>
+              <td><span class="badge badge-read">READ</span></td>
+              <td>Resource Ingestion & Payload Read</td>
+            </tr>
+            <tr id="row-EP-MCP-03">
+              <td><strong>EP-MCP-03</strong></td>
+              <td><span class="badge badge-read">READ</span></td>
+              <td>Prompt Template Registry Fetch</td>
+            </tr>
+            <tr id="row-EP-MCP-04">
+              <td><strong>EP-MCP-04</strong></td>
+              <td><span class="badge badge-write">WRITE</span></td>
+              <td>Execute Tool Call (UI Staged-Only)</td>
+            </tr>
+            <tr id="row-EP-MCP-05">
+              <td><strong>EP-MCP-05</strong></td>
+              <td><span class="badge badge-read">READ</span></td>
+              <td>Context State Stream & Health Status</td>
+            </tr>
+            <tr id="row-EP-SYNC-01">
+              <td><strong>EP-SYNC-01</strong></td>
+              <td><span class="badge badge-read">READ</span></td>
+              <td>Delta Query Repository Check</td>
+            </tr>
+            <tr id="row-EP-SYNC-02">
+              <td><strong>EP-SYNC-02</strong></td>
+              <td><span class="badge badge-write">WRITE</span></td>
+              <td>commit_proposal Gate E3 Merge Staging</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+          Totals: 12 Entry Points (8 Read, 4 Write). All Write operations are staged locally; canonical writes = 0 pre-Gate-E3.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // State store
+    const state = {
+      apiKey: "My Project 90075 — selected",
+      searchGroundingOn: true,
+      codeExecutionOn: true,
+      canonicalWrites: 0,
+      attachedFiles: [],
+      stagedOperations: []
+    };
+
+    // DOM Elements
+    const btnPlus = document.getElementById('btnPlus');
+    const plusMenu = document.getElementById('plusMenu');
+    const fileUploadInput = document.getElementById('fileUploadInput');
+    const menuUploadFile = document.getElementById('menuUploadFile');
+    const menuDriveSearch = document.getElementById('menuDriveSearch');
+    const fileSearchFilter = document.getElementById('fileSearchFilter');
+    const fileList = document.getElementById('fileList');
+    const filesCount = document.getElementById('filesCount');
+    const toggleSearch = document.getElementById('toggleSearch');
+    const toggleCode = document.getElementById('toggleCode');
+    const codeToggleLabel = document.getElementById('codeToggleLabel');
+    const pdfWarningBox = document.getElementById('pdfWarningBox');
+    const promptInput = document.getElementById('promptInput');
+    const btnStagePrompt = document.getElementById('btnStagePrompt');
+    const stagedLog = document.getElementById('stagedLog');
+    const canonicalWritesCounter = document.getElementById('canonicalWritesCounter');
+
+    // Logging helper
+    function appendLog(msg, isStaged = false) {
+      const entry = document.createElement('div');
+      entry.className = 'log-entry' + (isStaged ? ' staged' : '');
+      const timestamp = new Date().toISOString().substring(11, 19);
+      entry.textContent = `[${timestamp}] ${msg}`;
+      stagedLog.appendChild(entry);
+      stagedLog.scrollTop = stagedLog.scrollHeight;
+    }
+
+    // Toggle Plus Menu
+    function toggleMenu(show) {
+      const isVisible = show !== undefined ? show : !plusMenu.classList.contains('show');
+      if (isVisible) {
+        plusMenu.classList.add('show');
+        btnPlus.setAttribute('aria-expanded', 'true');
+      } else {
+        plusMenu.classList.remove('show');
+        btnPlus.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    btnPlus.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMenu();
+    });
+
+    // Close menu on ESC or outside click
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        toggleMenu(false);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!btnPlus.contains(e.target) && !plusMenu.contains(e.target)) {
+        toggleMenu(false);
+      }
+    });
+
+    // Menu Actions
+    menuUploadFile.addEventListener('click', () => {
+      fileUploadInput.click();
+      toggleMenu(false);
+    });
+
+    menuDriveSearch.addEventListener('click', () => {
+      toggleMenu(false);
+      const fileName = window.prompt("Enter Google Drive filename or URI to attach as staged link:");
+      if (fileName && fileName.trim()) {
+        addAttachedFile({
+          name: fileName.trim(),
+          size: 0,
+          type: "application/vnd.google-apps.drive-link"
+        });
+        appendLog(`Drive reference attached: "${fileName.trim()}" (Read staged)`);
+      }
+    });
+
+    // Handle File Upload Input
+    fileUploadInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files);
+      files.forEach(f => {
+        addAttachedFile({
+          name: f.name,
+          size: f.size,
+          type: f.type || "application/octet-stream"
+        });
+      });
+      fileUploadInput.value = '';
+    });
+
+    // Add File & Evaluate PDF Fail-Closed Policy
+    function addAttachedFile(file) {
+      state.attachedFiles.push(file);
+      appendLog(`Attached file: ${file.name} (${file.type || 'unknown'})`);
+      evaluateIncompatibilityPolicy();
+      renderFileList();
+    }
+
+    // Remove File
+    function removeFile(index) {
+      const removed = state.attachedFiles.splice(index, 1)[0];
+      appendLog(`Removed file: ${removed.name}`);
+      evaluateIncompatibilityPolicy();
+      renderFileList();
+    }
+
+    // Incompatibility fail-closed check: AI Studio PDF + Code Execution Incompatible
+    function evaluateIncompatibilityPolicy() {
+      const hasPdf = state.attachedFiles.some(f => 
+        (f.type === 'application/pdf') || (f.name.toLowerCase().endsWith('.pdf'))
+      );
+
+      if (hasPdf) {
+        // Enforce fail-closed incompatibility
+        toggleCode.checked = false;
+        toggleCode.disabled = true;
+        state.codeExecutionOn = false;
+        codeToggleLabel.textContent = "Code Execution (Disabled - Incompatible with PDF)";
+        pdfWarningBox.style.display = 'block';
+        appendLog("FAIL-CLOSED: PDF detected (application/pdf). Code execution automatically disabled. Search Grounding remains ON.");
+      } else {
+        // Re-enable toggle
+        toggleCode.disabled = false;
+        codeToggleLabel.textContent = "Code Execution ON";
+        pdfWarningBox.style.display = 'none';
+      }
+    }
+
+    // Filter and Render Attached Files
+    function renderFileList() {
+      const filter = fileSearchFilter.value.toLowerCase().trim();
+      fileList.innerHTML = '';
+      
+      const filtered = state.attachedFiles.filter(f => f.name.toLowerCase().includes(filter));
+      filesCount.textContent = state.attachedFiles.length;
+
+      if (filtered.length === 0) {
+        const emptyMsg = document.createElement('li');
+        emptyMsg.style.color = "var(--text-muted)";
+        emptyMsg.style.fontSize = "0.825rem";
+        emptyMsg.style.fontStyle = "italic";
+        emptyMsg.textContent = state.attachedFiles.length === 0 
+          ? "No files attached yet. Click (+) to upload or attach."
+          : "No files match filter: '" + filter + "'";
+        fileList.appendChild(emptyMsg);
+        return;
+      }
+
+      filtered.forEach((file) => {
+        const originalIndex = state.attachedFiles.indexOf(file);
+        const li = document.createElement('li');
+        li.className = 'file-item' + ((file.type === 'application/pdf' || file.name.endsWith('.pdf')) ? ' pdf-file' : '');
+        
+        const sizeStr = file.size > 0 ? (file.size / 1024).toFixed(1) + ' KB' : 'Remote/Link';
+
+        li.innerHTML = `
+          <div class="file-meta">
+            <strong>${escapeHtml(file.name)}</strong>
+            <span class="file-size-type">${sizeStr} | ${escapeHtml(file.type || 'unknown')}</span>
+          </div>
+          <button type="button" class="btn-remove-file" aria-label="Remove ${escapeHtml(file.name)}" title="Remove file">&times;</button>
+        `;
+
+        li.querySelector('.btn-remove-file').addEventListener('click', () => {
+          removeFile(originalIndex);
+        });
+
+        fileList.appendChild(li);
+      });
+    }
+
+    fileSearchFilter.addEventListener('input', renderFileList);
+
+    // Toggle event listeners
+    toggleSearch.addEventListener('change', (e) => {
+      state.searchGroundingOn = e.target.checked;
+      appendLog(`Search Grounding toggled: ${state.searchGroundingOn ? 'ON' : 'OFF'}`);
+    });
+
+    toggleCode.addEventListener('change', (e) => {
+      state.codeExecutionOn = e.target.checked;
+      appendLog(`Code execution toggled: ${state.codeExecutionOn ? 'ON' : 'OFF'}`);
+    });
+
+    // Stage prompt action - never POST, staged only
+    btnStagePrompt.addEventListener('click', () => {
+      const text = promptInput.value.trim();
+      if (!text && state.attachedFiles.length === 0) {
+        alert("Enter prompt text or attach a file to stage an action.");
+        return;
+      }
+      const stagedItem = {
+        id: "STAGE-OP-" + Date.now(),
+        promptPreview: text.substring(0, 50) + (text.length > 50 ? '...' : ''),
+        filesCount: state.attachedFiles.length,
+        searchOn: state.searchGroundingOn,
+        codeOn: state.codeExecutionOn,
+        timestamp: new Date().toISOString()
+      };
+      state.stagedOperations.push(stagedItem);
+      appendLog(`STAGED [${stagedItem.id}]: UI staged only (canonical_writes=0 maintained). Prompt length: ${text.length}, Files: ${state.attachedFiles.length}`, true);
+      promptInput.value = '';
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Initialize display
+    canonicalWritesCounter.textContent = `canonical_writes=${state.canonicalWrites}`;
+  </script>
+</body>
+</html>
