@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://museintelligence.invalid/schemas/gsa-intake-proposal.schema.json",
+  "$id": "urn:museintelligence:schema:gsa-intake-proposal:v1",
   "title": "MuseIntelligence GSA Intake Proposal",
   "description": "Ephemeral, provenance-first intake preview. Not a graph mutation or GSA determination.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["record_type", "epistemic_status", "review_status", "source", "claim_candidate", "governance", "disclaimer"],
+  "required": ["record_type", "epistemic_status", "review_status", "source", "record_context", "claim_candidate", "governance", "disclaimer"],
   "properties": {
     "record_type": {"type": "string", "minLength": 1},
     "epistemic_status": {"const": "SOURCE_REPORTED"},
@@ -18,6 +18,19 @@
         "source_id": {"type": "string", "minLength": 1},
         "source_locator": {"type": "string", "minLength": 1},
         "retrieved_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "record_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "agency": {"type": "string"},
+        "contract_vehicle": {"type": "string"},
+        "uei": {"type": "string"},
+        "piid": {"type": "string"},
+        "solicitation_number": {"type": "string"},
+        "award_number": {"type": "string"},
+        "record_date": {"type": "string"}
       }
     },
     "claim_candidate": {
