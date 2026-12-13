@@ -6,6 +6,7 @@ import hmac
 import json
 import os
 import time
+import threading
 import urllib.error
 import urllib.request
 from typing import Any, Callable
@@ -118,6 +119,7 @@ class GSAWorkflow:
         self.principal = principal if principal is not None else os.getenv("GSA_E3_APPROVER", "")
         self.clock = clock
         self.approvals: dict[str, dict] = {}
+        self._approval_lock = threading.Lock()
 
     def read(self, query: dict) -> dict:
         return self.gateway.request("POST", "/gsa/read", query)
@@ -149,7 +151,9 @@ class GSAWorkflow:
 
     def write(self, payload: dict, supplied_hash: str) -> dict:
         digest = payload_hash(payload)
-        approval = self.approvals.get(digest)
+        # Atomically consume before transport: concurrent/replayed POSTs cannot reuse E3.
+        with self._approval_lock:
+            approval = self.approvals.pop(digest, None)
         if not approval:
             raise GSAWorkflowError("Unapproved write rejected: Gate E3 approval for this exact payload is required")
         if not self.secret or not self.principal:
@@ -170,7 +174,6 @@ class GSAWorkflow:
             "graph_mutation_authorized": True, "approved_payload_sha256": digest,
             "e3_principal": self.principal})
         result = self.gateway.request("POST", "/gsa/write", outgoing)
-        self.approvals.pop(digest, None)
         return {"gate_e3_status": "APPROVED_EXACT_PAYLOAD",
                 "graph_mutation_authorized": True, "payload_hash": digest,
                 "gateway_result": result}
