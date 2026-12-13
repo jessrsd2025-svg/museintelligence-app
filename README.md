@@ -32,16 +32,56 @@ python3 -m unittest discover -s tests -v
 
 ## GSA evidence intake
 
-The local web UI exposes a provenance-first GSA intake page at `/gsa`.
-The form requires a source ID, stable locator, timezone-aware retrieval
-timestamp, subject, candidate predicate, object, and source-reported
-statement. Submission validates the fields and returns an **ephemeral
-proposal preview only**. It does not persist the submission, connect to GSA,
-write to Neo4j, create a receipt, or assign `VERIFIED_FACT`. Every preview
-remains `SOURCE_REPORTED` and `PENDING_HUMAN_REVIEW`; PC-001 prohibited
-predicates are rejected fail-closed and are never downgraded. The intake
-contract is defined in `museintelligence/gsa_intake.py` and
-`templates/gsa_intake.schema.json`.
+The authoritative GSA data-entry surface is the Python standard-library
+server route at `/gsa`. Reads are permitted at this data-entry boundary
+through the configured gateway; writes are permitted only after server-side
+manual Gate E3 approval of the exact reviewed payload.
+
+Every proposal requires the seven-field provenance contract:
+`source_id`, `originator`, `domain_tags`, `target_entities`,
+`evidence_excerpt`, `confidence` (0–1), and `classification`, in
+addition to the stable source locator, timezone-aware retrieval timestamp,
+subject, candidate predicate, object, and source-reported statement.
+PC-001 prohibited and causal predicates are rejected and quarantined
+fail-closed; they are never downgraded to `RELATED_TO`.
+
+The server presents the complete normalized payload and its SHA-256 hash
+for human review. The reviewer must explicitly type
+`APPROVE EXACT GSA PAYLOAD`. The server binds a short-lived, single-use
+HMAC approval to that exact hash using `MCP_GATEWAY_SECRET` and the
+configured `GSA_E3_APPROVER`. Any payload change, hash mismatch, missing
+approval, or expired approval blocks the write. A proposal never sets
+`graph_mutation_authorized=true`; that flag becomes true only on the exact
+payload sent after successful E3 validation.
+
+Runtime transport configuration:
+- `GSA_GATEWAY_URL` — gateway base URL.
+- `GSA_GATEWAY_TOKEN` — bearer token for the gateway.
+- `MCP_GATEWAY_SECRET` — E3 approval signing secret (reuse the PR #2
+  gateway secret convention).
+- `GSA_E3_APPROVER` — configured Human Supervisor identity for the
+  approval record.
+
+No endpoint, token, or secret is hard-coded. Missing configuration produces
+an explicit not-configured error and fails closed. The client calls
+`POST /gsa/read` for reads and `POST /gsa/write` for E3-approved writes.
+The gateway must independently enforce authentication, tenant policy,
+PC-001, and the approval/hash contract. This staged PR does not assert a
+live gateway connection, production deployment, or successful canonical
+Neo4j mutation.
+
+Implementation: `museintelligence/gsa_gate.py`,
+`museintelligence/gsa_intake.py`, and `museintelligence/server.py`.
+Tests: `tests/test_gsa_gate.py` covers missing provenance, tamper-after-review,
+PC-001, unapproved writes, E3-approved exact-payload writes using mock
+transport, and the read path. Tests must be run in CI before merge.
+
+## GSA PWA frontend component
+
+`src/pages/GsaPage.tsx` on the data-entry-points PR is explicitly a
+superseded hand-off placeholder, not a mounted React route. This repository
+has no React app shell or registered React router. It links to the authoritative
+Python `/gsa` route so there is one canonical GSA data-entry surface.
 
 ## GSA PWA frontend component
 
