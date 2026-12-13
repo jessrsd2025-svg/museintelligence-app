@@ -50,8 +50,8 @@ def validate_gsa_payload(fields: dict[str, Any]) -> dict[str, Any]:
     if not 0.0 <= confidence <= 1.0:
         raise GSAWorkflowError("confidence must be numeric in [0,1]")
     predicate = str(fields.get("predicate_candidate", "")).strip().upper()
-    if predicate in PC001_PROHIBITED or predicate in FORBIDDEN_CAUSAL:
-        raise GSAWorkflowError(f"PC-001 FAIL-CLOSED: {predicate} rejected and quarantined; never downgrade to RELATED_TO")
+    if predicate == "RELATED_TO" or predicate in PC001_PROHIBITED or predicate in FORBIDDEN_CAUSAL:
+        raise GSAWorkflowError(f"PC-001 FAIL-CLOSED: {predicate} rejected and quarantined; no downgrade or neutral substitution is permitted")
     proposal = build_gsa_proposal({
         **{k: str(v) if not isinstance(v, (list, dict)) else canonical_json(v)
            for k, v in fields.items()},
@@ -113,10 +113,12 @@ class GSAGateway:
 
 class GSAWorkflow:
     def __init__(self, gateway: GSAGateway | None = None, secret: str | None = None,
-                 principal: str | None = None, clock: Callable[[], float] = time.time):
+                 principal: str | None = None, approver_token: str | None = None,
+                 clock: Callable[[], float] = time.time):
         self.gateway = gateway or GSAGateway()
         self.secret = secret if secret is not None else os.getenv("MCP_GATEWAY_SECRET", "")
         self.principal = principal if principal is not None else os.getenv("GSA_E3_APPROVER", "")
+        self.approver_token = approver_token if approver_token is not None else os.getenv("GSA_E3_APPROVER_TOKEN", "")
         self.clock = clock
         self.approvals: dict[str, dict] = {}
         self._approval_lock = threading.Lock()
@@ -131,9 +133,11 @@ class GSAWorkflow:
                 "review_phrase": REVIEW_PHRASE, "gate_e3_status": "PENDING_REVIEW",
                 "graph_mutation_authorized": False}
 
-    def approve(self, payload: dict, supplied_hash: str, phrase: str) -> dict:
-        if not self.secret or not self.principal:
-            raise GSAWorkflowError("Gate E3 not configured: MCP_GATEWAY_SECRET and GSA_E3_APPROVER are required")
+    def approve(self, payload: dict, supplied_hash: str, phrase: str, approver_token: str) -> dict:
+        if not self.secret or not self.principal or not self.approver_token:
+            raise GSAWorkflowError("Gate E3 not configured: MCP_GATEWAY_SECRET, GSA_E3_APPROVER, and GSA_E3_APPROVER_TOKEN are required")
+        if not hmac.compare_digest(self.approver_token, approver_token or ""):
+            raise GSAWorkflowError("Gate E3 approver authentication failed")
         digest = payload_hash(payload)
         if not hmac.compare_digest(digest, supplied_hash):
             raise GSAWorkflowError("E3 approval rejected: payload hash changed after review")

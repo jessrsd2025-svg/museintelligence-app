@@ -36,7 +36,7 @@ class GSAGateTests(unittest.TestCase):
     def setUp(self):
         self.gateway = MockGateway()
         self.flow = GSAWorkflow(self.gateway, secret="test-secret",
-                                principal="human-supervisor", clock=lambda: 1000.0)
+                                principal="human-supervisor", approver_token="supervisor-token", clock=lambda: 1000.0)
 
     def test_missing_provenance_rejected(self):
         fields = valid_fields()
@@ -49,7 +49,7 @@ class GSAGateTests(unittest.TestCase):
         changed = dict(proposal["payload"])
         changed["provenance"] = dict(changed["provenance"], evidence_excerpt="tampered")
         with self.assertRaisesRegex(GSAWorkflowError, "payload hash changed"):
-            self.flow.approve(changed, proposal["payload_hash"], REVIEW_PHRASE)
+            self.flow.approve(changed, proposal["payload_hash"], REVIEW_PHRASE, "supervisor-token")
 
     def test_pc001_rejected(self):
         fields = valid_fields()
@@ -65,7 +65,7 @@ class GSAGateTests(unittest.TestCase):
 
     def test_e3_approved_exact_payload_accepted_with_mock_transport(self):
         proposal = self.flow.propose(valid_fields())
-        approval = self.flow.approve(proposal["payload"], proposal["payload_hash"], REVIEW_PHRASE)
+        approval = self.flow.approve(proposal["payload"], proposal["payload_hash"], REVIEW_PHRASE, "supervisor-token")
         self.assertTrue(approval["graph_mutation_authorized"])
         result = self.flow.write(proposal["payload"], proposal["payload_hash"])
         self.assertTrue(result["graph_mutation_authorized"])

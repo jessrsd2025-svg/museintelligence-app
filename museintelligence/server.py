@@ -367,6 +367,7 @@ class MuseRequestHandler(BaseHTTPRequestHandler):
                         f"<input type='hidden' name='payload_hash' value='{digest}'>"
                         f"<label>Type <code>{REVIEW_PHRASE}</code> after reviewing the complete payload<br>"
                         "<input name='approval_phrase' required size='40'></label><br><br>"
+                        "<label>Human Supervisor approval token<br><input type='password' name='approver_token' required autocomplete='off'></label><br><br>"
                         "<button type='submit'>Approve this exact payload (Gate E3)</button></form>"
                     )
                     self._send(_page(self.ctx, "GSA exact-payload review", body))
@@ -374,7 +375,7 @@ class MuseRequestHandler(BaseHTTPRequestHandler):
                 payload = json.loads(one.get("payload_json", "{}"))
                 digest = one.get("payload_hash", "")
                 if route == "/gsa/approve":
-                    result = self.ctx.gsa_workflow.approve(payload, digest, one.get("approval_phrase", ""))
+                    result = self.ctx.gsa_workflow.approve(payload, digest, one.get("approval_phrase", ""), one.get("approver_token", ""))
                     payload_json = _esc(json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False))
                     body = (
                         "<p class='pass'>Gate E3 approval recorded for the exact payload hash.</p>"

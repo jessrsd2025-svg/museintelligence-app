@@ -61,9 +61,15 @@ Runtime transport configuration:
   gateway secret convention).
 - `GSA_E3_APPROVER` — configured Human Supervisor identity for the
   approval record.
+- `GSA_E3_APPROVER_TOKEN` — separate runtime secret required to authenticate
+  the approving Human Supervisor at the approval surface. It is never stored
+  in the payload or returned to the browser.
 
 No endpoint, token, or secret is hard-coded. Missing configuration produces
-an explicit not-configured error and fails closed. The client calls
+an explicit not-configured error and fails closed. The approval route must
+remain restricted to the authorized Human Supervisor; `GSA_E3_APPROVER` is
+an audit identity label, while `GSA_E3_APPROVER_TOKEN` authenticates the
+approval action. The client calls
 `POST /gsa/read` for reads and `POST /gsa/write` for E3-approved writes.
 The gateway must independently enforce authentication, tenant policy,
 PC-001, and the approval/hash contract. This staged PR does not assert a
