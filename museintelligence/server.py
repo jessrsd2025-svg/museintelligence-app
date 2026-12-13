@@ -27,6 +27,7 @@ from . import model as model_mod
 from . import render as render_mod
 from .provenance import SourceRegistry, SourceRecord
 from .quarantine import QuarantineStore
+from .gsa_intake import GSAIntakeError, build_gsa_proposal
 
 CSS = """
 body{font-family:system-ui,sans-serif;margin:0 auto;max-width:900px;
@@ -51,7 +52,8 @@ code{background:#f4f4f4;padding:0 3px}
 NAV = [("/", "Dashboard"), ("/documents", "Documents"),
        ("/renderings", "Renderings"), ("/provenance", "Provenance"),
        ("/quarantine", "Quarantine"), ("/gates", "Gates"),
-       ("/market", "Sentiment"), ("/github", "GitHub")]
+       ("/market", "Sentiment"), ("/gsa", "GSA Intake"),
+       ("/github", "GitHub")]
 
 # Largest request body accepted by do_POST (a market envelope is a
 # small JSON document; anything larger is rejected, not read).
@@ -298,6 +300,9 @@ class MuseRequestHandler(BaseHTTPRequestHandler):
             elif route == "/quarantine":
                 self._send(_page(self.ctx, "Quarantine",
                                  self._quarantine()))
+            elif route == "/gsa":
+                self._send(_page(self.ctx, "GSA Evidence Intake",
+                                 self._gsa()))
             elif route == "/gates":
                 if query.get("run") == ["1"]:
                     self.ctx.last_gate_run = gates_mod.run_linter(
@@ -322,6 +327,40 @@ class MuseRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):  # noqa: N802 — BaseHTTPRequestHandler naming
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path.rstrip("/") == "/gsa/propose":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                self._send(_page(self.ctx, "GSA intake",
+                                 "<p class='fail'>Invalid Content-Length.</p>"),
+                           status=400)
+                return
+            if length <= 0 or length > _MAX_POST_BODY:
+                self._send(_page(self.ctx, "GSA intake",
+                                 "<p class='fail'>Request body is empty or too large.</p>"),
+                           status=413 if length > _MAX_POST_BODY else 400)
+                return
+            fields = urllib.parse.parse_qs(
+                self.rfile.read(length).decode("utf-8", errors="replace"),
+                keep_blank_values=True)
+            payload = {key: values[0] for key, values in fields.items()}
+            try:
+                proposal = build_gsa_proposal(payload)
+                pretty = _esc(json.dumps(proposal, indent=2, sort_keys=True))
+                body = (
+                    "<p class='pass'>Intake validated — ephemeral proposal preview created.</p>"
+                    "<p><strong>No graph write, file persistence, receipt, or GSA determination occurred.</strong></p>"
+                    f"<pre>{pretty}</pre><p><a href='/gsa'>Back to GSA intake</a></p>"
+                )
+                self._send(_page(self.ctx, "GSA proposal preview", body))
+            except GSAIntakeError as exc:
+                body = (
+                    f"<p class='fail'>{_esc(exc)}</p>"
+                    "<p>The submission was not persisted or sent to Neo4j.</p>"
+                    "<p><a href='/gsa'>Return to intake</a></p>"
+                )
+                self._send(_page(self.ctx, "GSA intake rejected", body), status=400)
+            return
         if parsed.path.rstrip("/") == "/market/validate":
             try:
                 length = int(self.headers.get("Content-Length", "0"))
@@ -372,6 +411,9 @@ class MuseRequestHandler(BaseHTTPRequestHandler):
                       f"{gates.summary_line()} "
                       f"(exit {gates.exit_code})")
         return f"""
+<div class="card"><h2>GSA Evidence Intake</h2>
+<p>Capture source-linked procurement observations as SOURCE_REPORTED,
+human-review proposals. <a href="/gsa">Open GSA intake</a>.</p></div>
 <div class="card"><h2>Observe</h2><p>{len(ctx.registry)} source(s)
 registered. <a href="/documents">Documents</a> ·
 <a href="/provenance">Provenance</a></p></div>
@@ -488,6 +530,41 @@ the scan.</p>
 <p><a href="/gates?run=1">Run again</a></p>
 <table><thead><tr><th>Gate</th><th>Name</th><th>Status</th><th>Note</th>
 <th>Findings</th></tr></thead><tbody>{rows}</tbody></table>"""
+
+
+    def _gsa(self) -> str:
+        """Render a provenance-first GSA intake form; submit only previews."""
+        return """
+<p><strong>GSA / KGDEO source intake.</strong> Enter a source-backed
+observation for review. This page does not connect to GSA systems, verify
+a procurement record, or write to Neo4j.</p>
+<div class="card">
+<p><strong>Governance boundary:</strong> every submission remains
+SOURCE_REPORTED and PENDING_HUMAN_REVIEW. The form creates an ephemeral
+proposal preview only. No record is saved, no graph mutation is authorized,
+and Gate E3 approval has not been requested.</p>
+</div>
+<form method="post" action="/gsa/propose">
+<label>Record type<br><input name="record_type" value="GSA_SOURCE_OBSERVATION" maxlength="80"></label><br><br>
+<label>Source ID *<br><input name="source_id" required maxlength="200" size="48"></label><br><br>
+<label>Stable source locator (URL or repository locator) *<br><input name="source_locator" required maxlength="2000" size="72"></label><br><br>
+<label>Retrieved at (ISO-8601 with timezone) *<br><input name="retrieved_at" required placeholder="2026-12-13T09:00:00Z" size="32"></label><br><br>
+<label>Subject / entity ID *<br><input name="subject" required maxlength="500" size="48"></label><br><br>
+<label>Candidate predicate *<br><input name="predicate_candidate" required maxlength="100" placeholder="REFERENCES" size="32"></label><br>
+<small>Candidate only. PC-001 prohibited predicates and known causal predicates are rejected fail-closed. No automatic downgrade is performed.</small><br><br>
+<label>Object / target entity ID *<br><input name="object" required maxlength="500" size="48"></label><br><br>
+<label>Source-reported statement *<br><textarea name="claim_text" required rows="5" cols="80" maxlength="10000"></textarea></label><br><br>
+<label>Analyst notes (optional)<br><textarea name="notes" rows="3" cols="80" maxlength="5000"></textarea></label><br><br>
+<button type="submit">Validate and preview proposal</button>
+</form>
+<p><strong>Required provenance:</strong> source_id, stable source_locator,
+and timezone-aware retrieved_at. Missing provenance blocks intake.</p>
+<p><strong>Not a GSA endorsement:</strong> submission or entry here does
+not establish GSA approval, selection, award, certification, or agency
+adoption. Risk indications are prompts for human due diligence, never
+fraud determinations.</p>
+<p><a href="/docs/gsa-neo4j-jessrsd-svg.svg">View the GSA knowledge-graph architecture SVG</a></p>
+"""
 
     def _market(self) -> str:
         envelope = market_mod.example_envelope()
