@@ -1,0 +1,106 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080' viewBox='0 0 1920 1080' role='img' aria-labelledby='title desc'>
+<title id='title'>jessrsd_svg MCP — Keyphrases Map</title>
+<desc id='desc'>SVG MCP map created from converged keyphrases Dec 13 2026. Read above SVG checkpoint, Write and JustAskMuse below, five canonical MCP tools, HuggingFace ontology moat, Aave call-for-tools, Neo4j synthetic proposal PENDING_E3 hash-chained receipt, canonical writes zero. SVG is presentation checkpoint, never canonical truth.</desc>
+<defs>
+<radialGradient id='bg' cx='50%' cy='28%' r='85%'><stop offset='0%' stop-color='#0A1628'/><stop offset='100%' stop-color='#060B14'/></radialGradient>
+<pattern id='grid' width='32' height='32' patternUnits='userSpaceOnUse'><path d='M32 0H0V32' fill='none' stroke='#22D3EE' stroke-width='.6' opacity='.07'/></pattern>
+<marker id='aC' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#22D3EE'/></marker>
+<marker id='aG' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#34D399'/></marker>
+<marker id='aA' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#F59E0B'/></marker>
+<marker id='aV' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#A78BFA'/></marker>
+<marker id='aR' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#FB7185'/></marker>
+</defs>
+<rect width='1920' height='1080' fill='url(#bg)'/><rect width='1920' height='1080' fill='url(#grid)'/>
+<text x='960' y='48' font-size='34' fill='#F8FAFC' text-anchor='middle' font-weight='800' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>jessrsd_svg MCP — Keyphrases Map</text>
+<text x='960' y='78' font-size='16' fill='#7DD3FC' text-anchor='middle' font-weight='400' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>Renderings of Strategic Dynamics · MuseIntelligence · Dec 13, 2026 · staged, not deployed</text>
+<rect x='560' y='92' width='800' height='34' rx='14' fill='#2A1F0D' stroke='#F59E0B' stroke-width='1.6'/>
+<text x='960' y='115' font-size='14' fill='#FDE68A' text-anchor='middle' font-weight='700' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>SVG = VERIFIED CHECKPOINT, NEVER CANONICAL TRUTH · CANONICAL NEO4J WRITES: 0</text>
+<rect x='40' y='146' width='590' height='132' rx='14' fill='#0F1B2D' stroke='#22D3EE' stroke-width='1.6'/>
+<text x='335.0' y='178' font-size='19' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>AUTHORIZED STAND-IN</text>
+<text x='335.0' y='206' font-size='14' fill='#A5F3FC' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>AUTHORIZED_STANDIN_GATE_E3_PC001_</text>
+<text x='335.0' y='230' font-size='14' fill='#A5F3FC' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>PROVENANCE_GRAPH_INTELLIGENCE</text>
+<text x='335.0' y='254' font-size='14' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>agents propose · humans authorize · receipt</text>
+<rect x='665' y='146' width='590' height='132' rx='14' fill='#0F1B2D' stroke='#A78BFA' stroke-width='1.6'/>
+<text x='960.0' y='178' font-size='19' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>SVG → MCP → ONTOLOGY DOCTRINE</text>
+<text x='960.0' y='206' font-size='14' fill='#DDD6FE' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>SVG_CHECKPOINT_MCP_READ_WRITE_</text>
+<text x='960.0' y='230' font-size='14' fill='#DDD6FE' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>HUGGINGFACE_NEO4J_ONTOLOGY_DOCTRINE</text>
+<text x='960.0' y='254' font-size='14' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>Read above SVG · Write below SVG</text>
+<rect x='1290' y='146' width='590' height='132' rx='14' fill='#0F1B2D' stroke='#34D399' stroke-width='1.6'/>
+<text x='1585.0' y='178' font-size='19' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>FIVE TOOLS · AAVE · HUGGINGFACE</text>
+<text x='1585.0' y='206' font-size='14' fill='#A7F3D0' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>FIVE_TOOL_AAVE_CALL_HUGGINGFACE_</text>
+<text x='1585.0' y='230' font-size='13' fill='#A7F3D0' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>ONTOLOGY_MOAT_CONTRACTOR_COLLATERAL_GATE</text>
+<text x='1585.0' y='254' font-size='14' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>five tool calls for Aave · HF has the rest*</text>
+<text x='960' y='312' font-size='15' fill='#22D3EE' text-anchor='middle' font-weight='800' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>READ  —  ABOVE THE SVG CHECKPOINT</text>
+<rect x='40' y='326' width='560' height='104' rx='14' fill='#0F1B2D' stroke='#22D3EE' stroke-width='1.6'/>
+<text x='320.0' y='358' font-size='20' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>HuggingFace Ontology Moat</text>
+<text x='320.0' y='386' font-size='15' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>models · datasets · embeddings</text>
+<text x='320.0' y='410' font-size='14' fill='#FDE68A' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>RETRIEVAL-ONLY · never evidence</text>
+<rect x='680' y='326' width='560' height='104' rx='14' fill='#0F1B2D' stroke='#38BDF8' stroke-width='1.6'/>
+<text x='960.0' y='358' font-size='20' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>MCP READ Entry</text>
+<text x='960.0' y='386' font-size='15' fill='#BAE6FD' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>graph_read · provenance_verify · pc001_audit</text>
+<text x='960.0' y='410' font-size='14' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>tenant-scoped · non-mutating</text>
+<rect x='1320' y='326' width='560' height='104' rx='14' fill='#0F1B2D' stroke='#34D399' stroke-width='1.6'/>
+<text x='1600.0' y='358' font-size='20' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>Neo4j Knowledge Graph</text>
+<text x='1600.0' y='386' font-size='15' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>1,807 nodes / 7,764 rel. · Dec 12 live read</text>
+<text x='1600.0' y='410' font-size='14' fill='#A7F3D0' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>PC-001 types absent · dated snapshot</text>
+<line x1='600' y1='378' x2='672' y2='378' stroke='#22D3EE' stroke-width='2.2' marker-end='url(#aC)'/>
+<line x1='1240' y1='378' x2='1312' y2='378' stroke='#34D399' stroke-width='2.2' marker-end='url(#aG)'/>
+<text x='636' y='366' font-size='11' fill='#22D3EE' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>URI</text>
+<text x='1276' y='366' font-size='11' fill='#34D399' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>READ</text>
+<rect x='300' y='462' width='1320' height='150' rx='14' fill='#171208' stroke='#F59E0B' stroke-width='2.2'/>
+<text x='960' y='494' font-size='24' fill='#FDE68A' text-anchor='middle' font-weight='800' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>⬢  SVG CHECKPOINT  ·  jessrsd_svg MCP  ⬢</text>
+<text x='960' y='522' font-size='15' fill='#E2E8F0' text-anchor='middle' font-weight='400' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>Human verification between Read and Write — click never writes</text>
+<rect x='340' y='536' width='236' height='58' rx='14' fill='#0F1B2D' stroke='#22D3EE' stroke-width='1.6'/>
+<text x='458' y='562' font-size='15' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>1 graph_read</text>
+<text x='458' y='584' font-size='12' fill='#22D3EE' text-anchor='middle' font-weight='700' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>READ</text>
+<rect x='596' y='536' width='236' height='58' rx='14' fill='#0F1B2D' stroke='#22D3EE' stroke-width='1.6'/>
+<text x='714' y='562' font-size='15' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>2 provenance_verify</text>
+<text x='714' y='584' font-size='12' fill='#22D3EE' text-anchor='middle' font-weight='700' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>READ</text>
+<rect x='852' y='536' width='236' height='58' rx='14' fill='#0F1B2D' stroke='#FB7185' stroke-width='1.6'/>
+<text x='970' y='562' font-size='15' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>3 pc001_audit</text>
+<text x='970' y='584' font-size='12' fill='#FB7185' text-anchor='middle' font-weight='700' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>READ</text>
+<rect x='1108' y='536' width='236' height='58' rx='14' fill='#0F1B2D' stroke='#F59E0B' stroke-width='1.6'/>
+<text x='1226' y='562' font-size='15' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>4 propose_change</text>
+<text x='1226' y='584' font-size='12' fill='#F59E0B' text-anchor='middle' font-weight='700' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>STAGED</text>
+<rect x='1364' y='536' width='236' height='58' rx='14' fill='#0F1B2D' stroke='#A78BFA' stroke-width='1.6' stroke-dasharray='6 4'/>
+<text x='1482' y='562' font-size='15' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>5 commit_proposal</text>
+<text x='1482' y='584' font-size='12' fill='#A78BFA' text-anchor='middle' font-weight='700' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>GATE E3</text>
+<line x1='960' y1='430' x2='960' y2='454' stroke='#F59E0B' stroke-width='2.2' marker-end='url(#aA)'/>
+<text x='960' y='644' font-size='15' fill='#F59E0B' text-anchor='middle' font-weight='800' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>WRITE  —  BELOW THE SVG CHECKPOINT</text>
+<rect x='40' y='658' width='560' height='118' rx='14' fill='#0F1B2D' stroke='#F59E0B' stroke-width='1.6'/>
+<text x='320.0' y='690' font-size='20' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>MCP WRITE Entry</text>
+<text x='320.0' y='718' font-size='15' fill='#FDE68A' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>propose_change STAGED · PENDING_E3</text>
+<text x='320.0' y='742' font-size='14' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>proposal_hash · no raw Cypher</text>
+<text x='320.0' y='766' font-size='14' fill='#FB7185' text-anchor='middle' font-weight='400' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>commit disabled — transport not live</text>
+<rect x='680' y='658' width='560' height='118' rx='14' fill='#0F1B2D' stroke='#A78BFA' stroke-width='1.6'/>
+<text x='960.0' y='690' font-size='20' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>JustAskMuse Sync</text>
+<text x='960.0' y='718' font-size='15' fill='#E2E8F0' text-anchor='middle' font-weight='400' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>contractor + GSA agentic helper</text>
+<text x='960.0' y='742' font-size='14' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>main feature · offline queue · dedupe</text>
+<text x='960.0' y='766' font-size='14' fill='#DDD6FE' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>stable idempotency key</text>
+<rect x='1320' y='658' width='560' height='118' rx='14' fill='#0F1B2D' stroke='#34D399' stroke-width='1.6'/>
+<text x='1600.0' y='690' font-size='20' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>Aave Call-for-Tools</text>
+<text x='1600.0' y='718' font-size='15' fill='#E2E8F0' text-anchor='middle' font-weight='400' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>typed collateral intent · health factor</text>
+<text x='1600.0' y='742' font-size='14' fill='#FB7185' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>pledge REJECTED — collateral gate</text>
+<text x='1600.0' y='766' font-size='14' fill='#A7F3D0' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>synthetic read-back 2 contractor / 0 GSA</text>
+<line x1='960' y1='612' x2='960' y2='650' stroke='#F59E0B' stroke-width='2.2' marker-end='url(#aA)'/>
+<line x1='600' y1='717' x2='672' y2='717' stroke='#A78BFA' stroke-width='2.2' marker-end='url(#aV)'/>
+<line x1='1240' y1='717' x2='1312' y2='717' stroke='#34D399' stroke-width='2.2' marker-end='url(#aG)'/>
+<rect x='40' y='800' width='1840' height='150' rx='14' fill='#160D18' stroke='#FB7185' stroke-width='1.8'/>
+<text x='960' y='830' font-size='16' fill='#FDA4AF' text-anchor='middle' font-weight='800' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>NEO4J-WRITE KEYPHRASES  ·  SYNTHETIC / STAGED ONLY</text>
+<text x='960' y='858' font-size='17' fill='#F8FAFC' text-anchor='middle' font-weight='700' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>NEO4J_SYNTHETIC_PROPOSAL_PENDING_E3_HASH_CHAINED_RECEIPT_FIVE_TOOLS_CANONICAL_WRITES_ZERO</text>
+<rect x='70' y='874' width='580' height='62' rx='14' fill='#0F1B2D' stroke='#475569' stroke-width='1.6'/>
+<text x='360' y='894' font-size='12.5' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>NEO4J_WRITE_PROPOSAL_HASH_</text>
+<text x='360' y='912' font-size='12.5' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>GATE_E3_SINGLE_USE_NONCE_</text>
+<text x='360' y='930' font-size='12.5' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>HASH_CHAINED_RECEIPT</text>
+<rect x='680' y='874' width='580' height='62' rx='14' fill='#0F1B2D' stroke='#475569' stroke-width='1.6'/>
+<text x='970' y='894' font-size='12.5' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>SVG_CHECKPOINT_NEO4J_WRITE_</text>
+<text x='970' y='912' font-size='12.5' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>STAGED_PENDING_E3_FAIL_CLOSED_</text>
+<text x='970' y='930' font-size='12.5' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>OFFLINE_ZERO_LIVE_MUTATIONS</text>
+<rect x='1290' y='874' width='580' height='62' rx='14' fill='#0F1B2D' stroke='#475569' stroke-width='1.6'/>
+<text x='1580' y='894' font-size='12.5' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>FIVE_TOOLS_NEO4J_SYNTHETIC_</text>
+<text x='1580' y='912' font-size='12.5' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>TENANT_READBACK_TWO_ZERO_</text>
+<text x='1580' y='930' font-size='12.5' fill='#CBD5E1' text-anchor='middle' font-weight='400' font-family='JetBrains Mono, ui-monospace, Menlo, Consolas, monospace'>AAVE_PLEDGE_REJECTED</text>
+<rect x='40' y='968' width='1840' height='72' rx='14' fill='#0B1220' stroke='#334155' stroke-width='1.6'/>
+<text x='960' y='994' font-size='15' fill='#E2E8F0' text-anchor='middle' font-weight='600' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>Gate E3 every mutation · PC-001 fail-closed CONTROLS/OWNS/FINANCES/EXECUTES_C2 never RELATED_TO · provenance triad</text>
+<text x='960' y='1020' font-size='13' fill='#94A3B8' text-anchor='middle' font-weight='400' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>*HF: ontology/models/embeddings — auth OAuth 2.1 · Vault/KMS · Neo4j Aura · SQLite WAL receipts remain separate infrastructure</text>
+</svg>
