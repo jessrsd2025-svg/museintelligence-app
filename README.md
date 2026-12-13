@@ -30,6 +30,19 @@ python3 -m museintelligence --check .
 python3 -m unittest discover -s tests -v
 ```
 
+## GSA evidence intake
+
+The local web UI exposes a provenance-first GSA intake page at `/gsa`.
+The form requires a source ID, stable locator, timezone-aware retrieval
+timestamp, subject, candidate predicate, object, and source-reported
+statement. Submission validates the fields and returns an **ephemeral
+proposal preview only**. It does not persist the submission, connect to GSA,
+write to Neo4j, create a receipt, or assign `VERIFIED_FACT`. Every preview
+remains `SOURCE_REPORTED` and `PENDING_HUMAN_REVIEW`; PC-001 prohibited
+predicates are rejected fail-closed and are never downgraded. The intake
+contract is defined in `museintelligence/gsa_intake.py` and
+`templates/gsa_intake.schema.json`.
+
 ## What it does
 
 - **Ingest** (`museintelligence/ingest.py`) — accepts `.md`, `.txt`
