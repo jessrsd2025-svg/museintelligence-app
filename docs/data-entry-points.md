@@ -16,8 +16,10 @@ surface is the Python standard-library HTTP server route implemented on PR #4.
   `GSA_GATEWAY_TOKEN`. The client calls `POST /gsa/read` for reads and
   `POST /gsa/write` for writes. No endpoint or credential is hard-coded.
 - **E3 signing/configuration:** `MCP_GATEWAY_SECRET` and
-  `GSA_E3_APPROVER` are required for server-side manual approval. The
-  gateway URL/token are required when a read or write is actually attempted.
+  `GSA_E3_APPROVER`, and `GSA_E3_APPROVER_TOKEN` are required for server-side
+  manual approval. The approver token authenticates the approval action; the
+  principal is an audit identity label. The gateway URL/token are required
+  when a read or write is actually attempted.
   Missing configuration fails closed with an explicit error.
 
 ## Seven-field provenance contract
@@ -70,7 +72,7 @@ above is a separate configured integration at the Python server boundary.
 
 Both PR #3 and PR #4 remain draft and unmerged. This documentation describes
 the staged implementation and runtime contract, not a deployed service.
-Configure gateway endpoint/token and E3 signing/approver values in the runtime
+Configure gateway endpoint/token and E3 signing/approver credentials in the runtime
 environment or secret manager; never commit credentials. The gateway must
 enforce its own authentication, tenant authorization, PC-001 policy, and
 payload-hash checks independently of this client.
