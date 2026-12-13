@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "register_version": "1.0.0",
+  "corpus_lineage": "Unmanned_News ReadingRoom",
+  "invariants": {
+    "canonical_writes": 0,
+    "merge_authorized": false,
+    "pr_only": true,
+    "branch": "justaskgemini/no-drift-corpus-push",
+    "pr_number": 5,
+    "pc_001_fail_closed": true,
+    "gate_e3_human_approval_required": true,
+    "far_28_204_1_collateral_gate": "locked",
+    "prohibited_predicates": [
+      "CONTROLS",
+      "OWNS",
+      "FINANCES",
+      "EXECUTES_C2"
+    ]
+  },
+  "alignments": [
+    {
+      "id": "ALIGN-01",
+      "source_file": "18247-unmanned_news-readingroom-whitehouse-executive-order-14412.pdf",
+      "source_anchor": "Post 18247 (Dec 4, 2026) - Formal White Paper: ChainLink Predictive Intelligence / GIOS",
+      "target_output": "papers/museintelligence-gsa-gated-provenance.md & wiki/index.md",
+      "alignment_topic": "Governed Intelligence Operating System (GIOS) & ICD-203 Tradecraft Standards",
+      "status": "ALIGNED",
+      "evidence_quote": "This is not merely a GraphRAG design. It is effectively a proposed Governed Intelligence Operating System (GIOS) that combines intelligence tradecraft, cryptographic trust infrastructure, agentic AI, and graph-based reasoning into a single verifiable decision architecture.",
+      "gaps_or_drift": "Post 18247 scored Alternative Analysis at 'B' (noting need for competing hypotheses engine / red team agent), which remains in build queue.",
+      "corrective_action": "Retain ICD-203 B-grade disclosure in documentation; do not claim deployed red-team competing hypotheses engine until code is integrated."
+    },
+    {
+      "id": "ALIGN-02",
+      "source_file": "18247-unmanned_news-readingroom-whitehouse-executive-order-14412.pdf",
+      "source_anchor": "Post 18247 (Dec 4, 2026) - Core Neo4j Schema & Relationships",
+      "target_output": "ontology/museintelligence-gsa-sync.jsonld & wiki/museintelligence-sync-gsa-contracting-ontology.md",
+      "alignment_topic": "Neo4j Core Schema Entities (Source, Document, Evidence, Entity, Claim, Agent, GovernanceRule)",
+      "status": "ALIGNED",
+      "evidence_quote": "(:Claim)-[:SUPPORTED_BY]->(:Evidence), (:Evidence)-[:EXTRACTED_FROM]->(:Document), (:Document)-[:INGESTED_FROM]->(:Source)",
+      "gaps_or_drift": "Early post 18247 Cypher schema included CONTROLS in relationship types, whereas subsequent Post 18469 and Post 18570 enforce PC-001 fail-closed removal of CONTROLS, OWNS, FINANCES, EXECUTES_C2 from live schema.",
+      "corrective_action": "Enforce Post 18469/18570 rule: prohibited causal predicates must return zero in schema and be rejected at ingestion rather than tolerated."
+    },
+    {
+      "id": "ALIGN-03",
+      "source_file": "18442-unmanned_news-readingroom-fail-closed-verifiable-tool-invocation-under-live-23-5-clocks-pc-001-chainlink-feeds-and-the-eo-14412-off-chain-pq-on-chain-classical-boundary.pdf",
+      "source_anchor": "Post 18442 (Dec 6, 2026) - EO 14412 Deadlines & Cryptographic Boundary",
+      "target_output": "papers/governed-capital-mcp-data-entry.md & push/corpus-manifest.json",
+      "alignment_topic": "EO 14412 Dual Deadlines (2030 Key Establishment / 2031 Digital Signatures) & On-Chain Signature Gap",
+      "status": "ALIGNED",
+      "evidence_quote": "December 31, 2030 — key establishment... ML-KEM, FIPS 203. December 31, 2031 — digital signatures... ML-DSA, FIPS 204, and SLH-DSA, FIPS 205... off-chain ML-KEM transport is not on-chain PQC settlement.",
+      "gaps_or_drift": "Prior drafts sometimes referred broadly to PQC compliance without distinguishing off-chain transport (FIPS 203) from on-chain L1 base-layer transaction signatures (classical secp256k1/Ed25519).",
+      "corrective_action": "Strictly distinguish transport/oracle signing from L1 base-layer transaction signing across all docs and manifests."
+    },
+    {
+      "id": "ALIGN-04",
+      "source_file": "18442-unmanned_news-readingroom-fail-closed-verifiable-tool-invocation-under-live-23-5-clocks-pc-001-chainlink-feeds-and-the-eo-14412-off-chain-pq-on-chain-classical-boundary.pdf",
+      "source_anchor": "Post 18442 (Dec 6, 2026) - DTCC Collateral AppChain H1 2027 vs Q4 2026 Date Attributions",
+      "target_output": "research/repository-deficiencies-deep-research.md (D6-01)",
+      "alignment_topic": "DTCC Collateral AppChain Timeline & Unreconciled BUIDL AUM Gap",
+      "status": "PARTIAL",
+      "evidence_quote": "The Collateral AppChain 'comes to market in the first half of next year' — Pikett states H1 2027 directly, weighting the timeline conflict toward H1 2027... Chronicle's holdings total (~$1.55B) sits ~$110M below Castle Labs' $1.66B on-chain read... neither is presented here as the single AUM.",
+      "gaps_or_drift": "Prior outputs must not assert a single confirmed release date for DTCC AppChain or a single reconciled BUIDL AUM figure.",
+      "corrective_action": "Preserve dual attribution: Q4 2026 (FF News Dec 3) vs H1 2027 (Pikett Link:NYC). Flag BUIDL AUM gap ($1.55B vs $1.66B vs >$2.5B) as UNRECONCILED open item under PC-001 fail-closed."
+    },
+    {
+      "id": "ALIGN-05",
+      "source_file": "18442-unmanned_news-readingroom-fail-closed-verifiable-tool-invocation-under-live-23-5-clocks-pc-001-chainlink-feeds-and-the-eo-14412-off-chain-pq-on-chain-classical-boundary.pdf",
+      "source_anchor": "Post 18442 (Dec 6, 2026) - Four Chainlink Stack Modules & Agentic Micropayments",
+      "target_output": "sync/ MCP Tools (EP-MCP-01..05) & sync/svg-read-write-entry-checklist.json",
+      "alignment_topic": "Chainlink Institutional Stack (CRE, CCIP 2.0, Chainlink for Agents, Fulcrum) & x402 Payments",
+      "status": "ALIGNED",
+      "evidence_quote": "Chainlink Runtime Environment (CRE)... Cross-Chain Interoperability Protocol (CCIP / CCIP 2.0)... Chainlink for Agents... Chainlink Fulcrum... x402 HTTP pay-per-call standard in USDC (settling natively on Base).",
+      "gaps_or_drift": "None. Reflected across EP-MCP-01..05 tool boundaries.",
+      "corrective_action": "Maintain bounded tool calls, schema constraints, and zero OAuth bearer token leakage across MCP boundaries (D5-01)."
+    },
+    {
+      "id": "ALIGN-06",
+      "source_file": "jessrsd_MuseIntelligence ICD203 Unmanned_News ReadingRoom(1).pdf",
+      "source_anchor": "AGENTS.md / Renderings.md (Nov 19, 2026) - Governance Precedence Hierarchy",
+      "target_output": "harness/app-repo-corpus-harness.md & fixes/chatgpt-7-of-10-drift-ladder.md",
+      "alignment_topic": "Six-Tier Governance Precedence Hierarchy",
+      "status": "ALIGNED",
+      "evidence_quote": "Human-Approved Policy > AGENTS.md > AEQUITAS Gate > Task Contract > CHAIN.md Dispatch > Model Preference",
+      "gaps_or_drift": "None. Hierarchy is preserved byte-for-byte across specifications.",
+      "corrective_action": "Ensure CI/CD linter enforces the strict six-tier sequence and aborts if lower-tier attempts to override higher-tier."
+    },
+    {
+      "id": "ALIGN-07",
+      "source_file": "jessrsd_MuseIntelligence ICD203 Unmanned_News ReadingRoom(1).pdf",
+      "source_anchor": "AGENTS.md / Renderings.md (Nov 19, 2026) - Deterministic Interdiction Triggers",
+      "target_output": "fixes/drift-ladder.patch & tests/test_drift_ladder.py (D1-01, D4-01)",
+      "alignment_topic": "Deterministic Evidence Interdiction (RuleCHAIN.md) & RFC 8785 Canonicalization",
+      "status": "ALIGNED",
+      "evidence_quote": "Any inbound payload matching an interdiction condition is immediately intercepted and subjected to forced deterministic disposition... RFC 8785 JSON Canonicalization Scheme (JCS) SHA-256 audit pipeline.",
+      "gaps_or_drift": "Early text allowed downgrade of causal edges to RELATED_TO; Post 18469/18570 supersedes by making CONTROLS/OWNS/FINANCES/EXECUTES_C2 completely non-existent in schema (zero count).",
+      "corrective_action": "Update test suites and drift ladder to test both: trigger interception and zero-schema presence of prohibited predicates."
+    },
+    {
+      "id": "ALIGN-08",
+      "source_file": "jessrsd_MuseIntelligence ICD203 Unmanned_News ReadingRoom(1).pdf",
+      "source_anchor": "AGENTS.md / Renderings.md (Nov 19, 2026) - Spatial Mode & Convergent Mode",
+      "target_output": "assets/read-write-data-entry-points.svg & mcp/read-write-data-entry.schema.json",
+      "alignment_topic": "Spatial Mode (WGS84 [lon, lat], navigation_suitability = 0) & Convergent Mode (Municipal legal baselines vs secondary reporting)",
+      "status": "ALIGNED",
+      "evidence_quote": "Spatial Mode: All polygon and vector geometries must strictly follow WGS84 [longitude, latitude] ordering... navigation_suitability = 0. Convergent Mode: Isolates municipal legal baselines vs secondary reporting.",
+      "gaps_or_drift": "None. Reflected in SVG spatial constraints and schema parameters.",
+      "corrective_action": "Maintain hardcoded navigation_suitability = 0 and strict lon/lat validation in spatial ingestion schema."
+    },
+    {
+      "id": "ALIGN-09",
+      "source_file": "18469-unmanned_news-readingroom-gsa-vendor-fraud-risk-indicator-white-paper-museintelligence-as-a-configured-platform-on-neo4j-illustrated-uses-of-the-graph.pdf",
+      "source_anchor": "Post 18469 (Dec 8, 2026) - GSA VFRI White Paper (Notice ID 47QACA_VFRI / RFI-OCAS-2026-1027)",
+      "target_output": "wiki/read-write-data-entry-points.md & papers/museintelligence-gsa-gated-provenance.md",
+      "alignment_topic": "VFRI Configured Platform on Neo4j AuraDB & Due Diligence Flag (Never Automated Fraud Determination)",
+      "status": "ALIGNED",
+      "evidence_quote": "an indicator architected, presented, and governed as a flag for human due diligence, never as a fraud determination... Prohibited predicates CONTROLS, OWNS, FINANCES, and EXECUTES_C2 do not exist in the schema; the count is zero, verified live.",
+      "gaps_or_drift": "None. The boundary between automated evidence flag and human due diligence is fully maintained.",
+      "corrective_action": "Ensure all UI indicators and API outputs output reason codes and evidence paths rather than monolithic risk scores."
+    },
+    {
+      "id": "ALIGN-10",
+      "source_file": "18469-unmanned_news-readingroom-gsa-vendor-fraud-risk-indicator-white-paper-museintelligence-as-a-configured-platform-on-neo4j-illustrated-uses-of-the-graph.pdf",
+      "source_anchor": "Post 18469 (Dec 8, 2026) - Public Prototype Disclaimer & Corroboration Threshold",
+      "target_output": "research/repository-deficiencies-register.json & REPO_PUSH_PLAN.md",
+      "alignment_topic": "Reference Implementation Boundaries & Two-Source Corroboration Rule (868 single-source signals held back)",
+      "status": "ALIGNED",
+      "evidence_quote": "Stated plainly, the limits: this is a prototype and reference architecture, not a deployed federal system. We claim no federal past performance, hold no vendor data... 868 single-source signals are held back by exactly this rule.",
+      "gaps_or_drift": "Aspirational statements in earlier prompts claiming 'Final Convergence' must not be mistaken for deployed production systems.",
+      "corrective_action": "Preserve explicit disclaimer: reference prototype on internal corpus, 16 PASS / 2 MANUAL gates by design."
+    },
+    {
+      "id": "ALIGN-11",
+      "source_file": "18469-unmanned_news-readingroom-gsa-vendor-fraud-risk-indicator-white-paper-museintelligence-as-a-configured-platform-on-neo4j-illustrated-uses-of-the-graph.pdf",
+      "source_anchor": "Post 18469 (Dec 8, 2026) - Five-Act Demonstration Schema",
+      "target_output": "harness/run_corpus_harness.py",
+      "alignment_topic": "Illustrated Uses of Neo4j (Act 1 Flag, Act 2 Evidence path, Act 3 Corroboration, Act 4 Refusals, Act 5 Currency)",
+      "status": "ALIGNED",
+      "evidence_quote": "Act 1, Flag: an entry-point star in the graph, 25 nodes, 24 relationships. Act 2, Evidence path... Act 3, Corroboration... Act 4, Refusals: prohibited predicates return zero, live... Act 5, Currency: eight dated snapshots and explicit delta accounting",
+      "gaps_or_drift": "None. The harness reflects the five-act demonstration methodology.",
+      "corrective_action": "Structure automated test output according to the five-act verification sequence."
+    },
+    {
+      "id": "ALIGN-12",
+      "source_file": "18570-unmanned_news-readingroom-langchain-deep-agents-subagent-orchestration-under-gate-e3-gsa-read-write-sui-ml-dsa-65-mainnet-account-signatures-and-buidl-on-adi-chain.pdf",
+      "source_anchor": "Post 18570 (Dec 13, 2026) - GSA Read & Write Operational Boundaries",
+      "target_output": "sync/justaskmuse-svg-read-write-manual-sync.md & sync/copy-paste-justaskmuse-prompts.md",
+      "alignment_topic": "GSA Read (Usable Today) vs Write (Gated Staged-Only; No Collateral Movement Until Tokenized Assets Accepted)",
+      "status": "ALIGNED",
+      "evidence_quote": "Read (usable today): graph review, fraud patterns rendered as graph patterns, provenance checks... Write (gated only): propose_change stages a proposal; commit_proposal requires verifiable principal Gate E3 authorization... What Write does not do yet: no collateral movement, and no contractor-collateral claim or action, until tokenized assets are accepted as collateral.",
+      "gaps_or_drift": "Prior drafts noted collateral gate is locked under FAR 28.204-1; Post 18570 sharpens this by noting tokenized assets are not currently GSA-accepted and no GSA contract verified with tokenized collateral exists.",
+      "corrective_action": "State explicitly in sync runbook that contractor collateral use unlocks only upon official acceptance — not before."
+    },
+    {
+      "id": "ALIGN-13",
+      "source_file": "18570-unmanned_news-readingroom-langchain-deep-agents-subagent-orchestration-under-gate-e3-gsa-read-write-sui-ml-dsa-65-mainnet-account-signatures-and-buidl-on-adi-chain.pdf",
+      "source_anchor": "Post 18570 (Dec 13, 2026) - Four-Field State Schema & Exact Quarantine",
+      "target_output": "sync/svg-read-write-entry-checklist.json",
+      "alignment_topic": "Four-Field Typed State (evidence_class, provenance_status, authorization_state, execution_state)",
+      "status": "ALIGNED",
+      "evidence_quote": "Typed state everywhere, four fields separated: evidence_class (TRADED_FACT, ATTESTED_STATE, ISSUER_REPORTED, DERIVED, CROWD_SENTIMENT), provenance_status (VERIFIED_ATTESTED, UNVERIFIED, SYNTHETIC), authorization_state (PENDING_E3, APPROVED_E3, MANDATED_E3, REVOKED), execution_state (STAGED, COMMITTED, REJECTED, QUARANTINED).",
+      "gaps_or_drift": "Checklist receipts previously tracked single generic status fields.",
+      "corrective_action": "Ensure all receipts generated for the 12 entry points output the explicit four-field typed state."
+    },
+    {
+      "id": "ALIGN-14",
+      "source_file": "18570-unmanned_news-readingroom-langchain-deep-agents-subagent-orchestration-under-gate-e3-gsa-read-write-sui-ml-dsa-65-mainnet-account-signatures-and-buidl-on-adi-chain.pdf",
+      "source_anchor": "Post 18570 (Dec 13, 2026) - GitHub PR #5 Staging Status & Adjudication Reconciliation",
+      "target_output": "push/GITHUB_PUSH_NO_DRIFT.md & conflict/chatgpt-correction-vs-pr5-corpus.md",
+      "alignment_topic": "Repository Staging: Branch justaskgemini/no-drift-corpus-push, PR #5 Open Draft Hold, Zero Merge",
+      "status": "ALIGNED",
+      "evidence_quote": "Registry keyphrase: MUSE_ATTESTED_GRAPH_ONE_TWIN_GATE_E3... PR #5 Frozen Corpus Sync open, not draft, able to merge... PR #1-#4 draft; conflict register 8 conflicts OPEN_ADJUDICATED.",
+      "gaps_or_drift": "PR #5 on GitHub contains only 4 push-tooling files without the 18 corpus files, and was opened non-draft. Corrective action requires converting to draft and adding corpus files under zero-drift discipline.",
+      "corrective_action": "Enforce PR #5 conversion to draft, branch PR only, no merge, canonical writes remain exactly 0."
+    },
+    {
+      "id": "ALIGN-15",
+      "source_file": "18570-unmanned_news-readingroom-langchain-deep-agents-subagent-orchestration-under-gate-e3-gsa-read-write-sui-ml-dsa-65-mainnet-account-signatures-and-buidl-on-adi-chain.pdf",
+      "source_anchor": "Post 18570 (Dec 13, 2026) - Emerging Crypto Signals (Sui ML-DSA-65 & BUIDL on ADI Chain)",
+      "target_output": "sync/ JustAskMuse Prompts (EP-MCP-02, EP-MCP-03)",
+      "alignment_topic": "Sui ML-DSA-65 Mainnet Account Signatures (Narrowing Gap) & BUIDL ADI Chain (UNVERIFIED Press Release)",
+      "status": "PARTIAL",
+      "evidence_quote": "Sui ML-DSA-65 account signatures are live on Mainnet (Dec 9, 2026, primary sui.io... validator/consensus signing is still classical)... BUIDL on ADI Chain (Dec 10, 2026... press-release reported, UNVERIFIED).",
+      "gaps_or_drift": "BUIDL on ADI Chain is reported via press release on Dec 10, 2026, but is UNVERIFIED primary. Sui post-quantum signature is account-level only, consensus remains classical.",
+      "corrective_action": "Explicitly qualify Sui as account-level only and BUIDL-on-ADI as UNVERIFIED press release in all telemetry feeds."
+    }
+  ]
+}
