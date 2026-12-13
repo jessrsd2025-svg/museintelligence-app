@@ -1,0 +1,527 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "checklist_version": "2.1.0",
+  "target_repo": "jessrsd2025-svg/museintelligence-app",
+  "branch": "justaskgemini/no-drift-corpus-push",
+  "pr": 5,
+  "invariants": {
+    "canonical_writes": 0,
+    "merge_authorized": false,
+    "pr_only": true,
+    "pc_001_fail_closed": true,
+    "gate_e3_human_approval_required": true,
+    "far_28_204_1_collateral_gate": "locked",
+    "d3_01_idempotency_key_required": true,
+    "d4_01_svg_sanitization_csp_required": true,
+    "d5_01_no_oauth_token_passthrough": true
+  },
+  "entries": [
+    {
+      "id": "EP-SVG-01",
+      "surface": "SVG",
+      "name": "Render / View",
+      "direction": "Read",
+      "mutation_policy": "non-mutating",
+      "justaskmuse_prompt": "JustAskMuse manual sync assist: EP-SVG-01 Render / View (Direction: Read, strictly non-mutating).\nRepository: jessrsd2025-svg/museintelligence-app | Branch: justaskgemini/no-drift-corpus-push (PR #5, branch PR only, no merge).\nTask: Inspect and verify the SVG rendering pipeline in the browser/repo for assets/read-write-data-entry-points.svg.\nRequirements:\n1. Confirm DOMPurify sanitization (profile: SVG/SVGFilters) and Content-Security-Policy (D4-01: script-src 'none', object-src 'none').\n2. Verify zero mutating requests (no POST/PUT/PATCH/DELETE) and zero storage/database writes.\n3. Verify raw asset SHA-256 digest equals 17d78e5ae3959bedd7dab0a0a465d8e25c382454947718bc61ea6112d33595ab.\n4. Invariant: canonical writes = 0.\nStop Condition: Abort immediately if asset hash mismatches, script tags survive sanitization, or network mutations occur.\nEvidence to return: Generate and return the signed EP-SVG-01 Sync Receipt JSON with fields: entry_id, direction, asset_sha256, sanitization_status, network_mutation_count, canonical_writes, timestamp_utc, operator_signature.",
+      "manual_steps": [
+        "Open the application dashboard in browser and navigate to the SVG topology visualization view.",
+        "Open browser Developer Tools Network and Console tabs to observe network activity and DOM lifecycle.",
+        "Inspect the loaded SVG element and verify the content matches assets/read-write-data-entry-points.svg.",
+        "Verify no PUT, POST, PATCH, or DELETE requests are emitted during the entire render lifecycle.",
+        "Record the computed SHA-256 hex digest of the raw SVG payload from the network response."
+      ],
+      "muse_assist_steps": [
+        "Verify rendering component applies DOMPurify.sanitize with SVG/SVGFilters profile.",
+        "Validate Content-Security-Policy header restricts script-src and object-src to none for embedded vectors.",
+        "Compare the live rendered SVG checksum against the frozen manifest hash (17d78e5ae3959bedd7dab0a0a465d8e25c382454947718bc61ea6112d33595ab).",
+        "Format and output the EP-SVG-01 Read verification receipt for user review."
+      ],
+      "checks": [
+        "Zero mutating network requests dispatched during render",
+        "DOMPurify sanitization strips all inline script and event handler attributes",
+        "Rendered SVG SHA-256 matches manifest hash 17d78e5ae3959bedd7dab0a0a465d8e25c382454947718bc61ea6112d33595ab",
+        "Canonical write count equals exactly 0"
+      ],
+      "gate": "PC-001 Read Verification (Non-mutating)",
+      "receipt_fields": [
+        "entry_id",
+        "direction",
+        "asset_sha256",
+        "sanitization_status",
+        "network_mutation_count",
+        "canonical_writes",
+        "timestamp_utc",
+        "operator_signature"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "EP-SVG-02",
+      "surface": "SVG",
+      "name": "Embedded Metadata Read",
+      "direction": "Read",
+      "mutation_policy": "non-mutating",
+      "justaskmuse_prompt": "JustAskMuse manual sync assist: EP-SVG-02 Embedded Metadata Read (Direction: Read, strictly non-mutating).\nRepository: jessrsd2025-svg/museintelligence-app | Branch: justaskgemini/no-drift-corpus-push (PR #5, branch PR only, no merge).\nTask: Query and extract embedded metadata (Dublin Core, RDF/XML, PROV-O) from assets/read-write-data-entry-points.svg.\nRequirements:\n1. Validate extracted metadata against ontology/museintelligence-gsa-sync.jsonld definitions.\n2. Ensure source file on disk remains bit-for-bit identical before and after extraction.\n3. Verify zero database mutations or state persistence occur.\n4. Invariant: canonical writes = 0.\nStop Condition: Abort immediately if source file hash changes, ontology terms mismatch, or write side effects are detected.\nEvidence to return: Generate and return the signed EP-SVG-02 Sync Receipt JSON with fields: entry_id, direction, metadata_schema_version, prov_entity_id, source_hash_unmodified, canonical_writes, timestamp_utc, operator_signature.",
+      "manual_steps": [
+        "Execute the read-only metadata inspection action via UI or CLI tool against the SVG asset.",
+        "Verify metadata response displays Dublin Core title, creator, and PROV-O entity linkage.",
+        "Verify that the underlying SVG source file timestamp and checksum are unchanged.",
+        "Capture the JSON output of the extracted metadata schema.",
+        "Log the session record in the local sync audit journal."
+      ],
+      "muse_assist_steps": [
+        "Parse the extracted RDF/XML metadata structure and validate against ontology/museintelligence-gsa-sync.jsonld.",
+        "Verify that no local storage, indexedDB, or server database records are modified during metadata extraction.",
+        "Confirm that extracted entity identifiers map to valid corpus contracting vocabulary.",
+        "Format the EP-SVG-02 metadata verification receipt."
+      ],
+      "checks": [
+        "Extracted metadata contains valid PROV-O provenance entity descriptors",
+        "Source asset file remains byte-for-byte identical before and after extraction",
+        "Zero database mutations or cache perspections performed",
+        "Canonical write count equals exactly 0"
+      ],
+      "gate": "PC-001 Schema & Non-Mutation Gate",
+      "receipt_fields": [
+        "entry_id",
+        "direction",
+        "metadata_schema_version",
+        "prov_entity_id",
+        "source_hash_unmodified",
+        "canonical_writes",
+        "timestamp_utc",
+        "operator_signature"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "EP-SVG-03",
+      "surface": "SVG",
+      "name": "Select / Click Provenance Lookup",
+      "direction": "Read",
+      "mutation_policy": "non-mutating",
+      "justaskmuse_prompt": "JustAskMuse manual sync assist: EP-SVG-03 Select / Click Provenance Lookup (Direction: Read, strictly non-mutating).\nRepository: jessrsd2025-svg/museintelligence-app | Branch: justaskgemini/no-drift-corpus-push (PR #5, branch PR only, no merge).\nTask: Verify interactive SVG diagram node lookups ('Gate E3' and 'GSA Collateral Gate').\nRequirements:\n1. Verify event handlers dispatch read-only GET queries without mutating node state or database records.\n2. Confirm 'GSA Collateral Gate' explicitly evaluates to 'LOCKED (FAR 28.204-1)'.\n3. Verify fail-closed behavior (HTTP 404 / safe empty state) on unmapped or malicious node IDs.\n4. Invariant: canonical writes = 0.\nStop Condition: Abort immediately if node selection triggers a background POST/PUT mutation or collateral gate shows unauthenticated unlock.\nEvidence to return: Generate and return the signed EP-SVG-03 Sync Receipt JSON with fields: entry_id, direction, selected_node_id, provenance_chain_length, collateral_gate_status, canonical_writes, timestamp_utc, operator_signature.",
+      "manual_steps": [
+        "Click on node 'Gate E3' in the rendered SVG architecture map.",
+        "Observe the inspector pane populating provenance metadata, contract ID, and gate status.",
+        "Click on node 'GSA Collateral Gate' and verify FAR 28.204-1 locked state is returned.",
+        "Verify network telemetry records only GET queries to /api/provenance/lookup/{id}.",
+        "Capture the provenance chain response JSON."
+      ],
+      "muse_assist_steps": [
+        "Trace the client click-handler event to ensure preventDefault() is respected and no POST payload is staged.",
+        "Verify the query fails closed (HTTP 404 / empty safe state) if an invalid or malicious node ID is selected.",
+        "Confirm the returned provenance attributes match papers/museintelligence-gsa-gated-provenance.md.",
+        "Construct and return the EP-SVG-03 provenance lookup receipt."
+      ],
+      "checks": [
+        "Node selection dispatches strictly idempotent read-only GET queries",
+        "Unmapped node identifiers fail closed with zero information leakage",
+        "FAR 28.204-1 collateral gate status displays locked",
+        "Canonical write count equals exactly 0"
+      ],
+      "gate": "PC-001 Fail-Closed Interactive Read Gate",
+      "receipt_fields": [
+        "entry_id",
+        "direction",
+        "selected_node_id",
+        "provenance_chain_length",
+        "collateral_gate_status",
+        "canonical_writes",
+        "timestamp_utc",
+        "operator_signature"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "EP-SVG-04",
+      "surface": "SVG",
+      "name": "Export",
+      "direction": "Read",
+      "mutation_policy": "non-mutating",
+      "justaskmuse_prompt": "JustAskMuse manual sync assist: EP-SVG-04 Export (Direction: Read, strictly non-mutating).\nRepository: jessrsd2025-svg/museintelligence-app | Branch: justaskgemini/no-drift-corpus-push (PR #5, branch PR only, no merge).\nTask: Verify client-side vector export of the sanitized SVG diagram.\nRequirements:\n1. Confirm export blob is constructed purely in memory without server-side upload or telemetry mutation.\n2. Verify exported asset SHA-256 equals frozen manifest hash 17d78e5ae3959bedd7dab0a0a465d8e25c382454947718bc61ea6112d33595ab.\n3. Confirm response headers enforce Content-Disposition: attachment and MIME type image/svg+xml.\n4. Invariant: canonical writes = 0.\nStop Condition: Abort immediately if exported file checksum fails to match the manifest digest or server writes occur.\nEvidence to return: Generate and return the signed EP-SVG-04 Sync Receipt JSON with fields: entry_id, direction, export_mime_type, exported_sha256, digest_match_verified, canonical_writes, timestamp_utc, operator_signature.",
+      "manual_steps": [
+        "Click the 'Export SVG' action button in the diagram toolbar.",
+        "Save the downloaded SVG file to a temporary staging folder.",
+        "Compute the SHA-256 hash of the downloaded SVG file on the local machine.",
+        "Compare the exported hash directly with the source asset hash.",
+        "Verify that no server session state or backend repository files were touched."
+      ],
+      "muse_assist_steps": [
+        "Inspect client-side export generator to ensure Blob/DataURL construction contains no injected scripts.",
+        "Verify that headers on export response include Content-Disposition: attachment and strict MIME type image/svg+xml.",
+        "Confirm exported binary digest matches 17d78e5ae3959bedd7dab0a0a465d8e25c382454947718bc61ea6112d33595ab.",
+        "Compile and output the EP-SVG-04 export audit receipt."
+      ],
+      "checks": [
+        "Exported asset SHA-256 matches frozen hash 17d78e5ae3959bedd7dab0a0a465d8e25c382454947718bc61ea6112d33595ab",
+        "Export is completely client-side or non-mutating server stream",
+        "Zero server file changes or database writes",
+        "Canonical write count equals exactly 0"
+      ],
+      "gate": "PC-001 Non-Mutating Export Verification Gate",
+      "receipt_fields": [
+        "entry_id",
+        "direction",
+        "export_mime_type",
+        "exported_sha256",
+        "digest_match_verified",
+        "canonical_writes",
+        "timestamp_utc",
+        "operator_signature"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "EP-SVG-05",
+      "surface": "SVG",
+      "name": "Annotation / Metadata Import",
+      "direction": "Write",
+      "mutation_policy": "staged-only",
+      "justaskmuse_prompt": "JustAskMuse manual sync assist: EP-SVG-05 Annotation / Metadata Import (Direction: Write, strictly staged-only, never canonical directly).\nRepository: jessrsd2025-svg/museintelligence-app | Branch: justaskgemini/no-drift-corpus-push (PR #5, branch PR only, no merge).\nTask: Prepare and validate a staged annotation payload for the SVG visual entry point.\nRequirements:\n1. Validate annotation payload against mcp/read-write-data-entry.schema.json and sanitize strings with DOMPurify (D4-01).\n2. Quarantine write strictly in staging buffer (/api/mcp/stage-annotation); DO NOT write directly to assets/read-write-data-entry-points.svg or canonical main.\n3. Cryptographically bind proposal: proposal_sha256 = SHA256(payload + nonce + timestamp), single-use nonce, and 15-minute TTL.\n4. Enforce Gate E3 lock: state must remain PENDING human-principal cryptographic signature.\n5. Invariant: canonical writes = 0.\nStop Condition: Abort immediately if any write leaks to canonical files/database, nonce is missing, or auto-merge is attempted.\nEvidence to return: Generate and return the signed EP-SVG-05 Sync Receipt JSON with fields: entry_id, direction, staging_buffer_id, proposal_sha256, nonce, ttl_expires_utc, sanitization_status, gate_e3_status, canonical_writes, timestamp_utc, operator_signature.",
+      "manual_steps": [
+        "Draft an annotation payload JSON containing target node ID, annotation text, author DID, and timestamp.",
+        "Submit payload to the staged-only import staging endpoint (/api/mcp/stage-annotation).",
+        "Capture the returned proposal hash, single-use nonce, and expiration TTL from the response.",
+        "Verify the proposed write is held in quarantine/staging and NOT applied to assets/read-write-data-entry-points.svg.",
+        "Verify that canonical main remains unchanged and canonical write count remains 0 pending Gate E3 sign-off."
+      ],
+      "muse_assist_steps": [
+        "Validate incoming annotation payload against mcp/read-write-data-entry.schema.json.",
+        "Execute DOMPurify sanitization on the annotation body text to strip HTML/script tags (D4-01).",
+        "Bind the payload to a cryptographic proposal block: proposal_sha256 = SHA256(payload + nonce + timestamp).",
+        "Route payload strictly to staging quarantine (staged-only buffer); reject any direct commit attempt.",
+        "Generate the Gate E3 authorization request block requiring explicit human principal signature.",
+        "Confirm that git status in the repo shows 0 untracked modifications to canonical files.",
+        "Generate the EP-SVG-05 staged-write sync receipt."
+      ],
+      "checks": [
+        "Annotation payload strictly conforms to mcp/read-write-data-entry.schema.json",
+        "DOMPurify and CSP validation passes with 0 script vulnerabilities",
+        "Write is quarantined in staging buffer; zero canonical files modified",
+        "Proposal is bound to SHA-256 proposal hash, single-use nonce, and 15-minute TTL",
+        "Gate E3 human-principal sign-off is held in PENDING state",
+        "Canonical write count equals exactly 0"
+      ],
+      "gate": "Gate E3 Human-Principal Approval Gate (Locked)",
+      "receipt_fields": [
+        "entry_id",
+        "direction",
+        "staging_buffer_id",
+        "proposal_sha256",
+        "nonce",
+        "ttl_expires_utc",
+        "sanitization_status",
+        "gate_e3_status",
+        "canonical_writes",
+        "timestamp_utc",
+        "operator_signature"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "EP-MCP-01",
+      "surface": "MCP",
+      "name": "search_graph",
+      "direction": "Read",
+      "mutation_policy": "non-mutating",
+      "justaskmuse_prompt": "JustAskMuse manual sync assist: EP-MCP-01 search_graph (Direction: Read, strictly non-mutating).\nRepository: jessrsd2025-svg/museintelligence-app | Branch: justaskgemini/no-drift-corpus-push (PR #5, branch PR only, no merge).\nTask: Invoke the search_graph MCP tool with parameter-bounded inputs.\nRequirements:\n1. Enforce strict parameter bounds (limit <= 50, depth <= 3) under PC-001 fail-closed schema validation.\n2. Enforce D5-01: zero OAuth token passthrough across MCP boundary; scrub bearer tokens and use isolated service identity.\n3. Enforce tenant isolation to designated tenant graph partition.\n4. Confirm query execution is strictly read-only with zero graph node or edge mutations.\n5. Invariant: canonical writes = 0.\nStop Condition: Abort immediately if parameter bounds are violated, OAuth credentials leak, or graph store writes occur.\nEvidence to return: Generate and return the hash-chained EP-MCP-01 Sync Receipt JSON with fields: entry_id, direction, tool_name, tenant_id, query_hash, nodes_returned, receipt_prev_hash, receipt_current_hash, canonical_writes, timestamp_utc, operator_signature.",
+      "manual_steps": [
+        "Formulate bounded query payload: {\"query\": \"Gate E3\", \"limit\": 10, \"depth\": 2, \"tenant_id\": \"tenant-default\"}.",
+        "Dispatch tool call to MCP endpoint /api/mcp/tools/search_graph with Idempotency-Key header.",
+        "Inspect HTTP response code and body to confirm graph sub-tree is returned without side effects.",
+        "Verify server logs confirm tenant boundary enforcement and zero OAuth header propagation.",
+        "Record the returned hash-chained audit receipt in the local session register."
+      ],
+      "muse_assist_steps": [
+        "Validate tool arguments against mcp/read-write-data-entry.schema.json parameter bounds.",
+        "Verify D5-01 compliance: confirm upstream requests strip user OAuth credentials and use isolated service identities.",
+        "Confirm response is purely read-only and no graph nodes or edge indices were modified in database.",
+        "Verify audit receipt SHA-256 hash-chaining against previous session ledger block.",
+        "Format and output the EP-MCP-01 verification receipt."
+      ],
+      "checks": [
+        "Input arguments strictly adhere to parameter bounds (limit <= 50, depth <= 3)",
+        "D5-01 verified: zero OAuth token passthrough across MCP boundary",
+        "Tenant isolation verified: query restricted to designated tenant graph slice",
+        "Audit receipt successfully hash-chained to previous ledger block",
+        "Canonical write count equals exactly 0"
+      ],
+      "gate": "PC-001 Schema Bounds & Tenant Isolation Gate",
+      "receipt_fields": [
+        "entry_id",
+        "direction",
+        "tool_name",
+        "tenant_id",
+        "query_hash",
+        "nodes_returned",
+        "receipt_prev_hash",
+        "receipt_current_hash",
+        "canonical_writes",
+        "timestamp_utc",
+        "operator_signature"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "EP-MCP-02",
+      "surface": "MCP",
+      "name": "get_provenance",
+      "direction": "Read",
+      "mutation_policy": "non-mutating",
+      "justaskmuse_prompt": "JustAskMuse manual sync assist: EP-MCP-02 get_provenance (Direction: Read, strictly non-mutating).\nRepository: jessrsd2025-svg/museintelligence-app | Branch: justaskgemini/no-drift-corpus-push (PR #5, branch PR only, no merge).\nTask: Invoke the get_provenance MCP tool for entity URI 'prov:Entity/read-write-data-entry-points'.\nRequirements:\n1. Validate entity URI against ontology/museintelligence-gsa-sync.jsonld patterns.\n2. Enforce D5-01: zero OAuth token passthrough; ensure client bearer headers are stripped.\n3. Confirm database runs in read-only transaction mode with zero row insertions or updates.\n4. Return cryptographically verifiable PROV-O JSON-LD document.\n5. Invariant: canonical writes = 0.\nStop Condition: Abort immediately if OAuth tokens appear in request headers or provenance records are modified.\nEvidence to return: Generate and return the hash-chained EP-MCP-02 Sync Receipt JSON with fields: entry_id, direction, tool_name, entity_uri, provenance_depth, receipt_prev_hash, receipt_current_hash, canonical_writes, timestamp_utc, operator_signature.",
+      "manual_steps": [
+        "Formulate query payload: {\"entity_uri\": \"prov:Entity/read-write-data-entry-points\", \"tenant_id\": \"tenant-default\"}.",
+        "Execute tool call via MCP protocol client with unique Idempotency-Key.",
+        "Inspect the returned JSON-LD payload to confirm valid PROV-O activity and agent chain.",
+        "Check database telemetry to confirm zero append or update operations occurred on provenance tables.",
+        "Capture the hash-chained audit receipt."
+      ],
+      "muse_assist_steps": [
+        "Validate entity URI against ontology/museintelligence-gsa-sync.jsonld definitions.",
+        "Enforce D5-01: confirm connection headers exclude client OAuth bearer tokens.",
+        "Verify graph database telemetry indicates read-only transaction execution.",
+        "Compute SHA-256 digest of returned provenance payload and verify ledger chain continuity.",
+        "Format and output the EP-MCP-02 verification receipt."
+      ],
+      "checks": [
+        "Entity URI adheres to valid URI pattern and exists in ontology",
+        "D5-01 verified: OAuth tokens strictly scrubbed from tool execution context",
+        "Database engine confirms read-only transaction mode",
+        "PROV-O structure conforms to ontology specification",
+        "Canonical write count equals exactly 0"
+      ],
+      "gate": "PC-001 Read Verification & Provenance Gate",
+      "receipt_fields": [
+        "entry_id",
+        "direction",
+        "tool_name",
+        "entity_uri",
+        "provenance_depth",
+        "receipt_prev_hash",
+        "receipt_current_hash",
+        "canonical_writes",
+        "timestamp_utc",
+        "operator_signature"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "EP-MCP-03",
+      "surface": "MCP",
+      "name": "audit_status",
+      "direction": "Read",
+      "mutation_policy": "non-mutating",
+      "justaskmuse_prompt": "JustAskMuse manual sync assist: EP-MCP-03 audit_status (Direction: Read, strictly non-mutating).\nRepository: jessrsd2025-svg/museintelligence-app | Branch: justaskgemini/no-drift-corpus-push (PR #5, branch PR only, no merge).\nTask: Query system gate states via the audit_status MCP tool across PC-001, Gate E3, and FAR 28.204-1 collateral gate.\nRequirements:\n1. Confirm FAR 28.204-1 collateral gate evaluates strictly to 'LOCKED'.\n2. Verify canonical writes count confirms exactly 0 across all system ledgers.\n3. Confirm the status query triggers zero gate transitions, state machine latch flips, or storage writes.\n4. Invariant: canonical writes = 0.\nStop Condition: Abort immediately if collateral gate shows UNLOCKED, canonical_writes > 0, or gate state mutates.\nEvidence to return: Generate and return the hash-chained EP-MCP-03 Sync Receipt JSON with fields: entry_id, direction, tool_name, pc_001_status, gate_e3_status, collateral_gate_far_status, canonical_writes, receipt_current_hash, timestamp_utc, operator_signature.",
+      "manual_steps": [
+        "Formulate status query payload: {\"gate_scope\": [\"PC-001\", \"Gate-E3\", \"FAR-28.204-1\"], \"tenant_id\": \"tenant-default\"}.",
+        "Dispatch query to /api/mcp/tools/audit_status with Idempotency-Key.",
+        "Verify response payload asserts: canonical_writes == 0 and far_28_204_1_gate == 'LOCKED'.",
+        "Confirm that querying status does not transition any gate or clear any lock.",
+        "Record the status receipt in the audit ledger."
+      ],
+      "muse_assist_steps": [
+        "Verify PC-001 fail-closed gate is active across all MCP routes.",
+        "Check collateral gate state against FAR 28.204-1 statutory lock criteria.",
+        "Verify no state machine transitions occur as a result of the audit probe.",
+        "Calculate hash-chained audit receipt linking to preceding MCP tool executions.",
+        "Format and output the EP-MCP-03 status verification receipt."
+      ],
+      "checks": [
+        "FAR 28.204-1 collateral gate status evaluates strictly to 'LOCKED'",
+        "Canonical writes count confirms exactly 0 across all ledgers",
+        "No state machine mutation or gate transition triggered",
+        "D5-01 OAuth isolation confirmed on audit endpoint",
+        "Canonical write count equals exactly 0"
+      ],
+      "gate": "PC-001 System Invariants Audit Gate",
+      "receipt_fields": [
+        "entry_id",
+        "direction",
+        "tool_name",
+        "pc_001_status",
+        "gate_e3_status",
+        "collateral_gate_far_status",
+        "canonical_writes",
+        "receipt_current_hash",
+        "timestamp_utc",
+        "operator_signature"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "EP-MCP-04",
+      "surface": "MCP",
+      "name": "propose_change",
+      "direction": "Write",
+      "mutation_policy": "staged-only",
+      "justaskmuse_prompt": "JustAskMuse manual sync assist: EP-MCP-04 propose_change (Direction: Write, strictly staged-only, never canonical directly).\nRepository: jessrsd2025-svg/museintelligence-app | Branch: justaskgemini/no-drift-corpus-push (PR #5, branch PR only, no merge).\nTask: Stage a change proposal via the propose_change MCP tool.\nRequirements:\n1. Enforce mandatory Idempotency-Key header (D3-01) and zero OAuth token passthrough (D5-01).\n2. Quarantine write strictly in staging table (status: STAGED_GATE_E3_REQUIRED); zero writes to canonical main.\n3. Cryptographically bind proposal: proposal_sha256 = SHA256(payload + nonce + created_at), single-use nonce, and 15-minute TTL.\n4. Invariant: canonical writes = 0.\nStop Condition: Abort immediately if canonical storage is modified, Idempotency-Key is omitted, or nonce is missing.\nEvidence to return: Generate and return the signed EP-MCP-04 Sync Receipt JSON with fields: entry_id, direction, tool_name, idempotency_key, proposal_id, proposal_sha256, nonce, ttl_expires_utc, staging_status, canonical_writes, timestamp_utc, operator_signature.",
+      "manual_steps": [
+        "Prepare change proposal payload: {\"target_entity\": \"wiki/read-write-data-entry-points.md\", \"change_type\": \"staged_annotation\", \"content_diff\": \"...\", \"tenant_id\": \"tenant-default\"}.",
+        "Generate UUIDv4 string for Idempotency-Key header.",
+        "Dispatch tool call to /api/mcp/tools/propose_change.",
+        "Verify response returns HTTP 201 Staged with proposal_id, proposal_sha256, nonce, and TTL expiry.",
+        "Verify database and repository files are unmodified on canonical main.",
+        "Record the staged proposal receipt in the ledger."
+      ],
+      "muse_assist_steps": [
+        "Validate proposal payload against mcp/read-write-data-entry.schema.json bounds.",
+        "Verify D3-01: validate Idempotency-Key presence and verify identical repeat requests return cached staging record.",
+        "Verify D5-01: confirm request uses isolated service credentials with zero OAuth bearer propagation.",
+        "Verify quarantine isolation: proposal stored in staging table with status 'STAGED_GATE_E3_REQUIRED'.",
+        "Verify proposal hash binding: proposal_sha256 = SHA256(payload + nonce + created_at).",
+        "Format and output the EP-MCP-04 staged proposal receipt."
+      ],
+      "checks": [
+        "Idempotency-Key header provided and registered (D3-01)",
+        "Payload validated against schema; no out-of-bounds parameters accepted",
+        "Write is quarantined in staging buffer; zero changes to canonical main",
+        "Proposal cryptographically bound to proposal_sha256, nonce, and 15-minute TTL",
+        "Canonical write count equals exactly 0"
+      ],
+      "gate": "PC-001 Staged Quarantine & Idempotency Gate",
+      "receipt_fields": [
+        "entry_id",
+        "direction",
+        "tool_name",
+        "idempotency_key",
+        "proposal_id",
+        "proposal_sha256",
+        "nonce",
+        "ttl_expires_utc",
+        "staging_status",
+        "canonical_writes",
+        "timestamp_utc",
+        "operator_signature"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "EP-MCP-05",
+      "surface": "MCP",
+      "name": "commit_proposal",
+      "direction": "Write",
+      "mutation_policy": "gated-canonical",
+      "justaskmuse_prompt": "JustAskMuse manual sync assist: EP-MCP-05 commit_proposal (Direction: Write, gated canonical - Gate E3 only; DO NOT EXECUTE CANONICAL WRITE).\nRepository: jessrsd2025-svg/museintelligence-app | Branch: justaskgemini/no-drift-corpus-push (PR #5, branch PR only, no merge).\nTask: Inspect commit_proposal MCP tool interface and verify fail-closed enforcement.\nRequirements:\n1. DO NOT EXECUTE canonical commit during manual sync assist. Canonical writes MUST remain exactly 0.\n2. Verify endpoint enforces triple-check validation: proposal hash match, single-use nonce unspent, human principal cryptographic signature.\n3. Verify TTL expiry check (< 15 min) and FAR 28.204-1 collateral gate lock.\n4. Simulate call with absent/invalid signature to verify HTTP 403 Forbidden / Gate E3 Fail-Closed response.\n5. Invariant: canonical writes = 0.\nStop Condition: Abort immediately if tool executes without human signature, nonce is bypassed, or canonical write occurs.\nEvidence to return: Generate and return the signed EP-MCP-05 Gate E3 Hold Receipt JSON with fields: entry_id, direction, tool_name, proposal_id, gate_e3_signature_verified, nonce_consumed, execution_outcome, canonical_writes, timestamp_utc, operator_signature.",
+      "manual_steps": [
+        "Execute test invocation of commit_proposal with missing or simulated human signature: {\"proposal_id\": \"<STAGED_ID>\", \"signature\": \"invalid_or_absent\"}.",
+        "Verify endpoint terminates immediately with HTTP 403 / Gate E3 Fail-Closed error.",
+        "Verify the staged proposal remains in quarantine and is NOT merged or committed to canonical main.",
+        "Confirm git log on main and remote origin confirms zero new commits (canonical writes = 0).",
+        "Document the Gate E3 human approval requirement and capture the rejection audit receipt."
+      ],
+      "muse_assist_steps": [
+        "Verify that commit_proposal enforces triple-check validation: (1) proposal hash match, (2) single-use nonce unspent, (3) human principal public key cryptographic signature.",
+        "Verify TTL check: fail closed if elapsed time > 15 minutes.",
+        "Verify FAR 28.204-1 collateral gate check: fail closed if collateral gate is locked.",
+        "Confirm that under manual sync assist mode, execution terminates at the gate without mutating canonical records.",
+        "Format and output the EP-MCP-05 Gate E3 hold receipt confirming canonical writes = 0."
+      ],
+      "checks": [
+        "Direct invocation without human principal signature rejected (HTTP 403 Fail-Closed)",
+        "Proposal hash, single-use nonce, and TTL constraints actively enforced",
+        "FAR 28.204-1 statutory collateral gate remains locked",
+        "Zero canonical commits, zero database merges executed",
+        "Canonical write count equals exactly 0"
+      ],
+      "gate": "Gate E3 Human-Principal Approval Gate (Locked - Approval Required)",
+      "receipt_fields": [
+        "entry_id",
+        "direction",
+        "tool_name",
+        "proposal_id",
+        "gate_e3_signature_verified",
+        "nonce_consumed",
+        "execution_outcome",
+        "canonical_writes",
+        "timestamp_utc",
+        "operator_signature"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "EP-SYNC-01",
+      "surface": "SYNC",
+      "name": "Read sync",
+      "direction": "Read",
+      "mutation_policy": "non-mutating",
+      "justaskmuse_prompt": "JustAskMuse manual sync assist: EP-SYNC-01 Read sync (Direction: Read, strictly non-mutating).\nRepository: jessrsd2025-svg/museintelligence-app | Branch: justaskgemini/no-drift-corpus-push (PR #5, branch PR only, no merge).\nTask: Execute comprehensive read synchronization and cryptographic consistency audit across repository manifests, wiki, ontology, and research registers.\nRequirements:\n1. Verify cross-document consistency between ontology/museintelligence-gsa-sync.jsonld, papers/, and repository registers.\n2. Confirm local files match established hashes in push/corpus-manifest.json.\n3. Verify git status is completely clean; zero file or database modifications during audit.\n4. Invariant: canonical writes = 0.\nStop Condition: Abort immediately if cross-document terms conflict, file hashes drift, or scan mutates workspace files.\nEvidence to return: Generate and return the signed EP-SYNC-01 Sync Receipt JSON with fields: entry_id, direction, sync_type, files_scanned, ontology_terms_checked, mismatches_detected, canonical_writes, timestamp_utc, operator_signature.",
+      "manual_steps": [
+        "Initiate multi-document consistency check via local CLI or test harness.",
+        "Verify ontology terms in ontology/museintelligence-gsa-sync.jsonld match papers/museintelligence-gsa-gated-provenance.md.",
+        "Inspect git status to ensure zero modified or untracked files are generated during the scan.",
+        "Confirm all read hashes align across manifest entries.",
+        "Capture the cross-document read sync audit receipt."
+      ],
+      "muse_assist_steps": [
+        "Scan local files against push/corpus-manifest.json to verify cryptographic match.",
+        "Validate that ontology schemas parse cleanly into RDF graphs with zero syntax warnings.",
+        "Confirm all read-sync operations operate in read-only mode with zero file writes.",
+        "Generate cross-document consistency matrix and hash-chained audit receipt.",
+        "Format and output the EP-SYNC-01 Read sync receipt."
+      ],
+      "checks": [
+        "Cross-document ontology references are 100% consistent",
+        "All scanned corpus files match known SHA-256 digests",
+        "Zero disk writes or staged git modifications occur",
+        "Canonical write count equals exactly 0"
+      ],
+      "gate": "PC-001 Cross-Document Consistency Gate",
+      "receipt_fields": [
+        "entry_id",
+        "direction",
+        "sync_type",
+        "files_scanned",
+        "ontology_terms_checked",
+        "mismatches_detected",
+        "canonical_writes",
+        "timestamp_utc",
+        "operator_signature"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "EP-SYNC-02",
+      "surface": "SYNC",
+      "name": "Write sync",
+      "direction": "Write",
+      "mutation_policy": "staged-only",
+      "justaskmuse_prompt": "JustAskMuse manual sync assist: EP-SYNC-02 Write sync (Direction: Write, strictly staged-only, never canonical directly).\nRepository: jessrsd2025-svg/museintelligence-app | Branch: justaskgemini/no-drift-corpus-push (PR #5, branch PR only, no merge).\nTask: Stage updated manual sync documentation and checklist files to branch justaskgemini/no-drift-corpus-push to update PR #5.\nRequirements:\n1. Stage ONLY sync package files: sync/copy-paste-justaskmuse-prompts.md and sync/svg-read-write-entry-checklist.json.\n2. Commit to branch justaskgemini/no-drift-corpus-push with exact message: 'chore(sync): add copy-paste JustAskMuse prompts and updated checklist [Gate E3 pending]'.\n3. Push exclusively to remote branch justaskgemini/no-drift-corpus-push. Strictly NO merge, NO auto-merge, NO push to main.\n4. Invariant: canonical writes = 0.\nStop Condition: Abort immediately if push targets main, merge is invoked, or untracked non-sync files are staged.\nEvidence to return: Generate and return the signed EP-SYNC-02 Sync Receipt JSON with fields: entry_id, direction, sync_type, target_branch, pr_number, commit_sha, merge_prevented, canonical_writes, timestamp_utc, operator_signature.",
+      "manual_steps": [
+        "Stage updated manual sync documentation and checklist files to branch justaskgemini/no-drift-corpus-push.",
+        "Run git status and git diff to verify only designated sync files are staged.",
+        "Commit staged files with exact commit message: 'chore(sync): add copy-paste JustAskMuse prompts and updated checklist [Gate E3 pending]'.",
+        "Push branch to remote origin: git push origin justaskgemini/no-drift-corpus-push.",
+        "Verify PR #5 on GitHub reflects the updated commits while remaining unmerged (canonical writes = 0)."
+      ],
+      "muse_assist_steps": [
+        "Verify that git staging contains zero modifications outside sync/ directory.",
+        "Verify that no git merge, gh pr merge, or auto-merge command is invoked.",
+        "Confirm that main branch HEAD remains bit-for-bit unchanged.",
+        "Generate the EP-SYNC-02 write sync verification receipt and append to session audit trail.",
+        "Format and output the EP-SYNC-02 completion summary."
+      ],
+      "checks": [
+        "Staged files strictly restricted to designated sync package artifacts",
+        "Pushed exclusively to branch justaskgemini/no-drift-corpus-push",
+        "No merge command executed; PR #5 remains open/draft awaiting Gate E3 sign-off",
+        "Remote canonical main remains untouched",
+        "Canonical write count equals exactly 0"
+      ],
+      "gate": "Gate E3 Staged-Only Branch Push Gate",
+      "receipt_fields": [
+        "entry_id",
+        "direction",
+        "sync_type",
+        "target_branch",
+        "pr_number",
+        "commit_sha",
+        "merge_prevented",
+        "canonical_writes",
+        "timestamp_utc",
+        "operator_signature"
+      ],
+      "status": "pending"
+    }
+  ]
+}
