@@ -1,44 +1,38 @@
 {
   "schema_version": "1.0",
-  "keyphrase": "MUSE_ATTESTED_GRAPH_ONE_TWIN_GATE_E3",
-  "evidence_class": "ATTESTED_STATE",
-  "provenance_status": "SYNTHETIC",
-  "authorization_state": "PENDING_E3",
-  "execution_state": "STAGED",
-  "last_updated": "Last updated: Dec 12, 2026 — 09:00 CST",
-  "next_refresh": "Dec 13, 2026 10:42 CST",
-  "snapshot_timestamp_utc": "2026-12-12T15:00:00Z",
+  "last_updated": "Last updated: Dec 13, 2026 \u2014 10:56 CST",
+  "next_refresh": "Dec 14, 2026 10:42 CST",
+  "snapshot_timestamp_utc": "2026-12-13T16:56:00Z",
   "groups": [
     {
       "id": "chainlink-dtcc",
       "title": "Chainlink + DTCC",
       "items": [
-        "DTCC + Broadridge (DTCC release Dec 7, 2026): on-chain asset servicing/governance starting with proxy voting for DTS-tokenized equities, H1 2027 pending regulatory review/approval; same CUSIP/entitlements. Treasury collateral volume NOT STATED.",
-        "No new DTCC Collateral AppChain/Fulcrum announcement in the Dec 11-12 window. Timeline both attributed: Q4 2026/before year-end target vs H1 2027 go-live.",
-        "Chainlink Data Streams changelog batches Dec 11, 2026 17:11 UTC incl. ONYC/USD, USTB/USD, BIL/USD hours — bulk coverage widening."
+        "No new DTCC DTS/Collateral AppChain/Fulcrum announcement Dec 12-13, 2026. AppChain dates both attributed: Q4 2026/before year-end target (FF News Dec 3) vs H1 2027 go-live (Pikett); Dec 13 reporting did not confirm launch.",
+        "Grayscale 2027 Outlook (Dec 10, 2026): tokenized assets 50-100x in 5 years, Chainlink named critical infrastructure. Forecast, DERIVED/UNVERIFIED."
       ]
     },
     {
       "id": "buidl-treasuries",
       "title": "BUIDL / tokenized Treasuries",
       "items": [
-        "Tokenized Treasuries ~$443M net inflows week ended Dec 11, 2026, ~3x prior week $164M (Centrifuge via CryptoBriefing Dec 11); category AUM estimates diverge $9.4-15B, NOT reconciled.",
-        "BUIDL flat $2.08B onchain Dec 12, 2026 (Castle Labs; 16.6%, Ethereum 48% + 8 chains); 12 largest $12.55B, USYC $2.52B largest, USDY $2.35B."
+        "BUIDL $2.07B (rwatracker Dec 13, 2026) / $2.08B (RWAWeekly Dec 13); tokenized Treasuries $12.1B/46 products +11.1% 30d vs $11.36B Treasuries/gov MMF \u2014 methodologies differ, not reconciled. 12-fund total NOT STATED Dec 13.",
+        "BUIDL reported live on ADI Chain Dec 10, 2026 via Securitize, BUIDL's 10th network (press-release reported, UNVERIFIED); ADI allocation NOT STATED."
       ]
     },
     {
       "id": "polymarket",
       "title": "Polymarket",
       "items": [
-        "No new Polymarket item in the Dec 11-12 tracker window. Zero live reads pulled; py-sdk PublicClient placeholders only."
+        "No new Polymarket item Dec 12-13, 2026. Zero live reads; py-sdk PublicClient read path only (not py-clob-client). CROWD_SENTIMENT quarantined."
       ]
     },
     {
       "id": "crypto-algorithms",
       "title": "Crypto algorithms",
       "items": [
-        "Sonic Labs roadmap Dec 10, 2026: post-quantum validator keys targeted Q1 2027 network upgrade + benchmark testnet Q1 2027; planned, not live mainnet PQC signing.",
-        "Nothing new from CIRG/NIST/NSA/ONCD/CISA in window. CIRG Statement 1 only; no FIPS 206/207 public draft. FAR PQ proposed rule due Dec 19, 2026; CNSA 2.0 gate Jan 1, 2027; CBoM guidance Mar 19, 2027. EO 14412-aligned, not mandated. ML-KEM transport-only."
+        "Sui ML-DSA-65 account signatures live Mainnet Dec 9, 2026 (sui.io primary); validator/consensus still classical, ML-DSA-44 consensus target Feb 2027. X Layer testnet ML-DSA-65 + SLH-DSA Dec 12 (secondary), mainnet date NOT STATED.",
+        "CIRG Statement 1 only; no FIPS 206/207 draft. EO 14412 clocks: FAR rule due Dec 19, 2026; CNSA 2.0 gate Jan 1, 2027; CBoM Mar 19, 2027. EO-aligned, not mandated. ML-KEM transport-only."
       ]
     }
   ],
@@ -55,7 +49,7 @@
       },
       {
         "label": "When",
-        "text": "GENIUS Act signed July 18, 2025, effective Jan 18, 2027; market supply ~$308B (Aug 13, 2026, DefiLlama); Citi base case $1.9T by 2030."
+        "text": "GENIUS Act signed July 18, 2025, effective Jan 18, 2027; market supply ~$308B (Aug 13, 2026, DefiLlama); Citi base case $1.9T by 2030 (report date NOT STATED). Dec 13 supply NOT STATED."
       },
       {
         "label": "Where",
@@ -63,15 +57,15 @@
       },
       {
         "label": "How",
-        "text": "exchange or on-chain acquisition, wallet holding, redemption at par — observed, never executed."
+        "text": "exchange or on-chain acquisition, wallet holding, redemption at par."
       },
       {
         "label": "Why",
-        "text": "stable value, 24/7 settlement, collateral use (only ~6% of $46B in tokenized assets used as collateral today — RedStone estimate, Dec 2, 2026, not DTCC data), DeFi access."
+        "text": "stable value, 24/7 settlement, collateral use (only ~6% of $46B in tokenized assets used as collateral today \u2014 RedStone estimate, Dec 2, 2026, not DTCC data), DeFi access."
       }
     ]
   },
-  "scope_note": "Governed by MuseIntelligence Authorized Stand-In framework. All Reads/Writes (including GSA Read/Write) are strictly gated via MCP Gateway (graph_read, provenance_verify, pc001_audit, propose_change staging only, commit_proposal Gate E3 only). Every Neo4j mutation requires Gate E3. Contractor collateral gate applies strictly before any collateral claim or action. Typed signals only. No publishing. SENTIMENT_ONLY retired; CROWD_SENTIMENT retained for Polymarket. PC-001 fail-closed enforced via pc001_audit (exact quarantine on CONTROLS, OWNS, FINANCES, EXECUTES_C2; RELATED_TO prohibited as evasion). Zero autonomous execution: commit_proposal requires human Gate E3 principal approval and emits SHA-256 ExecutionReceipts. Risk limits UNSET. Sandbox state proposed/staged; unverified = NOT STATED.",
+  "scope_note": "Typed signals only: evidence_class, provenance_status, authorization_state, execution_state separated; CROWD_SENTIMENT strictly Polymarket (quarantined). Proposals staged via propose_change; commit only via commit_proposal under Gate E3. Never a causal claim or trading advice. Registry keyphrase MUSE_ATTESTED_GRAPH_ONE_TWIN_GATE_E3.",
   "links": {
     "blog": [
       {
@@ -105,5 +99,10 @@
         "url": "https://chroniclelabs.org"
       }
     ]
-  }
+  },
+  "keyphrase": "MUSE_ATTESTED_GRAPH_ONE_TWIN_GATE_E3",
+  "evidence_class": "DERIVED",
+  "provenance_status": "UNVERIFIED",
+  "authorization_state": "PENDING_E3",
+  "execution_state": "STAGED"
 }
