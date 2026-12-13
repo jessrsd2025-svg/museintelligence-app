@@ -44,7 +44,7 @@ Missing required provenance is rejected before review.
   normalized payload and its SHA-256 hash, then explicitly types
   `APPROVE EXACT GSA PAYLOAD`.
 - Approval is recorded server-side, HMAC-signed with `MCP_GATEWAY_SECRET`,
-  bound to the exact payload hash, limited to five minutes, and single-use.
+  bound to the exact payload hash, limited to five minutes, and single-use. Approval also requires the configured Human Supervisor token; the browser phrase alone is not authentication.
   A changed payload, changed hash, missing approval, expired approval, or
   missing runtime configuration rejects the write.
 - `graph_mutation_authorized` remains false in a proposal and becomes true
