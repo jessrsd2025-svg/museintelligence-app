@@ -86,7 +86,7 @@ class GSAGateway:
                  opener: Callable | None = None):
         self.base_url = (base_url if base_url is not None else os.getenv("GSA_GATEWAY_URL", "")).rstrip("/")
         self.token = token if token is not None else os.getenv("GSA_GATEWAY_TOKEN", "")
-        self.opener = opener or urllib.request.urlopen
+        self.opener = opener or urllib.request.urlopen  # aequitas: allow-network
 
     def _configured(self) -> None:
         if not self.base_url or not self.token:
