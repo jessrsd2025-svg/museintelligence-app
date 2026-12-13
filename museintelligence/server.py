@@ -549,6 +549,13 @@ and Gate E3 approval has not been requested.</p>
 <label>Source ID *<br><input name="source_id" required maxlength="200" size="48"></label><br><br>
 <label>Stable source locator (URL or repository locator) *<br><input name="source_locator" required maxlength="2000" size="72"></label><br><br>
 <label>Retrieved at (ISO-8601 with timezone) *<br><input name="retrieved_at" required placeholder="2026-12-13T09:00:00Z" size="32"></label><br><br>
+<label>Agency (optional)<br><input name="agency" maxlength="300" size="48"></label><br><br>
+<label>Contract vehicle (optional)<br><input name="contract_vehicle" maxlength="300" size="48"></label><br><br>
+<label>UEI (optional)<br><input name="uei" maxlength="100" size="32"></label><br><br>
+<label>PIID / contract identifier (optional)<br><input name="piid" maxlength="200" size="32"></label><br><br>
+<label>Solicitation number (optional)<br><input name="solicitation_number" maxlength="200" size="32"></label><br><br>
+<label>Award number (optional)<br><input name="award_number" maxlength="200" size="32"></label><br><br>
+<label>Source record date (optional)<br><input name="record_date" maxlength="80" placeholder="YYYY-MM-DD" size="20"></label><br><br>
 <label>Subject / entity ID *<br><input name="subject" required maxlength="500" size="48"></label><br><br>
 <label>Candidate predicate *<br><input name="predicate_candidate" required maxlength="100" placeholder="REFERENCES" size="32"></label><br>
 <small>Candidate only. PC-001 prohibited predicates and known causal predicates are rejected fail-closed. No automatic downgrade is performed.</small><br><br>
