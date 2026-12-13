@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://museintelligence.invalid/schemas/gsa-intake-proposal.schema.json",
+  "title": "MuseIntelligence GSA Intake Proposal",
+  "description": "Ephemeral, provenance-first intake preview. Not a graph mutation or GSA determination.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_type", "epistemic_status", "review_status", "source", "claim_candidate", "governance", "disclaimer"],
+  "properties": {
+    "record_type": {"type": "string", "minLength": 1},
+    "epistemic_status": {"const": "SOURCE_REPORTED"},
+    "review_status": {"const": "PENDING_HUMAN_REVIEW"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "source_locator", "retrieved_at"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "source_locator": {"type": "string", "minLength": 1},
+        "retrieved_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "claim_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "predicate_candidate", "object", "statement", "notes"],
+      "properties": {
+        "subject": {"type": "string", "minLength": 1},
+        "predicate_candidate": {"type": "string", "minLength": 1},
+        "object": {"type": "string", "minLength": 1},
+        "statement": {"type": "string", "minLength": 1},
+        "notes": {"type": "string"}
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pc001", "human_review_required", "graph_mutation_authorized", "gate_e3_status", "persistence", "proposal_only"],
+      "properties": {
+        "pc001": {"const": "FAIL_CLOSED"},
+        "human_review_required": {"const": true},
+        "graph_mutation_authorized": {"const": false},
+        "gate_e3_status": {"const": "NOT_REQUESTED"},
+        "persistence": {"const": "NONE"},
+        "proposal_only": {"const": true}
+      }
+    },
+    "disclaimer": {"type": "string", "minLength": 1}
+  }
+}
