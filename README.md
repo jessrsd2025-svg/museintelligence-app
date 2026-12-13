@@ -43,6 +43,12 @@ predicates are rejected fail-closed and are never downgraded. The intake
 contract is defined in `museintelligence/gsa_intake.py` and
 `templates/gsa_intake.schema.json`.
 
+## GSA PWA frontend component
+
+The repository includes `src/pages/GSAPage.tsx`, a React page component for the provenance-first GSA intake form. It validates source ID, stable locator, timezone-aware retrieval timestamp, candidate predicate, and source-reported statement, and produces an in-memory JSON preview only. It does not call a backend, persist data, connect to GSA, or write to Neo4j. The existing `src/pages/DashboardPage.tsx` already links to `/gsa`.
+
+**Frontend route registration remains an integration dependency:** this repository snapshot contains the two TSX page/section files but no React app root, route table, package manifest, build configuration, or PWA entry point. The consuming frontend must import `GSAPage` and register it for `/gsa` in its actual router before this component is reachable in the deployed PWA. The Python server route is separate from that frontend route.
+
 ## What it does
 
 - **Ingest** (`museintelligence/ingest.py`) — accepts `.md`, `.txt`
