@@ -569,20 +569,95 @@ the scan.</p>
 
 
     def _gsa(self) -> str:
-        """Authoritative Python GSA data-entry surface; Gate E3 is server-side."""
+        """Authoritative Python GSA data-entry surface and collateral ladder."""
         return """
-<p><strong>GSA / KGDEO data entry.</strong> This Python /gsa route is the
-authoritative surface. GSA reads are available through the configured gateway.
-Writes require a complete seven-field provenance envelope and manual Gate E3
-approval of the exact SHA-256 payload shown for review.</p>
+<p><strong>GSA / KGDEO data entry.</strong> This Python <code>/gsa</code> route
+is the authoritative GSA data-entry surface in this repository. The ladder
+below is an architecture and review workflow, not evidence that collateral,
+tokenization, settlement, or a live external integration exists.</p>
 <div class="card">
-<p><strong>PC-001:</strong> CONTROLS, OWNS, FINANCES, EXECUTES_C2 and causal
-predicates are rejected and quarantined, never downgraded. No background,
-automatic, or silent writes. Missing E3 configuration, approval, provenance,
-or gateway configuration fails closed.</p>
-<p><strong>Runtime configuration:</strong> GSA_GATEWAY_URL,
-GSA_GATEWAY_TOKEN, MCP_GATEWAY_SECRET, and GSA_E3_APPROVER.
-No endpoint or secret is embedded in the application.</p>
+<p><strong>Epistemic status:</strong> every submitted observation begins as
+<code>SOURCE_REPORTED</code>. A GSA award is not automatically an asset,
+earned receivable, transferable right, security, or eligible collateral.
+Each transition requires independent source evidence, legal review, and
+applicable financial/regulatory review.</p>
+<p><strong>PC-001:</strong> <code>CONTROLS</code>, <code>OWNS</code>,
+<code>FINANCES</code>, <code>EXECUTES_C2</code>, and prohibited causal
+predicates are rejected and quarantined, never downgraded. No automatic
+advancement or silent write. Missing provenance, E3 approval, or gateway
+configuration fails closed.</p>
+</div>
+<h2 id="gsa-collateral-ladder">GSA tokenized collateral ladder — nine stages</h2>
+<p>Stage status in this page is a review prompt only. No stage is marked
+verified by default, and completion of one stage does not automatically
+authorize the next.</p>
+<ol>
+<li class="card"><strong>1. Official procurement source records</strong>
+<p>Capture official GSA / agency source records: solicitation, award,
+modification, task order, delivery order, and authoritative status records.</p>
+<p><strong>Required evidence:</strong> source ID, immutable locator,
+retrieval timestamp, issuing authority, document identity, and content hash
+where available. <span class="tag">NOT VERIFIED</span></p></li>
+<li class="card"><strong>2. Contractor and award identity</strong>
+<p>Reconcile contractor identity and award references, including UEI,
+PIID, agency, vehicle, solicitation number, and award/modification lineage.</p>
+<p><strong>Required evidence:</strong> authoritative registry/source match;
+identity conflicts remain contested or quarantined. <span class="tag">NOT VERIFIED</span></p></li>
+<li class="card"><strong>3. Contractual rights and restrictions</strong>
+<p>Determine what rights and obligations the contract actually creates.
+Check assignment, novation, anti-assignment, consent, termination,
+set-off, dispute, and other relevant clauses with qualified legal review.</p>
+<p><strong>Required evidence:</strong> controlling contract text and legal
+determination tied to the exact version. An award record alone is insufficient.
+<span class="tag">LEGAL REVIEW REQUIRED</span></p></li>
+<li class="card"><strong>4. Earned receivable / payment entitlement</strong>
+<p>Establish whether performance occurred, deliverables were accepted,
+invoices were approved, and a legally enforceable payment obligation exists.</p>
+<p><strong>Required evidence:</strong> performance and acceptance records,
+invoice, payment status, disputes, offsets, and obligor confirmation.
+Forecast contract value is not an earned receivable.
+<span class="tag">NOT VERIFIED</span></p></li>
+<li class="card"><strong>5. Collateral eligibility and valuation</strong>
+<p>Apply independent underwriting, valuation, eligibility criteria,
+concentration limits, dilution/default assumptions, and risk haircuts.</p>
+<p><strong>Required evidence:</strong> approved methodology, valuation date,
+independent reviewer, and documented exclusions.
+<span class="tag">UNDERWRITING REQUIRED</span></p></li>
+<li class="card"><strong>6. Custody, perfection, and legal control</strong>
+<p>Establish enforceable rights, permitted transfer/assignment, custody,
+control, servicing, priority, and applicable perfection requirements.</p>
+<p><strong>Required evidence:</strong> executed legal instruments and
+independent confirmation by qualified counsel and relevant custodians.
+<span class="tag">LEGAL / CUSTODY REVIEW REQUIRED</span></p></li>
+<li class="card"><strong>7. Token representation and issuance controls</strong>
+<p>Only after stages 1–6 are independently satisfied, define the token's
+legal nature, issuer, holder rights, transfer restrictions, lifecycle,
+disclosures, smart-contract controls, and redemption terms.</p>
+<p><strong>Required evidence:</strong> approved issuance documents,
+contract audit, legal classification, and explicit issuance authorization.
+A token does not create or improve the underlying legal right.
+<span class="tag">NOT ISSUED</span></p></li>
+<li class="card"><strong>8. Transfer, settlement, and reconciliation</strong>
+<p>Define authorized transfer, settlement finality, cash/token delivery,
+ownership records, exception handling, and reconciliation to the legal
+register and servicing system.</p>
+<p><strong>Required evidence:</strong> tested settlement procedures,
+authorized counterparties, reconciled records, and audit receipts.
+<span class="tag">NOT LIVE</span></p></li>
+<li class="card"><strong>9. Monitoring, servicing, and redemption</strong>
+<p>Monitor amendments, acceptance, payment, disputes, defaults, dilution,
+concentration, token status, servicing actions, and redemption events.</p>
+<p><strong>Required evidence:</strong> ongoing authoritative feeds,
+exception escalation, human review, and tested redemption/continuity plans.
+<span class="tag">NOT LIVE</span></p></li>
+</ol>
+<div class="card">
+<strong>Advancement rule:</strong> stage evidence must be independently
+reviewed and linked to its source. No confidence score, embedding similarity,
+model output, generated summary, or token issuance can substitute for evidence.
+The ladder is not a claim of GSA endorsement, financing availability, or
+production readiness.
+<p><a href="https://github.com/jessrsd2025-svg/museintelligence-app/blob/feat/gsa-governed-intake/docs/gsa-tokenized-collateral-ladder.svg">Open standalone architecture SVG (draft branch)</a></p>
 </div>
 <h2>Read existing GSA graph data (read-only)</h2>
 <form method="post" action="/gsa/read">
@@ -614,7 +689,7 @@ can be sent to the configured gateway write endpoint.</p>
 <p>Missing gateway configuration returns a clear not-configured error. This
 does not enable local persistence or direct Neo4j access.</p>
 """
- 
+
     def _market(self) -> str:
         envelope = market_mod.example_envelope()
         ok, errors, note = market_mod.validate_envelope(envelope)
