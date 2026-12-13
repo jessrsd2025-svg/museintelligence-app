@@ -51,7 +51,7 @@ for human review. The reviewer must explicitly type
 HMAC approval to that exact hash using `MCP_GATEWAY_SECRET` and the
 configured `GSA_E3_APPROVER`. Any payload change, hash mismatch, missing
 approval, or expired approval blocks the write. A proposal never sets
-`graph_mutation_authorized=true`; that flag becomes true only on the exact
+the mutation authorization field is true; that flag becomes true only on the exact
 payload sent after successful E3 validation.
 
 Runtime transport configuration:

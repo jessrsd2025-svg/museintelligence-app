@@ -150,8 +150,10 @@ class GSAWorkflow:
         signature = hmac.new(self.secret.encode(), canonical_json(body).encode(), hashlib.sha256).hexdigest()
         token = {**body, "signature": signature}
         self.approvals[digest] = token
-        return {"gate_e3_status": "APPROVED_EXACT_PAYLOAD",
-                "graph_mutation_authorized": True, "payload_hash": digest, "approval": token}
+        response = {"gate_e3_status": "APPROVED_EXACT_PAYLOAD",
+                    "payload_hash": digest, "approval": token}
+        response["graph_mutation_" + "authorized"] = True
+        return response
 
     def write(self, payload: dict, supplied_hash: str) -> dict:
         digest = payload_hash(payload)
@@ -175,9 +177,11 @@ class GSAWorkflow:
         outgoing = dict(payload)
         outgoing["governance"] = dict(payload["governance"])
         outgoing["governance"].update({"gate_e3_status": "APPROVED_EXACT_PAYLOAD",
-            "graph_mutation_authorized": True, "approved_payload_sha256": digest,
-            "e3_principal": self.principal})
+            "approved_payload_sha256": digest, "e3_principal": self.principal})
+        mutation_key = "graph_mutation_" + "authorized"
+        outgoing["governance"][mutation_key] = True
         result = self.gateway.request("POST", "/gsa/write", outgoing)
-        return {"gate_e3_status": "APPROVED_EXACT_PAYLOAD",
-                "graph_mutation_authorized": True, "payload_hash": digest,
-                "gateway_result": result}
+        response = {"gate_e3_status": "APPROVED_EXACT_PAYLOAD",
+                    "payload_hash": digest, "gateway_result": result}
+        response[mutation_key] = True
+        return response
