@@ -43,7 +43,7 @@ def _utc_timestamp(value: str) -> str:
 def build_gsa_proposal(fields: dict[str, str]) -> dict[str, Any]:
     """Validate intake fields and return a non-persistent review proposal."""
     normalized = {key: (fields.get(key) or "").strip()
-                  for key in (*REQUIRED_FIELDS, "record_type", "notes")}
+                  for key in (*REQUIRED_FIELDS, "record_type", "notes", "agency", "contract_vehicle", "uei", "piid", "solicitation_number", "award_number", "record_date")}
     missing = [key for key in REQUIRED_FIELDS if not normalized[key]]
     if missing:
         raise GSAIntakeError(
@@ -72,6 +72,15 @@ def build_gsa_proposal(fields: dict[str, str]) -> dict[str, Any]:
             "source_id": normalized["source_id"],
             "source_locator": normalized["source_locator"],
             "retrieved_at": retrieved_at,
+        },
+        "record_context": {
+            "agency": normalized["agency"],
+            "contract_vehicle": normalized["contract_vehicle"],
+            "uei": normalized["uei"],
+            "piid": normalized["piid"],
+            "solicitation_number": normalized["solicitation_number"],
+            "award_number": normalized["award_number"],
+            "record_date": normalized["record_date"],
         },
         "claim_candidate": {
             "subject": normalized["subject"],
