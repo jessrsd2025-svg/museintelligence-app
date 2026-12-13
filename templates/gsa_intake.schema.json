@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:museintelligence:schema:gsa-intake-proposal:v1",
+  "title": "MuseIntelligence GSA Intake Proposal",
+  "description": "Server-side GSA data-entry proposal. Requires the seven-field provenance contract; read/write transport and exact-payload Gate E3 approval are separate server operations. Proposal itself never authorizes mutation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_type",
+    "epistemic_status",
+    "review_status",
+    "source",
+    "record_context",
+    "claim_candidate",
+    "governance",
+    "disclaimer",
+    "provenance"
+  ],
+  "properties": {
+    "record_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "epistemic_status": {
+      "const": "SOURCE_REPORTED"
+    },
+    "review_status": {
+      "const": "PENDING_HUMAN_REVIEW"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_locator",
+        "retrieved_at"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "record_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "agency": {
+          "type": "string"
+        },
+        "contract_vehicle": {
+          "type": "string"
+        },
+        "uei": {
+          "type": "string"
+        },
+        "piid": {
+          "type": "string"
+        },
+        "solicitation_number": {
+          "type": "string"
+        },
+        "award_number": {
+          "type": "string"
+        },
+        "record_date": {
+          "type": "string"
+        }
+      }
+    },
+    "claim_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject",
+        "predicate_candidate",
+        "object",
+        "statement",
+        "notes"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "predicate_candidate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pc001",
+        "human_review_required",
+        "graph_mutation_authorized",
+        "gate_e3_status",
+        "persistence",
+        "proposal_only"
+      ],
+      "properties": {
+        "pc001": {
+          "const": "FAIL_CLOSED"
+        },
+        "human_review_required": {
+          "const": true
+        },
+        "graph_mutation_authorized": {
+          "const": false
+        },
+        "gate_e3_status": {
+          "const": "PENDING_REVIEW"
+        },
+        "persistence": {
+          "const": "NONE"
+        },
+        "proposal_only": {
+          "const": true
+        }
+      }
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "originator",
+        "domain_tags",
+        "target_entities",
+        "evidence_excerpt",
+        "confidence",
+        "classification"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "originator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain_tags": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "target_entities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "evidence_excerpt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "classification": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

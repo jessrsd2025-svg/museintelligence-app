@@ -30,6 +30,72 @@ python3 -m museintelligence --check .
 python3 -m unittest discover -s tests -v
 ```
 
+## GSA evidence intake
+
+The authoritative GSA data-entry surface is the Python standard-library
+server route at `/gsa`. Reads are permitted at this data-entry boundary
+through the configured gateway; writes are permitted only after server-side
+manual Gate E3 approval of the exact reviewed payload.
+
+Every proposal requires the seven-field provenance contract:
+`source_id`, `originator`, `domain_tags`, `target_entities`,
+`evidence_excerpt`, `confidence` (0–1), and `classification`, in
+addition to the stable source locator, timezone-aware retrieval timestamp,
+subject, candidate predicate, object, and source-reported statement.
+PC-001 prohibited and causal predicates are rejected and quarantined
+fail-closed; they are never downgraded to `RELATED_TO`.
+
+The server presents the complete normalized payload and its SHA-256 hash
+for human review. The reviewer must explicitly type
+`APPROVE EXACT GSA PAYLOAD`. The server binds a short-lived, single-use
+HMAC approval to that exact hash using `MCP_GATEWAY_SECRET` and the
+configured `GSA_E3_APPROVER`. Any payload change, hash mismatch, missing
+approval, or expired approval blocks the write. A proposal never sets
+the mutation authorization field is true; that flag becomes true only on the exact
+payload sent after successful E3 validation.
+
+Runtime transport configuration:
+- `GSA_GATEWAY_URL` — gateway base URL.
+- `GSA_GATEWAY_TOKEN` — bearer token for the gateway.
+- `MCP_GATEWAY_SECRET` — E3 approval signing secret (reuse the PR #2
+  gateway secret convention).
+- `GSA_E3_APPROVER` — configured Human Supervisor identity for the
+  approval record.
+- `GSA_E3_APPROVER_TOKEN` — separate runtime secret required to authenticate
+  the approving Human Supervisor at the approval surface. It is never stored
+  in the payload or returned to the browser.
+
+No endpoint, token, or secret is hard-coded. Missing configuration produces
+an explicit not-configured error and fails closed. The approval route must
+remain restricted to the authorized Human Supervisor; `GSA_E3_APPROVER` is
+an audit identity label, while `GSA_E3_APPROVER_TOKEN` authenticates the
+approval action. The client calls
+`POST /gsa/read` for reads and `POST /gsa/write` for E3-approved writes.
+The gateway must independently enforce authentication, tenant policy,
+PC-001, and the approval/hash contract. This staged PR does not assert a
+live gateway connection, production deployment, or successful canonical
+Neo4j mutation.
+
+Implementation: `museintelligence/gsa_gate.py`,
+`museintelligence/gsa_intake.py`, and `museintelligence/server.py`.
+Tests: `tests/test_gsa_gate.py` covers missing provenance, tamper-after-review,
+PC-001, unapproved writes, E3-approved exact-payload writes using mock
+transport, and the read path. Tests must be run in CI before merge.
+
+## GSA PWA frontend component
+
+Both `src/pages/GSAPage.tsx` on this PR and `src/pages/GsaPage.tsx` on the
+data-entry-points PR are explicitly superseded hand-off placeholders, not
+mounted React routes. This repository has no React app shell or registered
+React router. They link to the authoritative Python `/gsa` route so there is
+one canonical GSA data-entry surface.
+
+## GSA PWA frontend component
+
+The repository includes `src/pages/GSAPage.tsx`, a React page component for the provenance-first GSA intake form. It validates source ID, stable locator, timezone-aware retrieval timestamp, candidate predicate, and source-reported statement, and produces an in-memory JSON preview only. It does not call a backend, persist data, connect to GSA, or write to Neo4j. The existing `src/pages/DashboardPage.tsx` already links to `/gsa`.
+
+**Frontend route registration remains an integration dependency:** this repository snapshot contains the two TSX page/section files but no React app root, route table, package manifest, build configuration, or PWA entry point. The consuming frontend must import `GSAPage` and register it for `/gsa` in its actual router before this component is reachable in the deployed PWA. The Python server route is separate from that frontend route.
+
 ## What it does
 
 - **Ingest** (`museintelligence/ingest.py`) — accepts `.md`, `.txt`

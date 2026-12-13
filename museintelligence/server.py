@@ -27,6 +27,8 @@ from . import model as model_mod
 from . import render as render_mod
 from .provenance import SourceRegistry, SourceRecord
 from .quarantine import QuarantineStore
+from .gsa_intake import GSAIntakeError, build_gsa_proposal
+from .gsa_gate import GSAWorkflow, GSAWorkflowError, REVIEW_PHRASE
 
 CSS = """
 body{font-family:system-ui,sans-serif;margin:0 auto;max-width:900px;
@@ -51,7 +53,8 @@ code{background:#f4f4f4;padding:0 3px}
 NAV = [("/", "Dashboard"), ("/documents", "Documents"),
        ("/renderings", "Renderings"), ("/provenance", "Provenance"),
        ("/quarantine", "Quarantine"), ("/gates", "Gates"),
-       ("/market", "Sentiment"), ("/github", "GitHub")]
+       ("/market", "Sentiment"), ("/gsa", "GSA Intake"),
+       ("/github", "GitHub")]
 
 # Largest request body accepted by do_POST (a market envelope is a
 # small JSON document; anything larger is rejected, not read).
@@ -177,6 +180,7 @@ class AppContext:
         self.config = model_mod.load_config(config_path)
         self.backend = model_mod.ModelBackend(self.config)
         self.last_gate_run: gates_mod.GateRun | None = None
+        self.gsa_workflow = GSAWorkflow()
 
     def renderings(self) -> list[Path]:
         folder = self.data_dir / "renderings"
@@ -298,6 +302,9 @@ class MuseRequestHandler(BaseHTTPRequestHandler):
             elif route == "/quarantine":
                 self._send(_page(self.ctx, "Quarantine",
                                  self._quarantine()))
+            elif route == "/gsa":
+                self._send(_page(self.ctx, "GSA Evidence Intake",
+                                 self._gsa()))
             elif route == "/gates":
                 if query.get("run") == ["1"]:
                     self.ctx.last_gate_run = gates_mod.run_linter(
@@ -322,6 +329,74 @@ class MuseRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):  # noqa: N802 — BaseHTTPRequestHandler naming
         parsed = urllib.parse.urlparse(self.path)
+        route = parsed.path.rstrip("/")
+        if route in {"/gsa/propose", "/gsa/approve", "/gsa/write", "/gsa/read"}:
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                self._send(_page(self.ctx, "GSA", "<p class='fail'>Invalid Content-Length.</p>"), status=400)
+                return
+            if length <= 0 or length > _MAX_POST_BODY:
+                self._send(_page(self.ctx, "GSA", "<p class='fail'>Request body is empty or too large.</p>"),
+                           status=413 if length > _MAX_POST_BODY else 400)
+                return
+            raw = self.rfile.read(length).decode("utf-8", errors="replace")
+            try:
+                fields = urllib.parse.parse_qs(raw, keep_blank_values=True)
+                one = {key: values[-1] for key, values in fields.items()}
+                if route == "/gsa/read":
+                    result = self.ctx.gsa_workflow.read({
+                        "label": one.get("label", "Post"),
+                        "limit": int(one.get("limit", "25")),
+                    })
+                    body = "<p class='pass'>Read request completed (read-only; no E3 required).</p><pre>" + _esc(json.dumps(result, indent=2, sort_keys=True)) + "</pre>"
+                    self._send(_page(self.ctx, "GSA read result", body))
+                    return
+                if route == "/gsa/propose":
+                    one["domain_tags"] = [v.strip() for v in one.get("domain_tags", "").split(",") if v.strip()]
+                    one["target_entities"] = [v.strip() for v in one.get("target_entities", "").split(",") if v.strip()]
+                    proposal = self.ctx.gsa_workflow.propose(one)
+                    payload_json = _esc(json.dumps(proposal["payload"], sort_keys=True, separators=(",", ":"), ensure_ascii=False))
+                    digest = _esc(proposal["payload_hash"])
+                    body = (
+                        "<p class='pass'>Proposal validated. Review the exact canonical payload below.</p>"
+                        "<p><strong>Read:</strong> available at this data-entry point. <strong>Write:</strong> blocked until Gate E3 approval.</p>"
+                        f"<p>SHA-256: <code>{digest}</code></p><pre>{_esc(json.dumps(proposal['payload'], indent=2, sort_keys=True, ensure_ascii=False))}</pre>"
+                        "<form method='post' action='/gsa/approve'>"
+                        f"<input type='hidden' name='payload_json' value='{payload_json}'>"
+                        f"<input type='hidden' name='payload_hash' value='{digest}'>"
+                        f"<label>Type <code>{REVIEW_PHRASE}</code> after reviewing the complete payload<br>"
+                        "<input name='approval_phrase' required size='40'></label><br><br>"
+                        "<label>Human Supervisor approval token<br><input type='password' name='approver_token' required autocomplete='off'></label><br><br>"
+                        "<button type='submit'>Approve this exact payload (Gate E3)</button></form>"
+                    )
+                    self._send(_page(self.ctx, "GSA exact-payload review", body))
+                    return
+                payload = json.loads(one.get("payload_json", "{}"))
+                digest = one.get("payload_hash", "")
+                if route == "/gsa/approve":
+                    result = self.ctx.gsa_workflow.approve(payload, digest, one.get("approval_phrase", ""), one.get("approver_token", ""))
+                    payload_json = _esc(json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False))
+                    body = (
+                        "<p class='pass'>Gate E3 approval recorded for the exact payload hash.</p>"
+                        f"<p>SHA-256: <code>{_esc(digest)}</code></p>"
+                        "<p>Approval is server-side, short-lived, and invalidated by any payload change.</p>"
+                        "<form method='post' action='/gsa/write'>"
+                        f"<input type='hidden' name='payload_json' value='{payload_json}'>"
+                        f"<input type='hidden' name='payload_hash' value='{_esc(digest)}'>"
+                        "<button type='submit'>Execute approved GSA data-entry write</button></form>"
+                    )
+                    self._send(_page(self.ctx, "GSA Gate E3 approved", body))
+                    return
+                result = self.ctx.gsa_workflow.write(payload, digest)
+                self._send(_page(self.ctx, "GSA write result",
+                    "<p class='pass'>Gateway accepted the Gate E3-approved exact payload.</p><pre>" +
+                    _esc(json.dumps(result, indent=2, sort_keys=True)) + "</pre>"))
+                return
+            except (GSAWorkflowError, GSAIntakeError, ValueError, json.JSONDecodeError) as exc:
+                self._send(_page(self.ctx, "GSA request refused",
+                    f"<p class='fail'>{_esc(exc)}</p><p>No write was authorized by this request.</p>"), status=400)
+                return
         if parsed.path.rstrip("/") == "/market/validate":
             try:
                 length = int(self.headers.get("Content-Length", "0"))
@@ -372,6 +447,9 @@ class MuseRequestHandler(BaseHTTPRequestHandler):
                       f"{gates.summary_line()} "
                       f"(exit {gates.exit_code})")
         return f"""
+<div class="card"><h2>GSA Evidence Intake</h2>
+<p>Capture source-linked procurement observations as SOURCE_REPORTED,
+human-review proposals. <a href="/gsa">Open GSA intake</a>.</p></div>
 <div class="card"><h2>Observe</h2><p>{len(ctx.registry)} source(s)
 registered. <a href="/documents">Documents</a> ·
 <a href="/provenance">Provenance</a></p></div>
@@ -488,6 +566,129 @@ the scan.</p>
 <p><a href="/gates?run=1">Run again</a></p>
 <table><thead><tr><th>Gate</th><th>Name</th><th>Status</th><th>Note</th>
 <th>Findings</th></tr></thead><tbody>{rows}</tbody></table>"""
+
+
+    def _gsa(self) -> str:
+        """Authoritative Python GSA data-entry surface and collateral ladder."""
+        return """
+<p><strong>GSA / KGDEO data entry.</strong> This Python <code>/gsa</code> route
+is the authoritative GSA data-entry surface in this repository. The ladder
+below is an architecture and review workflow, not evidence that collateral,
+tokenization, settlement, or a live external integration exists.</p>
+<div class="card">
+<p><strong>Epistemic status:</strong> every submitted observation begins as
+<code>SOURCE_REPORTED</code>. A GSA award is not automatically an asset,
+earned receivable, transferable right, security, or eligible collateral.
+Each transition requires independent source evidence, legal review, and
+applicable financial/regulatory review.</p>
+<p><strong>PC-001:</strong> <code>CONTROLS</code>, <code>OWNS</code>,
+<code>FINANCES</code>, <code>EXECUTES_C2</code>, and prohibited causal
+predicates are rejected and quarantined, never downgraded. No automatic
+advancement or silent write. Missing provenance, E3 approval, or gateway
+configuration fails closed.</p>
+</div>
+<h2 id="gsa-collateral-ladder">GSA tokenized collateral ladder — nine stages</h2>
+<p>Stage status in this page is a review prompt only. No stage is marked
+verified by default, and completion of one stage does not automatically
+authorize the next.</p>
+<ol>
+<li class="card"><strong>1. Official procurement source records</strong>
+<p>Capture official GSA / agency source records: solicitation, award,
+modification, task order, delivery order, and authoritative status records.</p>
+<p><strong>Required evidence:</strong> source ID, immutable locator,
+retrieval timestamp, issuing authority, document identity, and content hash
+where available. <span class="tag">NOT VERIFIED</span></p></li>
+<li class="card"><strong>2. Contractor and award identity</strong>
+<p>Reconcile contractor identity and award references, including UEI,
+PIID, agency, vehicle, solicitation number, and award/modification lineage.</p>
+<p><strong>Required evidence:</strong> authoritative registry/source match;
+identity conflicts remain contested or quarantined. <span class="tag">NOT VERIFIED</span></p></li>
+<li class="card"><strong>3. Contractual rights and restrictions</strong>
+<p>Determine what rights and obligations the contract actually creates.
+Check assignment, novation, anti-assignment, consent, termination,
+set-off, dispute, and other relevant clauses with qualified legal review.</p>
+<p><strong>Required evidence:</strong> controlling contract text and legal
+determination tied to the exact version. An award record alone is insufficient.
+<span class="tag">LEGAL REVIEW REQUIRED</span></p></li>
+<li class="card"><strong>4. Earned receivable / payment entitlement</strong>
+<p>Establish whether performance occurred, deliverables were accepted,
+invoices were approved, and a legally enforceable payment obligation exists.</p>
+<p><strong>Required evidence:</strong> performance and acceptance records,
+invoice, payment status, disputes, offsets, and obligor confirmation.
+Forecast contract value is not an earned receivable.
+<span class="tag">NOT VERIFIED</span></p></li>
+<li class="card"><strong>5. Collateral eligibility and valuation</strong>
+<p>Apply independent underwriting, valuation, eligibility criteria,
+concentration limits, dilution/default assumptions, and risk haircuts.</p>
+<p><strong>Required evidence:</strong> approved methodology, valuation date,
+independent reviewer, and documented exclusions.
+<span class="tag">UNDERWRITING REQUIRED</span></p></li>
+<li class="card"><strong>6. Custody, perfection, and legal control</strong>
+<p>Establish enforceable rights, permitted transfer/assignment, custody,
+control, servicing, priority, and applicable perfection requirements.</p>
+<p><strong>Required evidence:</strong> executed legal instruments and
+independent confirmation by qualified counsel and relevant custodians.
+<span class="tag">LEGAL / CUSTODY REVIEW REQUIRED</span></p></li>
+<li class="card"><strong>7. Token representation and issuance controls</strong>
+<p>Only after stages 1–6 are independently satisfied, define the token's
+legal nature, issuer, holder rights, transfer restrictions, lifecycle,
+disclosures, smart-contract controls, and redemption terms.</p>
+<p><strong>Required evidence:</strong> approved issuance documents,
+contract audit, legal classification, and explicit issuance authorization.
+A token does not create or improve the underlying legal right.
+<span class="tag">NOT ISSUED</span></p></li>
+<li class="card"><strong>8. Transfer, settlement, and reconciliation</strong>
+<p>Define authorized transfer, settlement finality, cash/token delivery,
+ownership records, exception handling, and reconciliation to the legal
+register and servicing system.</p>
+<p><strong>Required evidence:</strong> tested settlement procedures,
+authorized counterparties, reconciled records, and audit receipts.
+<span class="tag">NOT LIVE</span></p></li>
+<li class="card"><strong>9. Monitoring, servicing, and redemption</strong>
+<p>Monitor amendments, acceptance, payment, disputes, defaults, dilution,
+concentration, token status, servicing actions, and redemption events.</p>
+<p><strong>Required evidence:</strong> ongoing authoritative feeds,
+exception escalation, human review, and tested redemption/continuity plans.
+<span class="tag">NOT LIVE</span></p></li>
+</ol>
+<div class="card">
+<strong>Advancement rule:</strong> stage evidence must be independently
+reviewed and linked to its source. No confidence score, embedding similarity,
+model output, generated summary, or token issuance can substitute for evidence.
+The ladder is not a claim of GSA endorsement, financing availability, or
+production readiness.
+<p><a href="https://github.com/jessrsd2025-svg/museintelligence-app/blob/feat/gsa-governed-intake/docs/gsa-tokenized-collateral-ladder.svg">Open standalone architecture SVG (draft branch)</a></p>
+</div>
+<h2>Read existing GSA graph data (read-only)</h2>
+<form method="post" action="/gsa/read">
+<label>Allowlisted label <input name="label" value="Post" maxlength="80"></label>
+<label>Limit <input name="limit" type="number" min="1" max="100" value="25"></label>
+<button type="submit">Read through configured gateway</button>
+</form>
+<h2>Submit source-backed data entry</h2>
+<form method="post" action="/gsa/propose">
+<label>Source ID *<br><input name="source_id" required maxlength="200" size="48"></label><br><br>
+<label>Stable source locator *<br><input name="source_locator" required maxlength="2000" size="72"></label><br><br>
+<label>Retrieved at (ISO-8601 with timezone) *<br><input name="retrieved_at" required placeholder="2026-12-13T09:00:00Z" size="32"></label><br><br>
+<label>Originator *<br><input name="originator" required maxlength="300" size="48"></label><br><br>
+<label>Domain tags * (comma-separated)<br><input name="domain_tags" required maxlength="1000" size="60"></label><br><br>
+<label>Target entities * (comma-separated)<br><input name="target_entities" required maxlength="1000" size="60"></label><br><br>
+<label>Evidence excerpt *<br><textarea name="evidence_excerpt" required rows="4" cols="80" maxlength="10000"></textarea></label><br><br>
+<label>Confidence (0–1) *<br><input name="confidence" type="number" min="0" max="1" step="0.01" required value="0.5"></label><br><br>
+<label>Classification *<br><input name="classification" required maxlength="100" placeholder="SOURCE_REPORTED" value="SOURCE_REPORTED"></label><br><br>
+<label>Subject / entity ID *<br><input name="subject" required maxlength="500" size="48"></label><br><br>
+<label>Candidate predicate *<br><input name="predicate_candidate" required maxlength="100" placeholder="REFERENCES" size="32"></label><br><br>
+<label>Object / target entity ID *<br><input name="object" required maxlength="500" size="48"></label><br><br>
+<label>Source-reported statement *<br><textarea name="claim_text" required rows="4" cols="80" maxlength="10000"></textarea></label><br><br>
+<button type="submit">Validate and present exact payload for Gate E3 review</button>
+</form>
+<p><strong>Approval boundary:</strong> the server hashes the complete normalized payload.
+The reviewer must inspect that payload and type the explicit approval phrase.
+Any change invalidates the hash-bound approval. Only the approved exact payload
+can be sent to the configured gateway write endpoint.</p>
+<p>Missing gateway configuration returns a clear not-configured error. This
+does not enable local persistence or direct Neo4j access.</p>
+"""
 
     def _market(self) -> str:
         envelope = market_mod.example_envelope()
