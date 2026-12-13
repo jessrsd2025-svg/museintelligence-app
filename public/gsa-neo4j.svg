@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1600" height="1000" fill="#0b1f3a"/>
+<text x="800" y="52" font-size="34" fill="#eaf1fb" font-weight="bold" text-anchor="middle">MuseIntelligence — Configured Platform on Neo4j</text>
+<text x="800" y="86" font-size="19" fill="#9db8dd" font-weight="normal" text-anchor="middle">Response to GSA Request for Information · Vendor Fraud Risk Indicator · RFI-OCAS-2026-1027</text>
+<text x="800" y="114" font-size="17" fill="#57b6ff" font-weight="normal" text-anchor="middle">Renderings of Strategic Dynamics · Illustrated uses of Neo4j — flag for human due diligence, never a fraud determination</text>
+<rect x="40" y="150" width="270" height="300" rx="14" fill="#12294d" stroke="#3d6db5" stroke-width="2"/>
+<text x="175" y="188" font-size="20" fill="#57b6ff" font-weight="bold" text-anchor="middle">DATA SOURCES</text>
+<text x="175" y="214" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">RFI §3.1</text>
+<text x="175" y="254" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">SAM.gov entity +</text>
+<text x="175" y="279" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">exclusion records</text>
+<text x="175" y="304" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="175" y="329" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">USAspending awards</text>
+<text x="175" y="354" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="175" y="379" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">State / public records</text>
+<text x="175" y="404" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="175" y="429" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">Commercial data</text>
+<text x="175" y="454" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">(licensed, provenance-</text>
+<text x="175" y="479" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">documented)</text>
+<line x1="310" y1="300" x2="340" y2="300" stroke="#57b6ff" stroke-width="3"/>
+<polygon points="350,300 336,293 336,307" fill="#57b6ff"/>
+<rect x="350" y="150" width="270" height="300" rx="14" fill="#12294d" stroke="#3d6db5" stroke-width="2"/>
+<text x="485" y="188" font-size="20" fill="#57b6ff" font-weight="bold" text-anchor="middle">INGESTION +</text>
+<text x="485" y="214" font-size="20" fill="#57b6ff" font-weight="bold" text-anchor="middle">PROVENANCE</text>
+<text x="485" y="254" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">source_id · locator</text>
+<text x="485" y="279" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">retrieval timestamp</text>
+<text x="485" y="304" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="485" y="329" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">content-hash dedup</text>
+<text x="485" y="354" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="485" y="379" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">dated snapshots</text>
+<text x="485" y="404" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">delta accounting</text>
+<text x="485" y="429" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="485" y="454" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">missing data ≠</text>
+<text x="485" y="479" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">adverse evidence</text>
+<line x1="620" y1="300" x2="650" y2="300" stroke="#57b6ff" stroke-width="3"/>
+<polygon points="660,300 646,293 646,307" fill="#57b6ff"/>
+<rect x="660" y="150" width="300" height="300" rx="14" fill="#17325c" stroke="#3ddc97" stroke-width="2"/>
+<text x="810" y="188" font-size="22" fill="#3ddc97" font-weight="bold" text-anchor="middle">NEO4J AURADB</text>
+<text x="810" y="214" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">configured platform · live</text>
+<text x="810" y="254" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">1,792 nodes · 7,743 rels</text>
+<text x="810" y="279" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="810" y="304" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">Layer 1 repository map</text>
+<text x="810" y="329" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">Layer 2 blog ontology (591)</text>
+<text x="810" y="354" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">Layer 3 knowledge graph</text>
+<text x="810" y="379" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="810" y="404" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">5 entry points</text>
+<text x="810" y="429" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">1,045 keywords · 16 keyphrases</text>
+<line x1="960" y1="300" x2="990" y2="300" stroke="#57b6ff" stroke-width="3"/>
+<polygon points="1000,300 986,293 986,307" fill="#57b6ff"/>
+<rect x="1000" y="150" width="270" height="300" rx="14" fill="#12294d" stroke="#3d6db5" stroke-width="2"/>
+<text x="1135" y="188" font-size="20" fill="#57b6ff" font-weight="bold" text-anchor="middle">RISK INDICATOR</text>
+<text x="1135" y="214" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">RFI §3.2</text>
+<text x="1135" y="254" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">flag + evidence path</text>
+<text x="1135" y="279" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">reason codes</text>
+<text x="1135" y="304" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="1135" y="329" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">confidence / evidence</text>
+<text x="1135" y="354" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">strength bands</text>
+<text x="1135" y="379" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="1135" y="404" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">insufficient-information</text>
+<text x="1135" y="429" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">status, explicit</text>
+<text x="1135" y="454" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="1135" y="479" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">last refresh · version</text>
+<line x1="1270" y1="300" x2="1300" y2="300" stroke="#57b6ff" stroke-width="3"/>
+<polygon points="1310,300 1296,293 1296,307" fill="#57b6ff"/>
+<rect x="1310" y="150" width="250" height="300" rx="14" fill="#17325c" stroke="#ffd166" stroke-width="2"/>
+<text x="1435" y="188" font-size="20" fill="#ffd166" font-weight="bold" text-anchor="middle">ANALYST</text>
+<text x="1435" y="214" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">human decision · §3.3</text>
+<text x="1435" y="254" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">due diligence queue</text>
+<text x="1435" y="279" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="1435" y="304" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">drill-down to source</text>
+<text x="1435" y="329" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">evidence</text>
+<text x="1435" y="354" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="1435" y="379" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">challenge / correction</text>
+<text x="1435" y="404" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">audit trail</text>
+<text x="1435" y="429" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle"></text>
+<text x="1435" y="454" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">no automatic</text>
+<text x="1435" y="479" font-size="17" fill="#eaf1fb" font-weight="normal" text-anchor="middle">contracting action</text>
+<rect x="40" y="490" width="1520" height="150" rx="14" fill="#12294d" stroke="#ff7a7a" stroke-width="2"/>
+<text x="800" y="526" font-size="20" fill="#ff7a7a" font-weight="bold" text-anchor="middle">THE DISCIPLINE — FAIL-CLOSED BY DESIGN  (RFI §3.4 governance)</text>
+<text x="230" y="566" font-size="18" fill="#eaf1fb" font-weight="bold" text-anchor="middle">PC-001 allowlist</text>
+<text x="230" y="594" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">CONTROLS / OWNS / FINANCES /</text>
+<text x="230" y="618" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">EXECUTES_C2 = 0 in live graph</text>
+<text x="610" y="566" font-size="18" fill="#eaf1fb" font-weight="bold" text-anchor="middle">Similarity ≠ corroboration</text>
+<text x="610" y="594" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">two independent records</text>
+<text x="610" y="618" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">868 single-source signals held back</text>
+<text x="990" y="566" font-size="18" fill="#eaf1fb" font-weight="bold" text-anchor="middle">Quarantine</text>
+<text x="990" y="594" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">unverified claims isolated,</text>
+<text x="990" y="618" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">emit no signals</text>
+<text x="1370" y="566" font-size="18" fill="#eaf1fb" font-weight="bold" text-anchor="middle">Provenance precedes promotion</text>
+<text x="1370" y="594" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">allegations never ground truth</text>
+<text x="1370" y="618" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">gates 16 PASS / 2 MANUAL</text>
+<rect x="40" y="680" width="1520" height="150" rx="14" fill="#12294d" stroke="#3d6db5" stroke-width="2"/>
+<text x="800" y="716" font-size="20" fill="#57b6ff" font-weight="bold" text-anchor="middle">ILLUSTRATED USES — FIVE-ACT DEMONSTRATION  (RFI §5 illustrative demo)</text>
+<text x="200" y="764" font-size="19" fill="#3ddc97" font-weight="bold" text-anchor="middle">1 · FLAG</text>
+<text x="200" y="794" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">entry-point star</text>
+<text x="500" y="764" font-size="19" fill="#3ddc97" font-weight="bold" text-anchor="middle">2 · EVIDENCE PATH</text>
+<text x="500" y="794" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">claim → posts → terms</text>
+<text x="800" y="764" font-size="19" fill="#3ddc97" font-weight="bold" text-anchor="middle">3 · CORROBORATION</text>
+<text x="800" y="794" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">≥3 sources surface</text>
+<text x="1100" y="764" font-size="19" fill="#3ddc97" font-weight="bold" text-anchor="middle">4 · REFUSALS</text>
+<text x="1100" y="794" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">prohibited = 0, live</text>
+<text x="1400" y="764" font-size="19" fill="#3ddc97" font-weight="bold" text-anchor="middle">5 · CURRENCY</text>
+<text x="1400" y="794" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">snapshots + delta</text>
+<text x="800" y="890" font-size="18" fill="#eaf1fb" font-weight="normal" text-anchor="middle">Pilot: bounded public data → retrospective validation → shadow mode → limited live with vendor challenge process</text>
+<text x="800" y="922" font-size="16" fill="#ffd166" font-weight="normal" text-anchor="middle">Limits, plainly: prototype on our own corpus · no vendor data yet · no federal past performance · no performance statistics</text>
+<text x="800" y="962" font-size="15" fill="#9db8dd" font-weight="normal" text-anchor="middle">Jesse A. Marshall, Founder · jessrsd2025@gmail.com · All figures SOURCE_REPORTED · GENERATED_ANALYSIS</text>
+</svg>
