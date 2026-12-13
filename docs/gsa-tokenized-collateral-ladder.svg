@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+<title id="title">MuseIntelligence — GSA Tokenized Collateral Ladder</title>
+<desc id="desc">Nine-stage evidence-to-tokenization architecture. Each stage requires independent evidence and review. No stage is verified or live by this diagram.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080b16"/><stop offset="1" stop-color="#171026"/></linearGradient>
+  <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+  <style>
+    .title{font:700 34px Inter,Arial,sans-serif;fill:#fff}
+    .sub{font:16px Inter,Arial,sans-serif;fill:#f5b68a;letter-spacing:2px}
+    .stage{fill:#111827;stroke:#f56b32;stroke-width:2}
+    .num{font:700 19px Inter,Arial,sans-serif;fill:#ff9a55}
+    .head{font:700 19px Inter,Arial,sans-serif;fill:#fff}
+    .body{font:14px Inter,Arial,sans-serif;fill:#cbd5e1}
+    .state{font:700 12px Inter,Arial,sans-serif;fill:#ffca9a;letter-spacing:1px}
+    .gate{fill:#201529;stroke:#d84a74;stroke-width:1.5}
+    .gatehead{font:700 15px Inter,Arial,sans-serif;fill:#ff9cba}
+    .gatebody{font:13px Inter,Arial,sans-serif;fill:#e7dbe2}
+    .foot{font:13px Inter,Arial,sans-serif;fill:#aab4c4}
+    .arrow{stroke:#ff8a42;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+</defs>
+<rect width="1600" height="1120" fill="url(#bg)"/>
+<circle cx="1400" cy="100" r="240" fill="#ff5a1f" opacity=".08" filter="url(#soft)"/>
+<text x="70" y="70" class="sub">RENDERINGS OF STRATEGIC DYNAMICS • MUSEINTELLIGENCE</text>
+<text x="70" y="125" class="title">GSA TOKENIZED COLLATERAL LADDER</text>
+<text x="70" y="158" class="body">Evidence → rights → receivable → eligibility → custody → token → settlement → monitoring</text>
+<text x="70" y="195" class="state">PROPOSED ARCHITECTURE • NOT A LIVE COLLATERAL PIPELINE • ALL STAGES UNVERIFIED</text>
+<!-- top row -->
+<g transform="translate(70 245)">
+ <rect class="stage" width="450" height="170" rx="16"/><text x="24" y="38" class="num">01 / SOURCE</text><text x="24" y="76" class="head">Official procurement records</text><text x="24" y="108" class="body">Solicitations • awards • modifications</text><text x="24" y="132" class="body">Source ID • locator • retrieval time • hash</text><text x="24" y="155" class="state">NOT VERIFIED</text>
+</g>
+<g transform="translate(575 245)">
+ <rect class="stage" width="450" height="170" rx="16"/><text x="24" y="38" class="num">02 / IDENTITY</text><text x="24" y="76" class="head">Contractor and award reconciliation</text><text x="24" y="108" class="body">UEI • PIID • agency • vehicle • lineage</text><text x="24" y="132" class="body">Resolve conflicts against authoritative sources</text><text x="24" y="155" class="state">NOT VERIFIED</text>
+</g>
+<g transform="translate(1080 245)">
+ <rect class="stage" width="450" height="170" rx="16"/><text x="24" y="38" class="num">03 / RIGHTS</text><text x="24" y="76" class="head">Contractual rights and restrictions</text><text x="24" y="108" class="body">Assignment • consent • set-off • termination</text><text x="24" y="132" class="body">Controlling text + qualified legal review</text><text x="24" y="155" class="state">LEGAL REVIEW REQUIRED</text>
+</g>
+<path class="arrow" d="M520 330 H565 M555 320 L565 330 L555 340"/><path class="arrow" d="M1025 330 H1070 M1060 320 L1070 330 L1060 340"/>
+<!-- second row -->
+<g transform="translate(70 465)">
+ <rect class="stage" width="450" height="170" rx="16"/><text x="24" y="38" class="num">04 / RECEIVABLE</text><text x="24" y="76" class="head">Earned payment entitlement</text><text x="24" y="108" class="body">Performance • acceptance • invoice • disputes</text><text x="24" y="132" class="body">Forecast contract value is not a receivable</text><text x="24" y="155" class="state">NOT VERIFIED</text>
+</g>
+<g transform="translate(575 465)">
+ <rect class="stage" width="450" height="170" rx="16"/><text x="24" y="38" class="num">05 / ELIGIBILITY</text><text x="24" y="76" class="head">Collateral underwriting and valuation</text><text x="24" y="108" class="body">Independent value • haircuts • concentration</text><text x="24" y="132" class="body">Document eligibility and exclusions</text><text x="24" y="155" class="state">UNDERWRITING REQUIRED</text>
+</g>
+<g transform="translate(1080 465)">
+ <rect class="stage" width="450" height="170" rx="16"/><text x="24" y="38" class="num">06 / CONTROL</text><text x="24" y="76" class="head">Custody, perfection and legal control</text><text x="24" y="108" class="body">Enforceability • priority • custody • servicing</text><text x="24" y="132" class="body">Executed instruments + independent review</text><text x="24" y="155" class="state">LEGAL / CUSTODY REVIEW</text>
+</g>
+<path class="arrow" d="M1290 415 V455 M1280 445 L1290 455 L1300 445"/><path class="arrow" d="M575 550 H530 M540 540 L530 550 L540 560"/><path class="arrow" d="M520 550 H565 M555 540 L565 550 L555 560"/>
+<!-- third row -->
+<g transform="translate(70 685)">
+ <rect class="stage" width="450" height="170" rx="16"/><text x="24" y="38" class="num">07 / TOKEN</text><text x="24" y="76" class="head">Legal token representation and issuance</text><text x="24" y="108" class="body">Issuer • holder rights • restrictions • redemption</text><text x="24" y="132" class="body">Token does not create the underlying legal right</text><text x="24" y="155" class="state">NOT ISSUED</text>
+</g>
+<g transform="translate(575 685)">
+ <rect class="stage" width="450" height="170" rx="16"/><text x="24" y="38" class="num">08 / SETTLEMENT</text><text x="24" y="76" class="head">Transfer and reconciliation</text><text x="24" y="108" class="body">Authorized counterparties • cash/token delivery</text><text x="24" y="132" class="body">Reconcile legal register and servicing records</text><text x="24" y="155" class="state">NOT LIVE</text>
+</g>
+<g transform="translate(1080 685)">
+ <rect class="stage" width="450" height="170" rx="16"/><text x="24" y="38" class="num">09 / MONITOR</text><text x="24" y="76" class="head">Servicing, monitoring and redemption</text><text x="24" y="108" class="body">Amendments • payments • disputes • defaults</text><text x="24" y="132" class="body">Exceptions • lifecycle • tested redemption</text><text x="24" y="155" class="state">NOT LIVE</text>
+</g>
+<path class="arrow" d="M520 770 H565 M555 760 L565 770 L555 780"/><path class="arrow" d="M1025 770 H1070 M1060 760 L1070 770 L1060 780"/>
+<!-- governance band -->
+<g transform="translate(70 890)">
+ <rect class="gate" width="1460" height="145" rx="16"/>
+ <text x="28" y="36" class="gatehead">GOVERNANCE CONTROL PLANE — APPLIES TO EVERY STAGE</text>
+ <text x="28" y="68" class="gatebody">LIBERTAS: provenance integrity  •  VERITAS: claim/source reconciliation  •  AEQUITAS: policy and authorization enforcement</text>
+ <text x="28" y="96" class="gatebody">PC-001: prohibited predicates fail closed  •  Gate E3: human authorization before every graph mutation  •  MCP gateway: scoped access only</text>
+ <text x="28" y="122" class="gatebody">Embeddings and model outputs are retrieval/analysis aids only — never evidence, corroboration, legal title, or write authorization.</text>
+</g>
+<text x="70" y="1080" class="foot">#FinalConvergence • #JustAskGemini + #JustAskChatGPT • Diagram describes a proposed workflow; no GSA endorsement or production status is implied.</text>
+</svg>
