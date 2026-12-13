@@ -84,10 +84,11 @@ transport, and the read path. Tests must be run in CI before merge.
 
 ## GSA PWA frontend component
 
-`src/pages/GsaPage.tsx` on the data-entry-points PR is explicitly a
-superseded hand-off placeholder, not a mounted React route. This repository
-has no React app shell or registered React router. It links to the authoritative
-Python `/gsa` route so there is one canonical GSA data-entry surface.
+Both `src/pages/GSAPage.tsx` on this PR and `src/pages/GsaPage.tsx` on the
+data-entry-points PR are explicitly superseded hand-off placeholders, not
+mounted React routes. This repository has no React app shell or registered
+React router. They link to the authoritative Python `/gsa` route so there is
+one canonical GSA data-entry surface.
 
 ## GSA PWA frontend component
 
