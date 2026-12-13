@@ -28,6 +28,7 @@ from . import render as render_mod
 from .provenance import SourceRegistry, SourceRecord
 from .quarantine import QuarantineStore
 from .gsa_intake import GSAIntakeError, build_gsa_proposal
+from .gsa_gate import GSAWorkflow, GSAWorkflowError, REVIEW_PHRASE
 
 CSS = """
 body{font-family:system-ui,sans-serif;margin:0 auto;max-width:900px;
@@ -179,6 +180,7 @@ class AppContext:
         self.config = model_mod.load_config(config_path)
         self.backend = model_mod.ModelBackend(self.config)
         self.last_gate_run: gates_mod.GateRun | None = None
+        self.gsa_workflow = GSAWorkflow()
 
     def renderings(self) -> list[Path]:
         folder = self.data_dir / "renderings"
@@ -327,40 +329,73 @@ class MuseRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):  # noqa: N802 — BaseHTTPRequestHandler naming
         parsed = urllib.parse.urlparse(self.path)
-        if parsed.path.rstrip("/") == "/gsa/propose":
+        route = parsed.path.rstrip("/")
+        if route in {"/gsa/propose", "/gsa/approve", "/gsa/write", "/gsa/read"}:
             try:
                 length = int(self.headers.get("Content-Length", "0"))
             except ValueError:
-                self._send(_page(self.ctx, "GSA intake",
-                                 "<p class='fail'>Invalid Content-Length.</p>"),
-                           status=400)
+                self._send(_page(self.ctx, "GSA", "<p class='fail'>Invalid Content-Length.</p>"), status=400)
                 return
             if length <= 0 or length > _MAX_POST_BODY:
-                self._send(_page(self.ctx, "GSA intake",
-                                 "<p class='fail'>Request body is empty or too large.</p>"),
+                self._send(_page(self.ctx, "GSA", "<p class='fail'>Request body is empty or too large.</p>"),
                            status=413 if length > _MAX_POST_BODY else 400)
                 return
-            fields = urllib.parse.parse_qs(
-                self.rfile.read(length).decode("utf-8", errors="replace"),
-                keep_blank_values=True)
-            payload = {key: values[0] for key, values in fields.items()}
+            raw = self.rfile.read(length).decode("utf-8", errors="replace")
             try:
-                proposal = build_gsa_proposal(payload)
-                pretty = _esc(json.dumps(proposal, indent=2, sort_keys=True))
-                body = (
-                    "<p class='pass'>Intake validated — ephemeral proposal preview created.</p>"
-                    "<p><strong>No graph write, file persistence, receipt, or GSA determination occurred.</strong></p>"
-                    f"<pre>{pretty}</pre><p><a href='/gsa'>Back to GSA intake</a></p>"
-                )
-                self._send(_page(self.ctx, "GSA proposal preview", body))
-            except GSAIntakeError as exc:
-                body = (
-                    f"<p class='fail'>{_esc(exc)}</p>"
-                    "<p>The submission was not persisted or sent to Neo4j.</p>"
-                    "<p><a href='/gsa'>Return to intake</a></p>"
-                )
-                self._send(_page(self.ctx, "GSA intake rejected", body), status=400)
-            return
+                fields = urllib.parse.parse_qs(raw, keep_blank_values=True)
+                one = {key: values[-1] for key, values in fields.items()}
+                if route == "/gsa/read":
+                    result = self.ctx.gsa_workflow.read({
+                        "label": one.get("label", "Post"),
+                        "limit": int(one.get("limit", "25")),
+                    })
+                    body = "<p class='pass'>Read request completed (read-only; no E3 required).</p><pre>" + _esc(json.dumps(result, indent=2, sort_keys=True)) + "</pre>"
+                    self._send(_page(self.ctx, "GSA read result", body))
+                    return
+                if route == "/gsa/propose":
+                    one["domain_tags"] = [v.strip() for v in one.get("domain_tags", "").split(",") if v.strip()]
+                    one["target_entities"] = [v.strip() for v in one.get("target_entities", "").split(",") if v.strip()]
+                    proposal = self.ctx.gsa_workflow.propose(one)
+                    payload_json = _esc(json.dumps(proposal["payload"], sort_keys=True, separators=(",", ":"), ensure_ascii=False))
+                    digest = _esc(proposal["payload_hash"])
+                    body = (
+                        "<p class='pass'>Proposal validated. Review the exact canonical payload below.</p>"
+                        "<p><strong>Read:</strong> available at this data-entry point. <strong>Write:</strong> blocked until Gate E3 approval.</p>"
+                        f"<p>SHA-256: <code>{digest}</code></p><pre>{_esc(json.dumps(proposal['payload'], indent=2, sort_keys=True, ensure_ascii=False))}</pre>"
+                        "<form method='post' action='/gsa/approve'>"
+                        f"<input type='hidden' name='payload_json' value='{payload_json}'>"
+                        f"<input type='hidden' name='payload_hash' value='{digest}'>"
+                        f"<label>Type <code>{REVIEW_PHRASE}</code> after reviewing the complete payload<br>"
+                        "<input name='approval_phrase' required size='40'></label><br><br>"
+                        "<button type='submit'>Approve this exact payload (Gate E3)</button></form>"
+                    )
+                    self._send(_page(self.ctx, "GSA exact-payload review", body))
+                    return
+                payload = json.loads(one.get("payload_json", "{}"))
+                digest = one.get("payload_hash", "")
+                if route == "/gsa/approve":
+                    result = self.ctx.gsa_workflow.approve(payload, digest, one.get("approval_phrase", ""))
+                    payload_json = _esc(json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False))
+                    body = (
+                        "<p class='pass'>Gate E3 approval recorded for the exact payload hash.</p>"
+                        f"<p>SHA-256: <code>{_esc(digest)}</code></p>"
+                        "<p>Approval is server-side, short-lived, and invalidated by any payload change.</p>"
+                        "<form method='post' action='/gsa/write'>"
+                        f"<input type='hidden' name='payload_json' value='{payload_json}'>"
+                        f"<input type='hidden' name='payload_hash' value='{_esc(digest)}'>"
+                        "<button type='submit'>Execute approved GSA data-entry write</button></form>"
+                    )
+                    self._send(_page(self.ctx, "GSA Gate E3 approved", body))
+                    return
+                result = self.ctx.gsa_workflow.write(payload, digest)
+                self._send(_page(self.ctx, "GSA write result",
+                    "<p class='pass'>Gateway accepted the Gate E3-approved exact payload.</p><pre>" +
+                    _esc(json.dumps(result, indent=2, sort_keys=True)) + "</pre>"))
+                return
+            except (GSAWorkflowError, GSAIntakeError, ValueError, json.JSONDecodeError) as exc:
+                self._send(_page(self.ctx, "GSA request refused",
+                    f"<p class='fail'>{_esc(exc)}</p><p>No write was authorized by this request.</p>"), status=400)
+                return
         if parsed.path.rstrip("/") == "/market/validate":
             try:
                 length = int(self.headers.get("Content-Length", "0"))
@@ -533,46 +568,52 @@ the scan.</p>
 
 
     def _gsa(self) -> str:
-        """Render a provenance-first GSA intake form; submit only previews."""
+        """Authoritative Python GSA data-entry surface; Gate E3 is server-side."""
         return """
-<p><strong>GSA / KGDEO source intake.</strong> Enter a source-backed
-observation for review. This page does not connect to GSA systems, verify
-a procurement record, or write to Neo4j.</p>
+<p><strong>GSA / KGDEO data entry.</strong> This Python /gsa route is the
+authoritative surface. GSA reads are available through the configured gateway.
+Writes require a complete seven-field provenance envelope and manual Gate E3
+approval of the exact SHA-256 payload shown for review.</p>
 <div class="card">
-<p><strong>Governance boundary:</strong> every submission remains
-SOURCE_REPORTED and PENDING_HUMAN_REVIEW. The form creates an ephemeral
-proposal preview only. No record is saved, no graph mutation is authorized,
-and Gate E3 approval has not been requested.</p>
+<p><strong>PC-001:</strong> CONTROLS, OWNS, FINANCES, EXECUTES_C2 and causal
+predicates are rejected and quarantined, never downgraded. No background,
+automatic, or silent writes. Missing E3 configuration, approval, provenance,
+or gateway configuration fails closed.</p>
+<p><strong>Runtime configuration:</strong> GSA_GATEWAY_URL,
+GSA_GATEWAY_TOKEN, MCP_GATEWAY_SECRET, and GSA_E3_APPROVER.
+No endpoint or secret is embedded in the application.</p>
 </div>
-<form method="post" action="/gsa/propose">
-<label>Record type<br><input name="record_type" value="GSA_SOURCE_OBSERVATION" maxlength="80"></label><br><br>
-<label>Source ID *<br><input name="source_id" required maxlength="200" size="48"></label><br><br>
-<label>Stable source locator (URL or repository locator) *<br><input name="source_locator" required maxlength="2000" size="72"></label><br><br>
-<label>Retrieved at (ISO-8601 with timezone) *<br><input name="retrieved_at" required placeholder="2026-12-13T09:00:00Z" size="32"></label><br><br>
-<label>Agency (optional)<br><input name="agency" maxlength="300" size="48"></label><br><br>
-<label>Contract vehicle (optional)<br><input name="contract_vehicle" maxlength="300" size="48"></label><br><br>
-<label>UEI (optional)<br><input name="uei" maxlength="100" size="32"></label><br><br>
-<label>PIID / contract identifier (optional)<br><input name="piid" maxlength="200" size="32"></label><br><br>
-<label>Solicitation number (optional)<br><input name="solicitation_number" maxlength="200" size="32"></label><br><br>
-<label>Award number (optional)<br><input name="award_number" maxlength="200" size="32"></label><br><br>
-<label>Source record date (optional)<br><input name="record_date" maxlength="80" placeholder="YYYY-MM-DD" size="20"></label><br><br>
-<label>Subject / entity ID *<br><input name="subject" required maxlength="500" size="48"></label><br><br>
-<label>Candidate predicate *<br><input name="predicate_candidate" required maxlength="100" placeholder="REFERENCES" size="32"></label><br>
-<small>Candidate only. PC-001 prohibited predicates and known causal predicates are rejected fail-closed. No automatic downgrade is performed.</small><br><br>
-<label>Object / target entity ID *<br><input name="object" required maxlength="500" size="48"></label><br><br>
-<label>Source-reported statement *<br><textarea name="claim_text" required rows="5" cols="80" maxlength="10000"></textarea></label><br><br>
-<label>Analyst notes (optional)<br><textarea name="notes" rows="3" cols="80" maxlength="5000"></textarea></label><br><br>
-<button type="submit">Validate and preview proposal</button>
+<h2>Read existing GSA graph data (read-only)</h2>
+<form method="post" action="/gsa/read">
+<label>Allowlisted label <input name="label" value="Post" maxlength="80"></label>
+<label>Limit <input name="limit" type="number" min="1" max="100" value="25"></label>
+<button type="submit">Read through configured gateway</button>
 </form>
-<p><strong>Required provenance:</strong> source_id, stable source_locator,
-and timezone-aware retrieved_at. Missing provenance blocks intake.</p>
-<p><strong>Not a GSA endorsement:</strong> submission or entry here does
-not establish GSA approval, selection, award, certification, or agency
-adoption. Risk indications are prompts for human due diligence, never
-fraud determinations.</p>
-<p><a href="https://github.com/jessrsd2025-svg/museintelligence-app/blob/a4e5300c05e57255c6d83cc0b9109f65b486cb73/docs/gsa-neo4j-jessrsd-svg.svg">View the GSA knowledge-graph architecture SVG on GitHub</a></p>
+<h2>Submit source-backed data entry</h2>
+<form method="post" action="/gsa/propose">
+<label>Source ID *<br><input name="source_id" required maxlength="200" size="48"></label><br><br>
+<label>Stable source locator *<br><input name="source_locator" required maxlength="2000" size="72"></label><br><br>
+<label>Retrieved at (ISO-8601 with timezone) *<br><input name="retrieved_at" required placeholder="2026-12-13T09:00:00Z" size="32"></label><br><br>
+<label>Originator *<br><input name="originator" required maxlength="300" size="48"></label><br><br>
+<label>Domain tags * (comma-separated)<br><input name="domain_tags" required maxlength="1000" size="60"></label><br><br>
+<label>Target entities * (comma-separated)<br><input name="target_entities" required maxlength="1000" size="60"></label><br><br>
+<label>Evidence excerpt *<br><textarea name="evidence_excerpt" required rows="4" cols="80" maxlength="10000"></textarea></label><br><br>
+<label>Confidence (0–1) *<br><input name="confidence" type="number" min="0" max="1" step="0.01" required value="0.5"></label><br><br>
+<label>Classification *<br><input name="classification" required maxlength="100" placeholder="SOURCE_REPORTED" value="SOURCE_REPORTED"></label><br><br>
+<label>Subject / entity ID *<br><input name="subject" required maxlength="500" size="48"></label><br><br>
+<label>Candidate predicate *<br><input name="predicate_candidate" required maxlength="100" placeholder="REFERENCES" size="32"></label><br><br>
+<label>Object / target entity ID *<br><input name="object" required maxlength="500" size="48"></label><br><br>
+<label>Source-reported statement *<br><textarea name="claim_text" required rows="4" cols="80" maxlength="10000"></textarea></label><br><br>
+<button type="submit">Validate and present exact payload for Gate E3 review</button>
+</form>
+<p><strong>Approval boundary:</strong> the server hashes the complete normalized payload.
+The reviewer must inspect that payload and type the explicit approval phrase.
+Any change invalidates the hash-bound approval. Only the approved exact payload
+can be sent to the configured gateway write endpoint.</p>
+<p>Missing gateway configuration returns a clear not-configured error. This
+does not enable local persistence or direct Neo4j access.</p>
 """
-
+ 
     def _market(self) -> str:
         envelope = market_mod.example_envelope()
         ok, errors, note = market_mod.validate_envelope(envelope)
