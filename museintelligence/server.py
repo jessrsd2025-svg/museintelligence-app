@@ -570,7 +570,7 @@ and timezone-aware retrieved_at. Missing provenance blocks intake.</p>
 not establish GSA approval, selection, award, certification, or agency
 adoption. Risk indications are prompts for human due diligence, never
 fraud determinations.</p>
-<p><a href="https://github.com/jessrsd2025-svg/museintelligence-app/blob/main/docs/gsa-neo4j-jessrsd-svg.svg">View the GSA knowledge-graph architecture SVG on GitHub</a></p>
+<p><a href="https://github.com/jessrsd2025-svg/museintelligence-app/blob/a4e5300c05e57255c6d83cc0b9109f65b486cb73/docs/gsa-neo4j-jessrsd-svg.svg">View the GSA knowledge-graph architecture SVG on GitHub</a></p>
 """
 
     def _market(self) -> str:
