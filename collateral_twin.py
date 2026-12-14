@@ -3,7 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from enum import Enum
-from typing import Any
+import math
+from typing import Any, Callable
 
 from gates.gate_b2 import GateB2Validator, sha256_canonical
 from gates.gate_e3 import (
@@ -53,6 +54,27 @@ class ChainlinkCollateralAttestation:
     eligibility_verified: bool
     answered_at: datetime
     proof_hash: str
+
+
+@dataclass(frozen=True)
+class GSAReleaseAttestation:
+    twin_id: str
+    gsa_contract_id: str
+    receipt_hash: str
+    released_at: datetime
+    signer_key_id: str
+    signature: str
+
+    def canonical_message(self) -> str:
+        return sha256_canonical(
+            {
+                "twin_id": self.twin_id,
+                "gsa_contract_id": self.gsa_contract_id,
+                "receipt_hash": self.receipt_hash,
+                "released_at": self.released_at.astimezone(timezone.utc).isoformat(),
+                "signer_key_id": self.signer_key_id,
+            }
+        )
 
 
 @dataclass(frozen=True)
@@ -107,11 +129,15 @@ class OneTwinCollateralEngine:
         gate_b2: GateB2Validator,
         gate_e3: GateE3Controller,
         kill_switch: KillSwitchController,
+        release_signature_verifier: Callable[[str, str, str], bool] | None = None,
     ) -> None:
         self.pilot_scope = PILOT_SCOPE
         self._gate_b2 = gate_b2
         self._gate_e3 = gate_e3
         self._kill_switch = kill_switch
+        # Production must inject a verifier backed by the trusted GSA/DTC
+        # signer registry. No verifier means releases fail closed.
+        self._release_signature_verifier = release_signature_verifier
         self._twins: dict[str, DTCCPositionTwin] = {}
         self._active_lot_keys: set[tuple[str, str, str]] = set()
         self._dtc_custody_locks: dict[tuple[str, str, str], str] = {}
@@ -140,19 +166,40 @@ class OneTwinCollateralEngine:
         attestation: ChainlinkCollateralAttestation,
         stress_regime: bool = False,
     ) -> tuple[float, float]:
+        if attestation.answered_at.tzinfo is None or attestation.answered_at.utcoffset() is None:
+            raise StaleAttestationError("Chainlink attestation timestamp must be timezone-aware")
         now = datetime.now(timezone.utc)
-        age = (now - attestation.answered_at).total_seconds()
+        age = (now - attestation.answered_at.astimezone(timezone.utc)).total_seconds()
+        if age < 0:
+            raise StaleAttestationError("Chainlink attestation timestamp is in the future")
         if age > self.MAX_ORACLE_AGE_SEC:
             raise StaleAttestationError(f"Chainlink attestation stale: {age:.1f}s > {self.MAX_ORACLE_AGE_SEC}s")
-        if not attestation.eligibility_verified:
-            raise StaleAttestationError("Chainlink eligibility check failed")
+        if not attestation.round_id or not attestation.proof_hash:
+            raise StaleAttestationError("Chainlink attestation round_id and proof_hash are required")
+        numeric_values = (
+            twin.quantity,
+            twin.remaining_maturity_years,
+            attestation.clean_price_per_unit,
+            attestation.accrued_interest_per_unit,
+            attestation.por_verified_qty,
+        )
+        if not all(math.isfinite(value) for value in numeric_values):
+            raise StaleAttestationError("Non-finite quantity, maturity, price, interest, or PoR quantity")
+        if twin.quantity <= 0 or twin.remaining_maturity_years < 0 or attestation.clean_price_per_unit <= 0:
+            raise StaleAttestationError("Quantity and clean price must be positive; maturity cannot be negative")
         if attestation.por_verified_qty < twin.quantity:
             raise StaleAttestationError(
                 f"Chainlink PoR shortfall: verified {attestation.por_verified_qty} < lot {twin.quantity}"
             )
+        if type(attestation.active_lien_count) is not int or attestation.active_lien_count < 0:
+            raise StaleAttestationError("Chainlink active_lien_count must be a non-negative integer")
+        if attestation.eligibility_verified is not True:
+            raise StaleAttestationError("Chainlink eligibility check must be explicitly true")
         haircut = tenor_haircut_rate(twin.remaining_maturity_years, stress_regime=stress_regime)
         dirty_price = attestation.clean_price_per_unit + attestation.accrued_interest_per_unit
         haircutted_val = dirty_price * twin.quantity * (1.0 - haircut)
+        if not math.isfinite(haircutted_val) or haircutted_val <= 0:
+            raise StaleAttestationError("Calculated collateral value is not finite and positive")
         return round(haircutted_val, 2), haircut
 
     def stage_gsa_pledge(
@@ -165,6 +212,12 @@ class OneTwinCollateralEngine:
         ttl_seconds: int = 300,
     ) -> dict[str, Any]:
         self._kill_switch.assert_armed("dtcc_collateral_rail")
+        if not math.isfinite(required_coverage_usd) or required_coverage_usd <= 0:
+            raise CollateralCoverageError("Required coverage must be finite and greater than zero")
+        if ttl_seconds <= 0:
+            raise ValueError("Proposal TTL must be a positive number of seconds")
+        if not proposal_id or not gsa_contract_id:
+            raise ValueError("proposal_id and gsa_contract_id are required")
         twin = self.get_twin(twin_id)
         self._assert_lot_unencumbered(twin, attestation)
         haircutted_val, haircut = self.compute_haircutted_value(twin, attestation)
@@ -203,11 +256,35 @@ class OneTwinCollateralEngine:
         token: E3ApprovalToken,
     ) -> tuple[DTCCPositionTwin, ExecutionReceipt]:
         """Initial GSA pledge ALWAYS requires E3-LIVE principal approval."""
+        if not math.isfinite(required_coverage_usd) or required_coverage_usd <= 0:
+            raise CollateralCoverageError("Required coverage must be finite and greater than zero")
+        if not proposal_id or not proposal_hash or not gsa_contract_id:
+            raise ValueError("proposal_id, proposal_hash, and gsa_contract_id are required")
         twin = self.get_twin(twin_id)
         self._assert_lot_unencumbered(twin, attestation)
-        haircutted_val, _ = self.compute_haircutted_value(twin, attestation)
+        haircutted_val, haircut = self.compute_haircutted_value(twin, attestation)
         if haircutted_val / required_coverage_usd < self.INITIAL_COVERAGE_FLOOR:
             raise CollateralCoverageError("Haircutted coverage dropped below 103% floor prior to execution")
+
+        # Reconstruct the exact staged payload immediately before consuming
+        # Gate E3 approval. This binds the approval to the contract, lot,
+        # coverage floor, valuation, haircut and oracle round actually used.
+        execution_hash = sha256_canonical(
+            {
+                "action": "INITIAL_GSA_PLEDGE",
+                "twin_id": twin.twin_id,
+                "cusip": twin.cusip,
+                "lot_key": twin.lot_key,
+                "gsa_contract_id": gsa_contract_id,
+                "required_coverage_usd": round(required_coverage_usd, 2),
+                "haircutted_value_usd": haircutted_val,
+                "haircut_rate": haircut,
+                "lien_priority": 1,
+                "round_id": attestation.round_id,
+            }
+        )
+        if execution_hash != proposal_hash:
+            raise ValueError("Execution payload does not match the staged Gate E3 proposal hash")
 
         receipt = self._gate_e3.authorize_live(
             proposal_id=proposal_id,
@@ -274,7 +351,15 @@ class OneTwinCollateralEngine:
         token: E3ApprovalToken | None = None,
         mandate_id: str | None = None,
     ) -> tuple[DTCCPositionTwin, DTCCPositionTwin, ExecutionReceipt]:
-        """Atomic Delivery-versus-Release: locks incoming replacement lot BEFORE releasing outgoing lot."""
+        """In-memory Delivery-versus-Release simulation.
+
+        The replacement is staged in local process memory before the old
+        twin is released. This is NOT an atomic DTC, Neo4j, or smart-contract
+        transaction; production requires a transactional adapter and
+        reconciliation protocol across those systems."""
+        if auth_track not in (AuthTrack.E3_LIVE, AuthTrack.E3_MANDATE):
+            raise ValueError("auth_track must be E3_LIVE or E3_MANDATE")
+
         self._kill_switch.assert_armed("dtcc_collateral_rail")
         old_twin = self.get_twin(old_twin_id)
         new_twin = self.get_twin(new_twin_id)
@@ -343,12 +428,35 @@ class OneTwinCollateralEngine:
         self._dtc_custody_locks.pop(old_twin.lot_key, None)
         return locked_new, released_old, receipt
 
-    def release_on_performance(self, twin_id: str, gsa_release_receipt_hash: str) -> DTCCPositionTwin:
-        if not gsa_release_receipt_hash or len(gsa_release_receipt_hash) < 16:
-            raise ValueError("Verified GSA Contracting Officer release receipt hash required")
+    def release_on_performance(
+        self,
+        twin_id: str,
+        attestation: GSAReleaseAttestation,
+    ) -> DTCCPositionTwin:
+        """Release only after a trusted external signer verifier authenticates the receipt."""
+        if self._release_signature_verifier is None:
+            raise RuntimeError("No trusted GSA/DTC release-signature verifier configured; release blocked")
         twin = self.get_twin(twin_id)
-        if twin.encumbrance_state != EncumbranceState.LOCKED_GSA_LIEN_1:
+        if twin.encumbrance_state != EncumbranceState.LOCKED_GSA_LIEN_1 or not twin.gsa_contract_id:
             raise ValueError(f"Twin {twin_id} is not locked on a GSA contract")
+        if attestation.twin_id != twin_id or attestation.gsa_contract_id != twin.gsa_contract_id:
+            raise ValueError("GSA release attestation does not match the locked twin and contract")
+        if len(attestation.receipt_hash) != 64 or not all(
+            char in "0123456789abcdefABCDEF" for char in attestation.receipt_hash
+        ):
+            raise ValueError("GSA release receipt must be a 64-character SHA-256 hex digest")
+        if not attestation.signer_key_id or not attestation.signature:
+            raise ValueError("GSA release signer key ID and signature are required")
+        if attestation.released_at.tzinfo is None or attestation.released_at.utcoffset() is None:
+            raise ValueError("GSA release timestamp must be timezone-aware")
+        if attestation.released_at.astimezone(timezone.utc) > datetime.now(timezone.utc):
+            raise ValueError("GSA release timestamp cannot be in the future")
+        if not self._release_signature_verifier(
+            attestation.signer_key_id,
+            attestation.canonical_message(),
+            attestation.signature,
+        ):
+            raise PermissionError("GSA release signature verification failed; release blocked")
         released = replace(
             twin,
             encumbrance_state=EncumbranceState.RELEASED,
@@ -361,7 +469,9 @@ class OneTwinCollateralEngine:
             {
                 "event": "RELEASE_ON_PERFORMANCE",
                 "twin_id": twin_id,
-                "gsa_release_receipt_hash": gsa_release_receipt_hash,
+                "gsa_contract_id": attestation.gsa_contract_id,
+                "gsa_release_receipt_hash": attestation.receipt_hash,
+                "signer_key_id": attestation.signer_key_id,
             }
         )
         return released
@@ -381,6 +491,8 @@ class OneTwinCollateralEngine:
         Lane B Working Capital Bridge: Strictly allows ONLY UNENCUMBERED lots.
         Enforces all four double-pledge prevention locks before Aave borrow authorization.
         """
+        if auth_track not in (AuthTrack.E3_LIVE, AuthTrack.E3_MANDATE):
+            raise ValueError("auth_track must be E3_LIVE or E3_MANDATE")
         self._kill_switch.assert_armed("aave")
         twin = self.get_twin(twin_id)
         # Four-layer double-pledge enforcement

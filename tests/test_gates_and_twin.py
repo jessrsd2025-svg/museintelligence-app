@@ -8,6 +8,7 @@ from collateral_twin import (
     CollateralCoverageError,
     DoublePledgeError,
     DTCCPositionTwin,
+    GSAReleaseAttestation,
     EncumbranceState,
     OneTwinCollateralEngine,
     StaleAttestationError,
@@ -247,11 +248,46 @@ class TestGatesAndTwin(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "CROWD_SENTIMENT"):
             risk.validate(buidl_prop, [pm_sig])
 
+    def test_unknown_auth_track_is_rejected_before_collateral_action(self) -> None:
+        engine = OneTwinCollateralEngine(
+            GateB2Validator(),
+            GateE3Controller(secret_key=SECRET),
+            KillSwitchController(),
+        )
+        with self.assertRaisesRegex(ValueError, "auth_track must be"):
+            engine.authorize_aave_working_capital_borrow(
+                twin_id="not-loaded",
+                borrow_usdc=100.0,
+                projected_health_factor=2.0,
+                attestation=_fresh_attestation(),
+                auth_track="UNRECOGNIZED",  # type: ignore[arg-type]
+            )
+        with self.assertRaisesRegex(ValueError, "auth_track must be"):
+            engine.substitute_twin_atomic_dvr(
+                old_twin_id="old",
+                new_twin_id="new",
+                required_coverage_usd=100.0,
+                new_attestation=_fresh_attestation(),
+                auth_track="UNRECOGNIZED",  # type: ignore[arg-type]
+            )
+
+    def test_release_fails_closed_without_trusted_external_verifier(self) -> None:
+        engine = OneTwinCollateralEngine(
+            GateB2Validator(),
+            GateE3Controller(secret_key=SECRET),
+            KillSwitchController(),
+        )
+        with self.assertRaisesRegex(RuntimeError, "No trusted GSA/DTC"):
+            engine.release_on_performance("not-needed-before-verifier-check", None)  # type: ignore[arg-type]
+
     def test_one_twin_pledge_double_pledge_prevention_dvr_and_release(self) -> None:
         b2 = GateB2Validator()
         e3 = GateE3Controller(secret_key=SECRET)
         ks = KillSwitchController()
-        engine = OneTwinCollateralEngine(b2, e3, ks)
+        engine = OneTwinCollateralEngine(
+            b2, e3, ks,
+            release_signature_verifier=lambda key_id, message, signature: signature == "test-signature",
+        )
 
         twin_a = DTCCPositionTwin(
             twin_id="twin-tbill-a",
@@ -285,6 +321,19 @@ class TestGatesAndTwin(unittest.TestCase):
         att_a = _fresh_attestation(qty=1000.0, active_liens=0)
         staged = engine.stage_gsa_pledge("pledge-1", "twin-tbill-a", "47QTCA26D0001", 90_000.0, att_a)
         token = _sign_live_token(staged["proposal_hash"], nonce="pledge-n1")
+
+        # A valid approval for the staged payload must not authorize a
+        # changed contract ID at execution time.
+        with self.assertRaisesRegex(ValueError, "does not match the staged"):
+            engine.execute_gsa_pledge(
+                "pledge-1", staged["proposal_hash"], "twin-tbill-a",
+                "47QTCA26D9999", 90_000.0, att_a, token
+            )
+        self.assertEqual(
+            engine.get_twin("twin-tbill-a").encumbrance_state,
+            EncumbranceState.UNENCUMBERED,
+        )
+
         locked, _ = engine.execute_gsa_pledge(
             "pledge-1", staged["proposal_hash"], "twin-tbill-a", "47QTCA26D0001", 90_000.0, att_a, token
         )
@@ -349,7 +398,30 @@ class TestGatesAndTwin(unittest.TestCase):
         self.assertEqual(new_locked.encumbrance_state, EncumbranceState.LOCKED_GSA_LIEN_1)
         self.assertEqual(old_released.encumbrance_state, EncumbranceState.SUBSTITUTED)
 
-        final_released = engine.release_on_performance("twin-tbill-b", "gsa-co-release-sha256-verified-001")
+        release_attestation = GSAReleaseAttestation(
+            twin_id="twin-tbill-b",
+            gsa_contract_id="47QTCA26D0001",
+            receipt_hash="a" * 64,
+            released_at=_now(),
+            signer_key_id="test-gsa-key",
+            signature="test-signature",
+        )
+        bad_release_attestation = GSAReleaseAttestation(
+            twin_id="twin-tbill-b",
+            gsa_contract_id="47QTCA26D0001",
+            receipt_hash="b" * 64,
+            released_at=_now(),
+            signer_key_id="test-gsa-key",
+            signature="invalid-signature",
+        )
+        with self.assertRaises(PermissionError):
+            engine.release_on_performance("twin-tbill-b", bad_release_attestation)
+        self.assertEqual(
+            engine.get_twin("twin-tbill-b").encumbrance_state,
+            EncumbranceState.LOCKED_GSA_LIEN_1,
+        )
+
+        final_released = engine.release_on_performance("twin-tbill-b", release_attestation)
         self.assertEqual(final_released.encumbrance_state, EncumbranceState.RELEASED)
         self.assertEqual(final_released.lien_priority, 0)
 
