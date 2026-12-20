@@ -15,6 +15,70 @@ source. The app never assigns VERIFIED_FACT on its own.
 
 See [ROADMAP.md](ROADMAP.md) for the project roadmap — what's done, what's in progress, and what's next.
 
+## Intelligence Without Dependency
+
+**Your Models. Your Data. Your Infrastructure.**
+
+MuseIntelligence, developed under Renderings of Strategic Dynamics, is
+being designed to help organizations combine customer-controlled
+open-weight AI with selective, authorized frontier-model collaboration.
+The goal is to preserve organizational control of data, credentials,
+infrastructure, and deployment decisions without depending on a single
+AI provider.
+
+### Opt in. Bring your workflow. Walk away with your own plug-in.
+
+The proposed customer-generated package consists of:
+
+- `call-for-tools.json` — organization-specific capability requirements
+  and tool declarations.
+- `skills.md` — personalized workflows, agent responsibilities, and
+  authorization boundaries.
+- A portable MCP bundle — candidate integration artifacts, configuration
+  templates, and verification requirements.
+
+### From isolated intelligence to governed collaboration
+
+- **AI sovereignty:** customer-controlled models, private data custody,
+  and provider-independent workflow state.
+- **Throughput:** local processing for routine extraction, retrieval, and
+  classification, with selective frontier-model assistance where authorized.
+- **Secure exchange:** controlled manual transfer for genuinely air-gapped
+  environments, or an approved network-connected gateway for isolated
+  but connected environments. Automated live connectivity is not an
+  air gap.
+- **Digital twins and Muse:** versioned enterprise, contract, milestone,
+  and workflow shadows for pre-flight validation and independent review;
+  never autonomous signers or human commitment authorities.
+- **Operational continuity:** capability discovery, durable execution
+  receipts, and governed recovery across model transitions (proposed
+  ACC-001 through ACC-003 controls).
+
+### Designed for federal procurement and regulated enterprises
+
+The proposed architecture addresses interoperability challenges for
+contracting firms and regulated organizations using heterogeneous
+technology environments. Collaboration with government officials would
+use designated, authorized communication channels, subject to the
+customer's contract, security policy, and human approval requirements.
+No automatic installation or access to government or customer systems
+is implied.
+
+**Proof over prose:** green CI is not acceptance; connectivity is not
+authorization; a digital twin is not a surrogate signer. PC-001 remains
+fail-closed, prohibited relationships are rejected and quarantined
+without downgrade, and final runtime Gate E3 installation remains deferred.
+
+**Development status:** architecture and candidate plug-in development
+are underway. Functional acceptance remains on HOLD. The proposed
+interoperability, throughput, isolation, and continuity capabilities
+require implementation and independent verification. No federal
+compliance certification, production readiness, market exclusivity,
+or guaranteed connectivity is claimed.
+
+**Bring your models. Keep your data. Collaborate through governed
+interfaces. Retain human authority.**
+
 ## Quickstart
 
 Python 3.10+; the core runs on the standard library alone.
