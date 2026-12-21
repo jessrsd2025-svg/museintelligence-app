@@ -13,6 +13,8 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
+import math
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -52,11 +54,37 @@ def parse_utc_timestamp(value: str) -> datetime:
 
 
 def canonical_json(obj) -> str:
-    """RFC 8785-style deterministic JSON: sorted keys, tight
-    separators, no ASCII escaping. Hashing always runs over this form.
+    """Hypothetical sandbox JCS candidate: ECMAScript primitive serialization.
+    Reject unsupported inputs rather than silently rounding unsafe integers.
+    Requires Node; not a complete conformance certification.
     """
-    return json.dumps(obj, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False)
+    def check(v):
+        if v is None or isinstance(v, bool): return
+        if isinstance(v, str):
+            v.encode("utf-8", "strict")
+        elif isinstance(v, int):
+            if abs(v) > 2**53-1: raise ValueError("unsafe integer")
+        elif isinstance(v, float):
+            if not math.isfinite(v): raise ValueError("nonfinite number")
+        elif isinstance(v, list):
+            for i in v: check(i)
+        elif isinstance(v, dict):
+            for k, i in v.items():
+                if not isinstance(k, str): raise ValueError("non-string key")
+                check(k); check(i)
+        else: raise ValueError("unsupported JSON type")
+    check(obj)
+    script = """
+const fs=require('node:fs');
+const v=JSON.parse(fs.readFileSync(0,'utf8'));
+function j(x) {
+ if (x===null || typeof x !== 'object') return JSON.stringify(x);
+ if (Array.isArray(x)) return '['+x.map(j).join(',')+']';
+ return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+j(x[k])).join(',')+'}';
+}
+process.stdout.write(j(v));
+"""
+    return subprocess.run(["node","-e",script],input=json.dumps(obj,ensure_ascii=False,allow_nan=False),encoding="utf-8",capture_output=True,check=True,timeout=5).stdout
 
 
 def sha256_hex(data: bytes) -> str:
