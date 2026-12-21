@@ -1,0 +1,58 @@
+{
+  "receipt": "AEQ-DOC7-20261221-001",
+  "date": "2026-12-21",
+  "destination_candidate": "jessrsd2025-svg/museintelligence-app",
+  "target_directory": "docs/research/governed-plugins-v1/",
+  "status": "DOCUMENTATION CANDIDATE \u2014 JESSE AUTHORIZED BRANCH UPDATE; FUNCTIONAL ACCEPTANCE HOLD",
+  "source_evidence": {
+    "repo_readme_blob": "7894eaacca4b05606dcf8a32b0d5b8c66f0cf969",
+    "research_agents_blob": "315f2522e8dca3dec2d6ad651a190095f60a932d",
+    "gemini_browser_session": "https://aistudio.google.com/prompts/1BuMJYidGTFhHZxqoQR_Q_2ygreuyS6HP",
+    "gemini_count_check": "actual tool output: count 7, unique count 7; not file existence proof",
+    "authorship": "Aequitas local drafting informed by work order and partially observed Gemini response; not a verbatim Gemini export"
+  },
+  "base_commit": "01b39c2b1ca8407d58d42921e8ddf17c32164156",
+  "review": "Jesse stated verified and directed repository changes; independent review protocol retirement reported in prior user routing; Aequitas did not observe a separate Muse review of these bytes. Proposed role separation remains a design requirement, not a current claim of an active review protocol.",
+  "tests": "Local ZIP integrity, seven exact-byte SHA-256 and size matches, Markdown relative-link integrity and HOLD/NOT RUN checks PASS; runtime/acceptance suites NOT RUN",
+  "files": [
+    {
+      "path": "docs/research/governed-plugins-v1/ChatGPT-review.md",
+      "bytes": 3825,
+      "sha256": "32cf640a537ad62ac144d55751c0c2b66d88275796b15fe8bcbf7c2dd2e92b7f"
+    },
+    {
+      "path": "docs/research/governed-plugins-v1/agents.md",
+      "bytes": 3246,
+      "sha256": "b78b04c730714bb87fbb9f1380cede5c8283647afc12b670e185c7f94a027224"
+    },
+    {
+      "path": "docs/research/governed-plugins-v1/skills.md",
+      "bytes": 2815,
+      "sha256": "7716dbada13bab8959a401d4bcd3d1d10d7edbde94d3a01f71c967376d756dd9"
+    },
+    {
+      "path": "docs/research/governed-plugins-v1/CHAIN.md",
+      "bytes": 2819,
+      "sha256": "e6fc0959958dbc37f5983d43a07e2ff515779de7485e4f1e6d04b762176140bc"
+    },
+    {
+      "path": "docs/research/governed-plugins-v1/runtime.md",
+      "bytes": 3280,
+      "sha256": "0b04aa28545172472d719c928a97f52aac046237a523f0def23493c94fd67779"
+    },
+    {
+      "path": "docs/research/governed-plugins-v1/workflows.md",
+      "bytes": 3080,
+      "sha256": "8de5103b0f275411331bfaab0f6e1776d64bce18f06ce69f2e82e9563868942f"
+    },
+    {
+      "path": "docs/research/governed-plugins-v1/digital-twins.md",
+      "bytes": 3306,
+      "sha256": "51f6da6ee65b1b87edd506a5d3c1cfba1e35d339fc1f41e5b3c33b07c617fa81"
+    }
+  ],
+  "base_branch": "aequitas/runtime-research",
+  "target_branch": "docs/governed-plugins-v1-20261221",
+  "original_candidate_zip_sha256": "453a3454ef4df6e65fd14a7d0672f1f32d8dc9da998572ac7314f083d157ab02",
+  "rollback": "Abandon draft documentation PR or revert the documentation-only commit; no force push or changes to existing files."
+}
