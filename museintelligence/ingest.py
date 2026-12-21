@@ -70,7 +70,14 @@ def ingest_file(path: str | Path, *, source_id: str, source_locator: str,
     data = src.read_bytes()
     if suffix == ".json":
         try:
-            json.loads(data.decode("utf-8"))
+            def pairs(items):
+                out={}
+                for k,v in items:
+                    if k in out: raise ValueError("duplicate JSON property")
+                    out[k]=v
+                return out
+            def invalid_constant(value): raise ValueError("nonfinite JSON constant")
+            json.loads(data.decode("utf-8"), object_pairs_hook=pairs, parse_constant=invalid_constant)
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise ValueError(f"{src} is not valid JSON: {exc}") from exc
     digest = sha256_hex(data)

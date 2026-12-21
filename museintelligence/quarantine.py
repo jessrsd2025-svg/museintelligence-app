@@ -72,19 +72,23 @@ class QuarantinedClaim:
     relationship: str = "QUARANTINED_AS"
     notes: str = ""
 
-    def validate(self) -> list[str]:
+    def validate(self, *, allow_incomplete: bool = False) -> list[str]:
         """Return the names of missing or invalid fields."""
         record = SourceRecord(
             source_id=self.source_id,
             source_locator=self.source_locator,
             retrieval_timestamp=self.retrieval_timestamp)
-        missing = record.validate()
+        missing = [] if allow_incomplete else record.validate()
         if not self.claim_id.strip():
             missing.append("claim_id")
         if not self.text.strip():
             missing.append("text")
         if not self.reason.strip():
             missing.append("reason")
+        if self.epistemic_state != "QUARANTINED":
+            missing.append("epistemic_state")
+        if self.confidence not in ("SOURCE_REPORTED", "GENERATED_ANALYSIS"):
+            missing.append("confidence")
         if self.relationship not in ALLOWED_RELATIONSHIPS:
             missing.append(
                 f"relationship {self.relationship!r} is not allowed")
@@ -172,15 +176,20 @@ class QuarantineStore:
         claim = QuarantinedClaim(
             claim_id=claim_id,
             text=text,
-            source_id=source_id or "UNKNOWN",
-            source_locator=source_locator or "UNKNOWN",
-            retrieval_timestamp=retrieval_timestamp or "1970-01-01T00:00:00Z",
+            source_id=source_id,
+            source_locator=source_locator,
+            retrieval_timestamp=retrieval_timestamp,
             reason=reason,
             **extra)
+        if claim.relationship != "QUARANTINED_AS":
+            raise IncompleteProvenanceError("Incomplete claims may not carry relationship predicates")
+        # Preserve raw missing provenance, never synthesize a timestamp or locator.
+        # Strict structural/epistemic validation still applies.
+        missing = claim.validate(allow_incomplete=True)
+        if missing:
+            raise IncompleteProvenanceError(", ".join(missing))
         if claim.claim_id in self._claims:
-            raise ValueError(
-                f"duplicate claim_id {claim.claim_id!r} already "
-                "quarantined")
+            raise ValueError(f"duplicate claim_id {claim.claim_id!r} already quarantined")
         self._claims[claim.claim_id] = claim
         return claim
 
@@ -210,14 +219,18 @@ class QuarantineStore:
         if target is None:
             raise ValueError("no path to load the quarantine store from")
         data = json.loads(target.read_text(encoding="utf-8"))
-        self._claims = {}
+        validated = {}
         for item in data.get("claims", []):
             claim = QuarantinedClaim.from_dict(item)
-            if claim.claim_id in self._claims:
+            # An incomplete retained claim is eligible only for quarantine, not graph edges.
+            if claim.validate(allow_incomplete=claim.relationship == "QUARANTINED_AS"):
+                raise IncompleteProvenanceError("Untrusted quarantine record; do not promote")
+            if claim.claim_id in validated:
                 raise ValueError(
                     f"duplicate claim_id {claim.claim_id!r} in stored "
                     f"quarantine {target}")
-            self._claims[claim.claim_id] = claim
+            validated[claim.claim_id] = claim
+        self._claims = validated
         self.path = target
 
     def canonical_hash(self) -> str:
