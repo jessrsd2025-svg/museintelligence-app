@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Muse Intelligence - Prompt Window (Gate E3)</title>
+  <title>Muse Intelligence - Prompt Window</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -350,12 +350,12 @@
 <body>
   <div class="container">
     <!-- Gate E3 Status Banner -->
-    <div class="banner" role="banner" aria-label="Gate E3 Authorization">
+    <div class="banner" role="banner" aria-label="Runtime status">
       <div class="banner-title">
-        <span>Gate E3 GO — Jesse authorized merge PR #5 deploy live</span>
+        <span>Prompt Window — local staging only</span>
       </div>
       <div>
-        <span class="banner-badge">CANONICAL MERGE AUTHORIZED</span>
+        <span class="banner-badge">NO PROVIDER EXECUTION</span>
       </div>
     </div>
 
@@ -363,11 +363,11 @@
     <header class="status-bar" aria-label="System Status">
       <div class="status-item">
         <span class="status-label">API Key Status</span>
-        <span class="status-val" id="apiKeyStatus">My Project 90075 — selected</span>
+        <span class="status-val" id="apiKeyStatus">NOT VERIFIED</span>
       </div>
       <div class="status-item">
         <span class="status-label">Repository / PR</span>
-        <span class="status-val">jessrsd2025-svg/museintelligence-app (PR #5)</span>
+        <span class="status-val">jessrsd2025-svg/museintelligence-app</span>
       </div>
       <div class="status-item">
         <span class="status-label">Canonical Writes Counter</span>
@@ -390,17 +390,17 @@
       <div class="toggles-group" role="group" aria-label="Runtime Toggles">
         <label class="toggle-label" for="toggleSearch">
           <input type="checkbox" id="toggleSearch" checked aria-checked="true">
-          <span>Grounding with Google Search ON</span>
+          <span id="searchToggleLabel">Search Grounding requested: ON</span>
         </label>
         <label class="toggle-label" for="toggleCode">
           <input type="checkbox" id="toggleCode" checked aria-checked="true">
-          <span id="codeToggleLabel">Code Execution ON</span>
+          <span id="codeToggleLabel">Code Execution requested: ON</span>
         </label>
       </div>
 
       <!-- Fail-Closed Warning Box (PDF + Code Execution Incompatibility) -->
       <div id="pdfWarningBox" class="alert-box" role="alert" aria-live="assertive">
-        <strong>Fail-Closed Policy Triggered:</strong> Code execution is incompatible with attached PDF files (mime: application/pdf). Grounding with Google Search remains supported. Code execution has been automatically disabled.
+        <strong>Fail-Closed Policy Triggered:</strong> Native PDF ingestion is not implemented. Remove PDF attachments before staging. The requested Code Execution preference is preserved.
       </div>
 
       <!-- Textarea Input Wrapper -->
@@ -465,7 +465,7 @@
       <div>
         <span class="status-label" style="font-weight: 600; margin-bottom: 4px; display: block;">Staged Actions Log (Write Operations UI Staged-Only, No POST)</span>
         <div class="log-box" id="stagedLog" role="log" aria-live="polite">
-          <div class="log-entry">[LOG INIT] Session ready. Canonical writes = 0. Gate E3 merge authorized.</div>
+          <div class="log-entry">[LOG INIT] Session ready. Local staging only; provider connection not verified.</div>
         </div>
       </div>
     </main>
@@ -596,11 +596,13 @@
     </div>
   </div>
 
+  <script src="runtime.js"></script>
   <script>
     // State store
     const state = {
-      apiKey: "My Project 90075 — selected",
+      apiKey: "NOT VERIFIED",
       searchGroundingOn: true,
+      requestedCodeExecutionOn: true,
       codeExecutionOn: true,
       canonicalWrites: 0,
       attachedFiles: [],
@@ -619,6 +621,7 @@
     const toggleSearch = document.getElementById('toggleSearch');
     const toggleCode = document.getElementById('toggleCode');
     const codeToggleLabel = document.getElementById('codeToggleLabel');
+    const searchToggleLabel = document.getElementById('searchToggleLabel');
     const pdfWarningBox = document.getElementById('pdfWarningBox');
     const promptInput = document.getElementById('promptInput');
     const btnStagePrompt = document.getElementById('btnStagePrompt');
@@ -691,7 +694,8 @@
         addAttachedFile({
           name: f.name,
           size: f.size,
-          type: f.type || "application/octet-stream"
+          type: f.type || "application/octet-stream",
+          file: f
         });
       });
       fileUploadInput.value = '';
@@ -715,24 +719,15 @@
 
     // Incompatibility fail-closed check: AI Studio PDF + Code Execution Incompatible
     function evaluateIncompatibilityPolicy() {
-      const hasPdf = state.attachedFiles.some(f => 
-        (f.type === 'application/pdf') || (f.name.toLowerCase().endsWith('.pdf'))
-      );
-
-      if (hasPdf) {
-        // Enforce fail-closed incompatibility
-        toggleCode.checked = false;
-        toggleCode.disabled = true;
-        state.codeExecutionOn = false;
-        codeToggleLabel.textContent = "Code Execution (Disabled - Incompatible with PDF)";
-        pdfWarningBox.style.display = 'block';
-        appendLog("FAIL-CLOSED: PDF detected (application/pdf). Code execution automatically disabled. Search Grounding remains ON.");
-      } else {
-        // Re-enable toggle
-        toggleCode.disabled = false;
-        codeToggleLabel.textContent = "Code Execution ON";
-        pdfWarningBox.style.display = 'none';
-      }
+      const policy = MusePromptRuntime.executionPolicy(state.requestedCodeExecutionOn, state.attachedFiles);
+      toggleCode.checked = policy.effective;
+      toggleCode.disabled = policy.blocked;
+      toggleCode.setAttribute('aria-checked', String(policy.effective));
+      state.codeExecutionOn = policy.effective;
+      codeToggleLabel.textContent = policy.blocked
+        ? "Code Execution blocked — PDF unsupported"
+        : `Code Execution requested: ${policy.effective ? "ON" : "OFF"}`;
+      pdfWarningBox.style.display = policy.blocked ? 'block' : 'none';
     }
 
     // Filter and Render Attached Files
@@ -780,35 +775,44 @@
 
     fileSearchFilter.addEventListener('input', renderFileList);
 
-    // Toggle event listeners
+    // Requested toggles are not evidence of connected provider capabilities.
     toggleSearch.addEventListener('change', (e) => {
       state.searchGroundingOn = e.target.checked;
-      appendLog(`Search Grounding toggled: ${state.searchGroundingOn ? 'ON' : 'OFF'}`);
+      toggleSearch.setAttribute('aria-checked', String(state.searchGroundingOn));
+      searchToggleLabel.textContent = `Search Grounding requested: ${state.searchGroundingOn ? 'ON' : 'OFF'}`;
     });
 
     toggleCode.addEventListener('change', (e) => {
-      state.codeExecutionOn = e.target.checked;
-      appendLog(`Code execution toggled: ${state.codeExecutionOn ? 'ON' : 'OFF'}`);
+      state.requestedCodeExecutionOn = e.target.checked;
+      evaluateIncompatibilityPolicy();
     });
 
-    // Stage prompt action - never POST, staged only
-    btnStagePrompt.addEventListener('click', () => {
-      const text = promptInput.value.trim();
-      if (!text && state.attachedFiles.length === 0) {
+    // Stage exact input bytes locally; no provider dispatch or canonical write.
+    btnStagePrompt.addEventListener('click', async () => {
+      if (btnStagePrompt.disabled) return;
+      const text = promptInput.value;
+      const files = state.attachedFiles.slice();
+      if (!text.trim() && files.length === 0) {
         alert("Enter prompt text or attach a file to stage an action.");
         return;
       }
-      const stagedItem = {
-        id: "STAGE-OP-" + Date.now(),
-        promptPreview: text.substring(0, 50) + (text.length > 50 ? '...' : ''),
-        filesCount: state.attachedFiles.length,
-        searchOn: state.searchGroundingOn,
-        codeOn: state.codeExecutionOn,
-        timestamp: new Date().toISOString()
-      };
-      state.stagedOperations.push(stagedItem);
-      appendLog(`STAGED [${stagedItem.id}]: UI staged only (canonical_writes=0 maintained). Prompt length: ${text.length}, Files: ${state.attachedFiles.length}`, true);
-      promptInput.value = '';
+      btnStagePrompt.disabled = true;
+      try {
+        const stagedItem = await MusePromptRuntime.stage({
+          prompt: text,
+          files,
+          searchRequested: state.searchGroundingOn,
+          codeRequested: state.requestedCodeExecutionOn
+        });
+        state.stagedOperations.push(stagedItem);
+        appendLog(`STAGED [${stagedItem.id}]: LOCAL ONLY; prompt SHA-256 ${stagedItem.promptSha256}; attachments ${stagedItem.attachments.length}; canonical_writes=0`, true);
+        // Preserve a new edit made while the hashes were computed.
+        if (promptInput.value === text) promptInput.value = '';
+      } catch (error) {
+        appendLog(`NOT STAGED: ${error.message}`);
+      } finally {
+        btnStagePrompt.disabled = false;
+      }
     });
 
     function escapeHtml(str) {
@@ -821,6 +825,7 @@
     }
 
     // Initialize display
+    evaluateIncompatibilityPolicy();
     canonicalWritesCounter.textContent = `canonical_writes=${state.canonicalWrites}`;
   </script>
 </body>
