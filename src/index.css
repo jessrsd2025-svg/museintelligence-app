@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --muse-navy: #1a1a2e;
+  --muse-cream: #fdfdf8;
+  --muse-link: #9ecbff;
+  --muse-link-dark: #0f4c81;
+  --muse-text: #1a1a1a;
+  --muse-muted: #555555;
+  --muse-border: #cccccc;
+  --muse-header-bg: #eeeeee;
+  --muse-pass: #0a6e0a;
+  --muse-fail: #b00020;
+  --muse-manual: #8a6d00;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--muse-cream);
+  color: var(--muse-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+#root {
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+/* Mobile-first heading scale per §3.5 */
+.muse-h1 {
+  font-size: 1.4em;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--muse-navy);
+  margin: 0 0 12px 0;
+}
+
+.muse-h2 {
+  font-size: 1.15em;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--muse-navy);
+  margin: 0 0 8px 0;
+}
+
+/* Exact spec card geometry: 1px #ccc border, 6px radius, 12px padding */
+.muse-card {
+  background-color: #ffffff;
+  border: 1px solid var(--muse-border);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+/* Safe-area inset support for notched iPhones and gesture bars */
+.muse-top-bar {
+  background-color: var(--muse-navy);
+  color: var(--muse-cream);
+  padding-top: env(safe-area-inset-top);
+}
+
+.muse-bottom-nav {
+  background-color: var(--muse-navy);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.muse-main-pad {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+/* Desktop table styling matching web app (§2) */
+.muse-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.muse-table th,
+.muse-table td {
+  border: 1px solid var(--muse-border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.muse-table th {
+  background-color: var(--muse-header-bg);
+  font-weight: 700;
+}
+
+/* Code / pre block containment — scroll inside block only, never widen page */
+.muse-pre {
+  background-color: #f4f4ee;
+  border: 1px solid var(--muse-border);
+  border-radius: 6px;
+  padding: 12px;
+  overflow-x: auto;
+  max-width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.45;
+  white-space: pre;
+}
+
+.muse-code-inline {
+  background-color: #efefea;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Subtle scrollbar hiding for horizontal bottom tab strip */
+.muse-tab-strip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.muse-tab-strip::-webkit-scrollbar {
+  display: none;
+}

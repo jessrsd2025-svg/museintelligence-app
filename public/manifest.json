@@ -1,0 +1,40 @@
+{
+  "id": "/",
+  "name": "MuseIntelligence",
+  "short_name": "MuseIntel",
+  "description": "MuseIntelligence ICD203 — a free governance and observation dashboard for onchain finance: sources, provenance, quarantine, the 18-gate checklist, market sentiment, and the DeFi tracker.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fdfdf8",
+  "theme_color": "#1a1a2e",
+  "categories": ["finance", "productivity", "news"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, ChevronRight, Landmark, Lock, WifiOff } from 'lucide-react';
+import { BookOpen, ChevronRight, Lock, WifiOff } from 'lucide-react';
 import {
   APP_REPO,
   BUILT_RENDERINGS,
@@ -14,52 +14,50 @@ import {
 } from '../data/appData';
 import { PWAInstallBanner } from '../components/PWAInstallBanner';
 import { LiveFeedSection } from '../components/LiveFeedSection';
-import { GsaPortalSection } from '../components/GsaPortalSection';
-import { APP_BASE } from '../utils/basePath';
 
 interface DashboardPageProps {
   onNavigate: (path: string) => void;
+  isOnline?: boolean;
+  quarantinedCount?: number;
   isInstallable: boolean;
   showIOSHint: boolean;
   swRegistered: boolean;
   onInstall: () => Promise<boolean>;
   onDismissIOSHint: () => void;
-  // FIX 2026-12-06 (error #13): live online state (the future Live Feed
-  // needs it to handle offline) and the total quarantine count including
-  // claims quarantined this session. Both optional — absent means "as before".
-  isOnline?: boolean;
-  quarantinedCount?: number;
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({
   onNavigate,
+  isOnline = true,
+  quarantinedCount,
   isInstallable,
   showIOSHint,
   swRegistered,
   onInstall,
   onDismissIOSHint,
-  isOnline,
-  quarantinedCount,
 }) => {
+  const effectiveQuarantinedCount = quarantinedCount ?? QUARANTINED_CLAIMS.length;
+
   const go = (e: React.MouseEvent, path: string) => {
     e.preventDefault();
     onNavigate(path);
   };
 
-  // Session quarantine count when provided, else the static catalog count.
-  const totalQuarantined = quarantinedCount ?? QUARANTINED_CLAIMS.length;
-
   return (
     <div>
       <h1 className="muse-h1">Dashboard</h1>
 
-      {isOnline === false && (
+      {!isOnline && (
         <div
           role="status"
-          className="mb-3 rounded-[6px] border border-[#8a6d00]/40 bg-[#fffdf2] p-3 text-sm font-semibold text-[#8a6d00]"
+          className="muse-card mb-4 border-[#8a6d00] bg-[#fff8dc] text-sm font-semibold text-[#5c4800]"
         >
-          You are offline — showing cached content. Fresh numbers (including the
-          Live Feed, when it lands) need a connection.
+          <div className="flex items-start gap-2">
+            <WifiOff className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6d00]" aria-hidden="true" />
+            <span>
+              Offline — showing cached dashboard summary and previously opened documents.
+            </span>
+          </div>
         </div>
       )}
 
@@ -71,43 +69,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         onDismissIOSHint={onDismissIOSHint}
       />
 
-      {/* Live Feed (2026-12-07, skill §10 / PWA spec §2.1.1): daily snapshot at
-          the top of the landing page, above the Observe card. isOnline is
-          optional on this page (absent = as before, i.e. online); LiveFeed
-          needs a definite boolean, so default undefined to true — the same
-          semantics as the offline banner above (only `=== false` is offline). */}
-      <GsaPortalSection onNavigate={onNavigate} />
-      <LiveFeedSection onNavigate={onNavigate} isOnline={isOnline ?? true} />
+      <LiveFeedSection onNavigate={onNavigate} isOnline={isOnline} />
 
       <div className="space-y-3">
-        {/* 0. GSA landing page (2026-12-08): VFRI RFI response + live graph */}
-        <section
-          className="muse-card border-[#1a1a2e] bg-[#f8f9fc]"
-          aria-labelledby="card-gsa"
-        >
-          <div className="flex items-center gap-2">
-            <Landmark className="h-5 w-5 shrink-0 text-[#1a1a2e]" aria-hidden="true" />
-            <h2 id="card-gsa" className="muse-h2 m-0">
-              GSA — Vendor Fraud Risk Indicator
-            </h2>
-          </div>
-          <p className="m-0 mt-2 text-base text-[#1a1a1a]">
-            White paper submitted December 8, 2026 in response to GSA RFI Notice ID{' '}
-            <code className="muse-code-inline">47QACA_VFRI</code>. Evidence-linked
-            risk indication — flag for human due diligence, never a fraud
-            determination — with the three-layer graph live on Neo4j AuraDB (1,792
-            nodes, 7,743 relationships).
-          </p>
-          <a
-            href={`${APP_BASE}/gsa`}
-            onClick={(e) => go(e, '/gsa')}
-            className="mt-3 flex min-h-[44px] w-full items-center justify-between rounded-[6px] bg-[#1a1a2e] px-4 text-base font-semibold text-[#9ecbff] no-underline"
-          >
-            <span>MuseIntelligence for GSA</span>
-            <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-          </a>
-        </section>
-
         {/* 1. Observe */}
         <section className="muse-card" aria-labelledby="card-observe">
           <h2 id="card-observe" className="muse-h2">
@@ -118,7 +82,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           </p>
           <div className="flex flex-col gap-2 sm:flex-row">
             <a
-              href="/museintelligence-app/documents"
+              href="/documents"
               onClick={(e) => go(e, '/documents')}
               className="flex min-h-[44px] w-full items-center justify-between rounded-[6px] border border-[#1a1a2e] bg-[#1a1a2e] px-3.5 text-base font-semibold text-[#9ecbff] no-underline sm:w-auto sm:min-w-[160px]"
             >
@@ -126,7 +90,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
             <a
-              href="/museintelligence-app/provenance"
+              href="/provenance"
               onClick={(e) => go(e, '/provenance')}
               className="flex min-h-[44px] w-full items-center justify-between rounded-[6px] border border-[#1a1a2e] bg-[#fdfdf8] px-3.5 text-base font-semibold text-[#1a1a2e] no-underline sm:w-auto sm:min-w-[160px]"
             >
@@ -170,7 +134,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </p>
             <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
               <a
-                href="/museintelligence-app/gates"
+                href="/gates"
                 onClick={(e) => go(e, '/gates')}
                 className="flex min-h-[44px] w-full items-center justify-between rounded-[6px] border border-[#1a1a2e] bg-[#1a1a2e] px-3.5 text-base font-semibold text-[#9ecbff] no-underline sm:w-auto sm:min-w-[180px]"
               >
@@ -194,9 +158,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
           <div className="border-t border-[#e5e5dd] pt-2.5">
             <p className="m-0 text-base">
-              <strong>Quarantined claims:</strong> {totalQuarantined} —{' '}
+              <strong>Quarantined claims:</strong> {effectiveQuarantinedCount} —{' '}
               <a
-                href="/museintelligence-app/quarantine"
+                href="/quarantine"
                 onClick={(e) => go(e, '/quarantine')}
                 className="font-semibold text-[#0f4c81] underline underline-offset-2"
               >
@@ -221,7 +185,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           </p>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <a
-              href="/museintelligence-app/renderings"
+              href="/renderings"
               onClick={(e) => go(e, '/renderings')}
               className="flex min-h-[44px] w-full items-center justify-between rounded-[6px] border border-[#1a1a2e] bg-[#1a1a2e] px-3.5 text-base font-semibold text-[#9ecbff] no-underline sm:w-auto sm:min-w-[160px]"
             >
@@ -264,7 +228,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <a
-                href="/museintelligence-app/library/doc?id=app:README.md"
+                href="/library/doc?id=app:README.md"
                 onClick={(e) => go(e, '/library/doc?id=app:README.md')}
                 className="flex min-h-[44px] flex-1 items-center justify-between rounded-[6px] border border-[#ccc] bg-[#fdfdf8] px-3 text-sm font-semibold text-[#0f4c81] no-underline"
               >
@@ -272,7 +236,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
               <a
-                href="/museintelligence-app/library/doc?id=app:AGENTS.md"
+                href="/library/doc?id=app:AGENTS.md"
                 onClick={(e) => go(e, '/library/doc?id=app:AGENTS.md')}
                 className="flex min-h-[44px] flex-1 items-center justify-between rounded-[6px] border border-[#ccc] bg-[#fdfdf8] px-3 text-sm font-semibold text-[#0f4c81] no-underline"
               >
@@ -283,7 +247,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           </div>
 
           <a
-            href="/museintelligence-app/library"
+            href="/library"
             onClick={(e) => go(e, '/library')}
             className="mt-3 flex min-h-[44px] w-full items-center justify-between rounded-[6px] bg-[#1a1a2e] px-4 text-base font-semibold text-[#9ecbff] no-underline"
           >
