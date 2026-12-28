@@ -657,7 +657,7 @@ export function revalidatePersistedCoordinationEntry(
 
 /**
  * Persist a coordination runtime entry below the boundary in client IndexedDB.
- * Enforces boundary check -> PC-001 scan -> VERIFIED_FACT strip -> RFC 8785 hash BEFORE IndexedDB put.
+ * Enforces boundary check -> PC-001 scan, strips caller VERIFIED_FACT, RFC 8785 hash BEFORE IndexedDB put.
  */
 export async function recordCoordinationEntry(
   input: CoordinationEntryInput,

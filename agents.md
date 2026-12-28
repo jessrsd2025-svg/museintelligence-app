@@ -8,7 +8,7 @@ RFC 8785 JCS canonicalization before SHA-256.
 ## Five agents
 - Ingest — corpus intake, source fingerprint, SMCP provenance
 - Research — observation only; SENTIMENT_ONLY market signals;
-  generated summary is not source evidence
+  GENERATED_ANALYSIS summary is not source evidence
 - Graph — Neo4j ontology; MERGE-only, read-only query module;
   PC-001 fail-closed (reject CONTROLS/OWNS/FINANCES/EXECUTES_C2,
   never downgrade to RELATED_TO; quarantine)
