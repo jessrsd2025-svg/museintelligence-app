@@ -599,6 +599,9 @@ export async function evaluateDigitalTwinWorkflow(
   // 7. Snapshot freshness / staleness check
   const snapMs = Date.parse(fixedSnapshotUtc);
   const evalMs = Date.parse(evaluationUtc);
+  // Compare exact elapsed milliseconds. Rounded hours are for display only.
+  const elapsedMs = evalMs - snapMs;
+  const withinWindow = elapsedMs >= 0 && elapsedMs <= maxAgeHours * 3_600_000;
   let snapshotAgeHours: number | null = null;
   if (Number.isNaN(snapMs) || Number.isNaN(evalMs)) {
     setFailure('BLOCKED', 'BLOCKED_STALE_SNAPSHOT', false, {
@@ -609,12 +612,14 @@ export async function evaluateDigitalTwinWorkflow(
     });
   } else {
     snapshotAgeHours = Math.round(((evalMs - snapMs) / 3_600_000) * 1000) / 1000;
-    if (Number.isFinite(maxAgeHours) && maxAgeHours > 0 && snapshotAgeHours > maxAgeHours) {
+    if (Number.isFinite(maxAgeHours) && maxAgeHours > 0 && !withinWindow) {
       setFailure('BLOCKED', 'BLOCKED_STALE_SNAPSHOT', false, {
         code: 'BLOCKED_STALE_SNAPSHOT',
         severity: 'BLOCK',
-        message: `Fixed snapshot (${fixedSnapshotUtc}) is stale by ${snapshotAgeHours}h (max allowed: ${maxAgeHours}h at ${evaluationUtc}).`,
-        remediation: `Refresh fixed_snapshot_utc within ${maxAgeHours}h of current evaluation UTC before dispatching or bundling.`,
+        message: elapsedMs < 0
+          ? `Snapshot (${fixedSnapshotUtc}) is later than evaluation (${evaluationUtc}).`
+          : `Snapshot age ${elapsedMs} ms exceeds ${maxAgeHours}h at ${evaluationUtc}.`,
+        remediation: `Verify the clock and regenerate the snapshot from source data within the ${maxAgeHours}h window.`,
       });
     }
   }
@@ -742,7 +747,7 @@ export async function evaluateDigitalTwinWorkflow(
         snapshotAgeHours !== null &&
         Number.isFinite(maxAgeHours) &&
         maxAgeHours > 0 &&
-        snapshotAgeHours <= maxAgeHours,
+        withinWindow,
       severity: 'BLOCKING',
       evidence:
         snapshotAgeHours === null

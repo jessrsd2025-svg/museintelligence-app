@@ -47,6 +47,8 @@ export const GatesPage: React.FC<GatesPageProps> = ({ isOnline }) => {
   return (
     <div className="space-y-4">
       <h1 className="muse-h1">18-Gate Checklist</h1>
+      <p>Gate E3 is a deferred Neo4j MCP node for Cloudflare or isolated deployment.
+        Integration follows functional acceptance. Canonical writes remain on hold.</p>
 
       {/* Mandatory offline warning — never present cached gate results as current (§3.2) */}
       {!isOnline && (

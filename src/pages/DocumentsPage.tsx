@@ -36,11 +36,13 @@ import {
 } from '../utils/stagedFiles';
 
 interface DocumentsPageProps {
+  stagingOnly?: boolean;
   onNavigate: (path: string) => void;
   onQuarantineSubmission?: (claim: QuarantinedClaim) => void;
 }
 
 export const DocumentsPage: React.FC<DocumentsPageProps> = ({
+  stagingOnly = false,
   onNavigate,
   onQuarantineSubmission,
 }) => {
@@ -175,35 +177,7 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
 
   const totalStagedBytes = stagedFiles.reduce((sum, item) => sum + item.bytes, 0);
 
-  return (
-    <div className="space-y-4">
-      <h1 className="muse-h1">Documents</h1>
-
-      <p className="m-0 text-base">
-        Ingested sources, each registered with <code className="muse-code-inline">source_id</code>,{' '}
-        <code className="muse-code-inline">source_locator</code> and{' '}
-        <code className="muse-code-inline">retrieval_timestamp</code>. Ingest is done with{' '}
-        <code className="muse-code-inline">museintelligence.ingest</code>;{' '}
-        <code className="muse-code-inline">.pdf</code> is refused until text extraction is implemented.
-      </p>
-
-      {/* Prominent link into the full Library (§2.2) */}
-      <a
-        href="/library"
-        onClick={(e) => {
-          e.preventDefault();
-          onNavigate('/library');
-        }}
-        className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[6px] border border-[#1a1a2e] bg-[#1a1a2e] px-3.5 py-2.5 text-base font-semibold text-[#9ecbff] no-underline"
-      >
-        <span className="inline-flex items-center gap-2">
-          <BookOpen className="h-5 w-5 shrink-0" aria-hidden="true" />
-          Browse all {COMBINED_MARKDOWN_COUNT} documents in the Library
-        </span>
-        <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-      </a>
-
-      {/* Add Files (Local Staging) — Client-Only IndexedDB, Zero Canonical Writes */}
+  const stagingPanel = (
       <section
         aria-labelledby="add-files-staging-heading"
         className="muse-card space-y-3 border-2 border-[#1a1a2e] bg-[#f8f9fc]"
@@ -459,6 +433,38 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
           </div>
         )}
       </section>
+  );
+  if (stagingOnly) return stagingPanel;
+
+  return (
+    <div className="space-y-4">
+      <h1 className="muse-h1">Documents</h1>
+
+      <p className="m-0 text-base">
+        Ingested sources, each registered with <code className="muse-code-inline">source_id</code>,{' '}
+        <code className="muse-code-inline">source_locator</code> and{' '}
+        <code className="muse-code-inline">retrieval_timestamp</code>. Ingest is done with{' '}
+        <code className="muse-code-inline">museintelligence.ingest</code>;{' '}
+        <code className="muse-code-inline">.pdf</code> is refused until text extraction is implemented.
+      </p>
+
+      {/* Prominent link into the full Library (§2.2) */}
+      <a
+        href="/library"
+        onClick={(e) => {
+          e.preventDefault();
+          onNavigate('/library');
+        }}
+        className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[6px] border border-[#1a1a2e] bg-[#1a1a2e] px-3.5 py-2.5 text-base font-semibold text-[#9ecbff] no-underline"
+      >
+        <span className="inline-flex items-center gap-2">
+          <BookOpen className="h-5 w-5 shrink-0" aria-hidden="true" />
+          Browse all {COMBINED_MARKDOWN_COUNT} documents in the Library
+        </span>
+        <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+      </a>
+
+      {stagingPanel}
 
       {/* Mobile stacked cards (<640px) */}
       <div className="space-y-3 sm:hidden">

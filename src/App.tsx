@@ -140,6 +140,13 @@ export default function App() {
       onInstall={install}
     >
       {loc.route === 'dashboard' && (
+        <>
+        <PromptWindowPage
+          home
+          onNavigate={navigate}
+          onQuarantineSubmission={handleQuarantineSubmission}
+          isOnline={isOnline}
+        />
         <DashboardPage
           onNavigate={navigate}
           isOnline={isOnline}
@@ -150,6 +157,7 @@ export default function App() {
           onInstall={install}
           onDismissIOSHint={dismissIOSHint}
         />
+        </>
       )}
       {loc.route === 'documents' && (
         <DocumentsPage

@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { DocumentsPage } from './DocumentsPage';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   BookOpen,
@@ -69,6 +70,7 @@ import {
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
 
 interface PromptWindowPageProps {
+  home?: boolean;
   onNavigate: (path: string) => void;
   onQuarantineSubmission?: (claim: QuarantinedClaim) => void;
   isOnline: boolean;
@@ -165,6 +167,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
   onNavigate,
   onQuarantineSubmission,
   isOnline,
+  home = false,
   initialQuery,
 }) => {
   const [blogPosts, setBlogPosts] = useState<LibraryDocEntry[]>([]);
@@ -179,6 +182,9 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
   const [retrievalQuery, setRetrievalQuery] = useState(() => (initialQuery || '').trim());
   const [includeCanonical, setIncludeCanonical] = useState(true);
 
+  const fileDialog = useRef<HTMLDialogElement>(null);
+  const [editingFiles, setEditingFiles] = useState(false);
+  const dispatchInFlight = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const [holdError, setHoldError] = useState<DispatchHoldError | null>(null);
   const [stripNotice, setStripNotice] = useState<string | null>(null);
@@ -236,7 +242,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
       setSelectedStagedIds((prev) => {
         const next: Record<string, boolean> = {};
         for (const rec of records) {
-          next[rec.id] = prev[rec.id] ?? true;
+          next[rec.id] = prev[rec.id] ?? false;
         }
         return next;
       });
@@ -287,16 +293,20 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
 
   const effectiveQuery = retrievalQuery.trim() || promptText.trim();
 
+  // Capture this local retrieval version when its inputs change, never on retry.
+  // This clock describes the context assembled here, not the age of its sources.
   const combinedRetrieval = useMemo(
-    () =>
-      retrieveCombinedContext({
+    () => ({
+      ...retrieveCombinedContext({
         query: effectiveQuery,
         canonicalDocs: includeCanonical ? allCanonicalDocs : [],
-        stagedFiles,
+        stagedFiles: stagedFiles.filter(file => selectedStagedIdSet.has(file.id)),
         selectedStagedIds: selectedStagedIdSet,
         maxCanonical: 5,
         maxStaged: 5,
       }),
+      capturedUtc: new Date().toISOString(),
+    }),
     [effectiveQuery, includeCanonical, allCanonicalDocs, stagedFiles, selectedStagedIdSet]
   );
 
@@ -325,8 +335,46 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
     [onQuarantineSubmission]
   );
 
+  const handlePromptKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey ||
+        e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
+    e.preventDefault();
+    if (!e.repeat && !dispatchInFlight.current && isOnline) {
+      e.currentTarget.form?.requestSubmit();
+    }
+  };
+
   const handleDispatch = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isOnline || dispatchInFlight.current) return;
+    // Lock before the first asynchronous preflight, including same-tick submits.
+    dispatchInFlight.current = true;
+    setSubmitting(true);
+    try {
+      await dispatchPrompt();
+    } catch {
+      setHoldError({
+        http_status: null,
+        reason_code: 'PREFLIGHT_ERROR',
+        message: 'Prompt preflight failed. Dispatch held.',
+      });
+    } finally {
+      dispatchInFlight.current = false;
+      setSubmitting(false);
+    }
+  };
+
+  const dispatchPrompt = async () => {
+    if (stagedLoading || stagedLoadError || editingFiles) {
+      setHoldError({ http_status: null, reason_code: 'CONTEXT_UNAVAILABLE',
+        message: 'Local attachments are unavailable. Refresh attachments before sending.' });
+      return;
+    }
+    if (selectedStagedIdSet.size > 5) {
+      setHoldError({ http_status: null, reason_code: 'ATTACHMENT_LIMIT',
+        message: 'Select at most five attachments before sending.' });
+      return;
+    }
     const cleanedPrompt = promptText.trim();
     if (!cleanedPrompt) {
       setHoldError({
@@ -376,7 +424,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
         clientPc001.message ||
         'PC-001 fail-closed abort: prohibited causal predicate detected. Dispatch aborted before provider call.';
       setHoldError({
-        http_status: 422,
+        http_status: null,
         reason_code: clientPc001.reason_code || 'PC001_PROHIBITED_CAUSAL_PREDICATE',
         message: msg,
         quarantined: true,
@@ -403,9 +451,9 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
       org_id: orgId,
       twin_id: 'TWIN-PROMPT-DISPATCH-PREFLIGHT',
       state_version: (savedOrgStates[0]?.state_version ?? 0) + 1,
-      fixed_snapshot_utc: fixedSnapshotUtc.trim() || new Date().toISOString(),
+      fixed_snapshot_utc: combinedRetrieval.capturedUtc,
       evaluation_utc: new Date().toISOString(),
-      max_snapshot_age_hours: maxSnapshotAgeHours,
+      max_snapshot_age_hours: Math.min(24, maxSnapshotAgeHours),
       target_action: 'prompt_dispatch',
       prompts: [
         {
@@ -446,9 +494,11 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
         dispatchTwinReport.findings[0]?.message ||
         `Digital Twin preflight ${dispatchTwinReport.verdict} (${dispatchTwinReport.reason_code}).`;
       setHoldError({
-        http_status: dispatchTwinReport.verdict === 'REJECTED' ? 422 : 400,
+        http_status: null,
         reason_code: dispatchTwinReport.reason_code || `TWIN_${dispatchTwinReport.verdict}`,
-        message: msg,
+        message: dispatchTwinReport.reason_code === 'BLOCKED_STALE_SNAPSHOT'
+          ? 'Local preflight held this request. Refresh attachments to rebuild the prompt context and check your clock.'
+          : 'Local preflight stopped dispatch. ' + msg,
         quarantined: dispatchTwinReport.quarantined,
       });
       if (dispatchTwinReport.quarantined) {
@@ -460,14 +510,13 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
     const sessionToken = consumePromptSessionToken();
     if (!sessionToken) {
       setHoldError({
-        http_status: 401,
+        http_status: null,
         reason_code: 'MISSING_SESSION_TOKEN',
         message: 'Server-issued ephemeral session token missing. Reload the page to obtain a fresh session.',
       });
       return;
     }
 
-    setSubmitting(true);
     try {
       const resp = await fetch('/api/prompt-dispatch', {
         method: 'POST',
@@ -539,8 +588,6 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
         reason_code: 'NETWORK_ERROR',
         message: err instanceof Error ? err.message : 'Network error during server dispatch.',
       });
-    } finally {
-      setSubmitting(false);
     }
   };
 
@@ -959,6 +1006,19 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
 
   return (
     <div className="space-y-4">
+      {home ? (
+        <header className="overflow-hidden rounded-xl bg-[#08172b] text-white">
+          <a href="/veritas-home-xi.webp" target="_blank" rel="noopener noreferrer">
+            <img className="mx-auto block max-h-[35vh] w-full object-contain"
+              src="/veritas-home-xi.webp" width="1536" height="864"
+              alt="Veritas, Aequitas and Libertas above the proposed Red Hollow data center. Open full artwork." />
+          </a>
+          <div className="px-4 pb-3 pt-2 text-center">
+            <h1 className="m-0 font-serif text-xl text-[#f6d598]">Renderings of Strategic Dynamics</h1>
+            <p className="m-0 text-xs text-slate-200">Concept artwork · Red Hollow and the 3B model are proposals.</p>
+          </div>
+        </header>
+      ) : <>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="muse-h1 m-0">Prompt Window</h1>
         <span className="rounded border border-[#8a6d00] bg-[#fff8dc] px-2 py-0.5 text-xs font-bold text-[#5c4800]">
@@ -981,6 +1041,8 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
         </p>
       </section>
 
+      </>}
+
       {!isOnline && (
         <div
           role="status"
@@ -996,6 +1058,15 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
         </div>
       )}
 
+      {home && (
+        <dialog ref={fileDialog} aria-label="Add Files" className="m-auto max-h-[85vh] w-[94vw] max-w-3xl overflow-auto rounded-xl p-3 backdrop:bg-black/60"
+          onClose={() => { setEditingFiles(false); void refreshStaged(); }}>
+          <button type="button" className="muse-card mb-2 font-bold" onClick={() => fileDialog.current?.close()}>Return to prompt</button>
+          {editingFiles && <DocumentsPage stagingOnly onNavigate={onNavigate} onQuarantineSubmission={onQuarantineSubmission} />}
+        </dialog>
+      )}
+      <details open={!home || stagedFiles.length > 0 || !!stagedLoadError}>
+        <summary className="cursor-pointer text-sm font-semibold">Local attachments · {stagedFiles.length} staged</summary>
       {/* Staged Local Attachments via getStagedFiles() read-only selector */}
       <section className="muse-card space-y-2.5" aria-labelledby="staged-attachments-heading">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1048,6 +1119,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
           </p>
         ) : (
           <div className="space-y-2">
+            <p className="text-sm">Check up to five files to include their excerpts. Unchecked files stay local.</p>
             {stagedFiles.map((file) => {
               const checked = Boolean(selectedStagedIds[file.id]);
               return (
@@ -1093,10 +1165,46 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
         )}
       </section>
 
+      </details>
+
       {/* Prompt Composer & Provider / Model Selector */}
       <form onSubmit={(e) => void handleDispatch(e)} className="muse-card space-y-3">
-        <h2 className="muse-h2 m-0">Compose &amp; Dispatch</h2>
+        <h2 className="muse-h2 m-0">{home ? 'Ask Veritas' : 'Compose & Dispatch'}</h2>
 
+        <div>
+          <label htmlFor="prompt-input" className="mb-1 block text-xs font-bold uppercase text-[#555]">
+            Prompt ({promptText.length} / {MAX_PROMPT_CHARS} chars)
+          </label>
+          <textarea
+            id="prompt-input"
+            rows={home ? 3 : 4}
+            maxLength={MAX_PROMPT_CHARS}
+            value={promptText}
+            onChange={(e) => setPromptText(e.target.value)}
+            onKeyDown={handlePromptKeyDown}
+            placeholder="What would you like to know?"
+            className="w-full rounded-[6px] border border-[#ccc] bg-white p-3 text-sm text-[#1a1a1a]"
+          />
+        </div>
+
+        <div className="flex items-center gap-3">
+          {home && <button type="button" className="min-h-[44px] shrink-0 rounded-md border px-4 font-semibold"
+            disabled={submitting} onClick={() => { setEditingFiles(true); fileDialog.current?.showModal(); }}>
+            Add Files
+          </button>}
+        <button
+          type="submit"
+          disabled={submitting || !isOnline}
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[6px] bg-[#1a1a2e] px-4 text-sm font-semibold text-[#9ecbff] disabled:opacity-50 sm:w-auto"
+        >
+          <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {submitting ? `Dispatching to ${provider}…` : home ? 'Send' : `Dispatch via ${provider} (${model})`}
+        </button>
+        </div>
+        <p className="m-0 text-xs">Enter sends · Shift+Enter adds a line. Send shares the prompt and matched excerpts with {provider}.
+          Live Veritas retrieval is unverified. No canonical writes.</p>
+        <details open={!home}>
+          <summary className="cursor-pointer text-sm font-semibold">Review context and model · {model} · {combinedRetrieval.canonical_hits.length} corpus / {combinedRetrieval.staged_hits.length} staged</summary>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="prompt-provider" className="mb-1 block text-xs font-bold uppercase text-[#555]">
@@ -1130,21 +1238,6 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
               ))}
             </select>
           </div>
-        </div>
-
-        <div>
-          <label htmlFor="prompt-input" className="mb-1 block text-xs font-bold uppercase text-[#555]">
-            Prompt ({promptText.length} / {MAX_PROMPT_CHARS} chars)
-          </label>
-          <textarea
-            id="prompt-input"
-            rows={4}
-            maxLength={MAX_PROMPT_CHARS}
-            value={promptText}
-            onChange={(e) => setPromptText(e.target.value)}
-            placeholder="Ask a read-only analytical question referencing canonical corpus docs and/or staged local files…"
-            className="w-full rounded-[6px] border border-[#ccc] bg-white p-3 text-sm text-[#1a1a1a]"
-          />
         </div>
 
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:items-end">
@@ -1218,14 +1311,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
           </div>
         </div>
 
-        <button
-          type="submit"
-          disabled={submitting || !isOnline}
-          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[6px] bg-[#1a1a2e] px-4 text-sm font-semibold text-[#9ecbff] disabled:opacity-50 sm:w-auto"
-        >
-          <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
-          {submitting ? `Dispatching to ${provider}…` : `Dispatch via ${provider} (${model})`}
-        </button>
+        </details>
       </form>
 
       {/* Caller VERIFIED_FACT Stripped Quarantine Notice */}
@@ -1359,6 +1445,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
         </div>
       )}
 
+      {!home && <>
       {/* Step 4 Executable Runtime: Digital Twin Preflight Shadow + Step 5 Package Interfaces (Dry-Run) */}
       <section className="muse-card space-y-3 border-[#1a1a2e]/60 bg-[#f8f9fc]">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1811,6 +1898,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
           </div>
         )}
       </section>
+      </>}
     </div>
   );
 };
