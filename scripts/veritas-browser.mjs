@@ -32,16 +32,33 @@ try {
     console.log('Testing', path); await page.goto('http://localhost/'+path);
     await input.waitFor();
     assert.equal(await input.count(),1);
-    assert.ok((await panel.locator('strong').innerText()).startsWith(title),path);
+    assert.ok((await panel.locator('div[aria-live] strong').innerText()).startsWith(title),path);
     assert.equal(await panel.locator('.vs-map button').count(),9);
     assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth));
     for(const lang of ['en','hi']) {
-      const copy = await panel.locator(lang==='hi'?'p[lang=hi]':'p:first-of-type').innerText();
-      await panel.locator('button[lang='+lang+']').click();
+      const copy = await panel.locator('div[aria-live]').locator(lang==='hi'?'p[lang=hi]':'p:first-of-type').innerText();
+      await panel.locator(':scope > button[lang='+lang+']').click();
       assert.equal(await input.inputValue(),copy);
       assert.ok(await input.evaluate(el=>el===document.activeElement));
       await input.fill('');
     }
+  }
+  await page.goto('http://localhost/library');
+  const source = panel.locator('.vs-source');
+  for (const lang of ['en','hi']) {
+    await source.getByRole('button',{name:/Read source/}).click();
+    await source.getByRole('status').waitFor();
+    const quote = await source.locator('blockquote').textContent();
+    const link = await source.locator('a').getAttribute('href');
+    assert.match(link, /AGENTS.md#L383-L394$/);
+    assert.match(quote, /SOURCE_REPORTED/);
+    assert.equal(await input.inputValue(),'');
+    await source.getByRole('button',{name:lang==='en'?'Ask with source':'स्रोत के साथ पूछें'}).click();
+    const draft = await input.inputValue();
+    assert.ok(draft.includes(quote) && draft.includes(link));
+    assert.ok(draft.startsWith(lang==='en'?'How can I':'मैं मूल'));
+    assert.ok(await input.evaluate(el=>el===document.activeElement));
+    await input.fill('');
   }
   await page.goto('http://localhost/');
   for(const id of ['I','II','III','IV','V','VI','VII','VIII','IX']) {
@@ -49,7 +66,7 @@ try {
       await page.locator('#veritas-'+id).press(lang==='hi'?'Space':'Enter');
       assert.equal(await page.locator('#veritas-'+id).getAttribute('aria-pressed'),'true');
       assert.equal(await input.inputValue(),'');
-      await panel.locator('button[lang='+lang+']').click();
+      await panel.locator(':scope > button[lang='+lang+']').click();
       assert.equal(/[\u0900-\u097F]/.test(await input.inputValue()) || lang==='en',true);
       await input.fill('');
     }

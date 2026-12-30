@@ -1,3 +1,4 @@
+import { passageDigest, readVenusPassage, venusDraft } from '../utils/venusPassage';
 import { useState } from 'react';
 import { ideas } from './EarthboundIdeas';
 import './veritas.css';
@@ -53,5 +54,40 @@ export function VeritasPromptEngine({ current, landing, choose }: {
     </div>
     <button type="button" lang="en" onClick={() => choose(en)}>Edit in English</button>
     <button type="button" lang="hi" onClick={() => choose(hi)}>हिंदी में लिखें</button>
+    {ideas[index]?.id === 'VI' && <VenusEvidence choose={choose} />}
   </section>;
+}
+
+function VenusEvidence({ choose }: { choose: (draft: string) => void }) {
+  const [state, setState] = useState<'idle' | 'loading' | 'failed' | Awaited<ReturnType<typeof readVenusPassage>>>('idle');
+  async function open() {
+    setState('loading');
+    try { setState(await readVenusPassage()); }
+    catch { setState('failed'); }
+  }
+  return <aside className="vs-source" aria-label="Library evidence">
+    <strong>Library example · <span lang="hi">पुस्तकालय का उदाहरण</span></strong>
+    <p>Try a real example separate from the river story. How can I find the original post?</p>
+    <p lang="hi">एक असली उदाहरण देखें। मैं मूल पोस्ट कैसे खोजूँ?</p>
+    {typeof state === 'string' ? <>
+      {state === 'failed' && <p role="alert">UNRESOLVED · Cannot check the excerpt. No passage added.</p>}
+      <button type="button" disabled={state === 'loading'} onClick={open}>
+        Read source · <span lang="hi">स्रोत पढ़ें</span>
+      </button>
+    </> : <>
+      <p role="status">SOURCE_REPORTED · Local copy matches its SHA-256 digest.</p>
+      <blockquote>{state.content}</blockquote>
+      <a href={state.source_locator} target="_blank" rel="noopener noreferrer">Library AGENTS.md · lines 383–394 ↗</a>
+      <details>
+        <summary>Source details · स्रोत विवरण</summary>
+        <p>{state.source_id} · {state.retrieval_timestamp}</p>
+        <p>Commit {state.commit_sha}</p>
+        <p>Excerpt SHA-256 {passageDigest}</p>
+      </details>
+      <p>Include this excerpt and citation in an editable question. Send shares them with your selected provider.</p>
+      <p lang="hi">भेजने पर यह अंश और स्रोत चुनी हुई सेवा को मिलेंगे।</p>
+      <button type="button" onClick={() => choose(venusDraft('en', state))}>Ask with source</button>
+      <button type="button" lang="hi" onClick={() => choose(venusDraft('hi', state))}>स्रोत के साथ पूछें</button>
+    </>}
+  </aside>;
 }

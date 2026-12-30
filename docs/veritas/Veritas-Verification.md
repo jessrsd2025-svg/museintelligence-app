@@ -31,3 +31,11 @@ AGENTS.md defines roles and recovery. Skills.md describes capability contracts. 
 Use the existing five-tool vocabulary. graph_read and provenance_verify need authenticated discovery and independent read receipts. pc001_audit keeps prohibited predicates fail-closed with no substitution. propose_change stays separate from commit_proposal, which remains on HOLD. Gate E3 remains deferred and ACC-004 closed. This UI change makes no canonical graph writes.
 
 Show blue SOURCE_REPORTED, gold GENERATED_ANALYSIS, white VERIFIED_FACT after human verification, and red hollow UNRESOLVED with text labels. Decorative stars convey no evidence status. For a future live read, record the request and response IDs, source locator, revision, passage digest, UTC and provenance receipt separately from the generated answer. Exclude credentials.
+
+## Plate VI follow-up · dated library excerpt
+
+On Library, choose **Read source**, then **Ask with source** or **स्रोत के साथ पूछें**. The source card uses [Library AGENTS.md lines 383–394](https://github.com/jessrsd2025-svg/museintelligence-library/blob/e274753ccc97520ed345a4b03789d8a667dc14d4/AGENTS.md#L383-L394). The bundled excerpt uses LF with no trailing newline. The SHA-256 check compares its bytes against a stored digest. It gives no independent confirmation of the author's claims. The supplied passage describes the library's attribution rules. It contains no river measurements.
+
+The browser uses a pinned local copy. The editable draft includes the source and text. Check the provider and any additional matched excerpts before sending. Send still uses the provider path. The test below runs a separate local MCP path.
+
+With Node 24 and unzip, run `node --test scripts/venus-passage.test.mjs`. It generates a temporary package and exercises the packaged stdio server. The read arguments are `{"scope":"jessrsd_svg","query":"vi-passage-01","max_results":1}`. The server returns the same locator and passage. The test also checks an empty search result, PC-001 rejection, the digest of bundle-data.json, and HOLD after a byte change. The optional jessrsd_svg export includes this record for snapshots at or after its capture time. No live provider, remote graph or authenticated native transport is exercised.

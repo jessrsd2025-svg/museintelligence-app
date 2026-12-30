@@ -12,3 +12,7 @@
   .vs-map { grid-template-columns: repeat(5, 1fr); }
   .vs-map > svg { display: none; }
 }
+.vs-source { border-top: 1px solid #658ab0; margin-top: 12px; padding-top: 6px; overflow-wrap: anywhere; }
+.vs-source a { color: #a6d8ff; text-decoration: underline; }
+.vs-source blockquote { margin: 10px 0; padding-left: 12px; border-left: 3px solid #79bfff; }
+.vs-source summary { padding: 10px 0; cursor: pointer; }

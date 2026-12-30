@@ -1,3 +1,4 @@
+import { readVenusPassage } from '../utils/venusPassage';
 import { VeritasPromptEngine, type Landing } from '../components/VeritasPromptEngine';
 import { DocumentsPage } from './DocumentsPage';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -849,6 +850,19 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
         }))
       : [];
 
+    if (includeJessrsdSvg) {
+      try {
+        const source = await readVenusPassage();
+        // Do not backdate an excerpt into a historical package.
+        if (Date.parse(snapUtc) >= Date.parse(source.retrieval_timestamp)) {
+          svgInputs.push({ ...source, operation: 'READ' });
+        }
+      } catch {
+        setStep4Error('Plate VI passage integrity check unavailable or failed. No bundle generated.');
+        return;
+      }
+    }
+
     // Step 7 Digital Twin Workflow pre-execution gate BEFORE Step 5 package generation
     const preBundleTwin = await evaluateDigitalTwinWorkflow({
       org_id: orgId,
@@ -875,7 +889,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
           source_locator: `github://${c.repoFullName}/${c.path}@${c.commitSha}`,
         })),
         ...svgInputs.map((v) => ({
-          id: `SVG-${v.path}`,
+          id: `SVG-${v.source_id}-${v.path}`,
           path: v.path,
           commit_sha: v.commit_sha,
           source_id: v.source_id,
@@ -1511,7 +1525,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
               onChange={(e) => setIncludeJessrsdSvg(e.target.checked)}
               className="h-4 w-4"
             />
-            Include optional read-only jessrsd_svg corpus inputs (READ above boundary)
+            Include optional read-only jessrsd_svg corpus inputs (including VI for snapshots from 2026-12-30 20:10:53 UTC)
           </label>
         </div>
 
