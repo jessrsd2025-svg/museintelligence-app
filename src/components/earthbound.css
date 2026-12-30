@@ -1,0 +1,37 @@
+.earthbound {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  background: #030913;
+  color: #eef3fc;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.earthbound a:focus-visible { outline: 2px solid #ffdc96; outline-offset: -3px; }
+.earthbound img { display: block; width: 100%; height: auto; }
+.earthbound div { padding: 18px 21px; }
+.earthbound small { color: #90c9ff; font: 600 11px/1.4 system-ui; letter-spacing: .1em; text-transform: uppercase; }
+.earthbound h2 { margin: 7px 0 0; font: 26px/1.14 Georgia, serif; color: #fff3db; }
+.earthbound p { margin: 9px 0 0; font-size: 14px; line-height: 1.48; }
+.earthbound [lang=hi] { color: #e5c48e; margin-top: 4px; }
+.earthbound-window { margin-bottom: 28px; }
+.earthbound-window form { border: 1px solid #b3c4d7; border-radius: 12px; }
+.earthbound-window textarea { font-size: 16px; display: block; }
+.earthbound-window button:enabled { cursor: pointer; }
+.earthbound-window button[type=submit] { background: #123865; color: white; min-width: 110px; }
+@media (max-width: 720px) {
+  .earthbound { grid-template-columns: 1fr; }
+  .earthbound div { padding: 10px 14px 14px; }
+  .earthbound h2 { font-size: 22px; }
+  .earthbound p { margin-top: 5px; font-size: 13px; }
+  .earthbound-window > * { margin-bottom: 8px; }
+  .earthbound-window form > * { margin-bottom: 6px; }
+}
+.prompt-ideas summary { color: #174c81; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 6px 0; }
+.prompt-ideas[open] { width: 100%; }
+.prompt-ideas p { font-size: 13px; color: #41536a; margin-bottom: 6px; }
+.idea-line { display: grid; grid-template-columns: 2rem 1fr 1fr; align-items: center; border-top: 1px solid #dbe3eb; font-size: 14px; }
+.idea-line[data-current=true] { background: #fff3db; }
+.idea-line b { text-align: center; font-family: Georgia,serif; }
+.idea-line button { text-align: left; padding: 6px; color: #123865; min-height: 44px; cursor: pointer; }
+.idea-line button:hover, .idea-line button:focus-visible { background: #dcebf9; text-decoration: underline; }

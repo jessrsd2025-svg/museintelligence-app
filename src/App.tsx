@@ -19,6 +19,8 @@ import { QUARANTINED_CLAIMS, QuarantinedClaim } from './data/appData';
 import { usePWAInstall } from './hooks/usePWAInstall';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 
+import { landingFor } from './components/Earthbound';
+
 interface ParsedLocation {
   route: MainRouteKey;
   selectedDocId: string | null;
@@ -76,6 +78,7 @@ export default function App() {
   const [swRegistered, setSwRegistered] = useState(false);
   const [sessionQuarantined, setSessionQuarantined] = useState<QuarantinedClaim[]>([]);
 
+  const plate = loc.selectedDocId ? undefined : landingFor(loc.route);
   const isOnline = useOnlineStatus();
   const { isInstallable, showIOSHint, install, dismissIOSHint } = usePWAInstall();
 
@@ -139,6 +142,11 @@ export default function App() {
       swRegistered={swRegistered}
       onInstall={install}
     >
+      {plate && (
+        <PromptWindowPage key={loc.route} home plate={plate}
+          onNavigate={navigate} onQuarantineSubmission={handleQuarantineSubmission}
+          isOnline={isOnline} />
+      )}
       {loc.route === 'dashboard' && (
         <>
         <PromptWindowPage

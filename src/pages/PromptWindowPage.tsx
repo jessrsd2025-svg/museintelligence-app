@@ -69,8 +69,12 @@ import {
 } from '../utils/digitalTwinWorkflow';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
 
+import { EarthboundIdeas } from '../components/EarthboundIdeas';
+import { Earthbound, Plate } from '../components/Earthbound';
+
 interface PromptWindowPageProps {
   home?: boolean;
+  plate?: Plate;
   onNavigate: (path: string) => void;
   onQuarantineSubmission?: (claim: QuarantinedClaim) => void;
   isOnline: boolean;
@@ -168,6 +172,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
   onQuarantineSubmission,
   isOnline,
   home = false,
+  plate,
   initialQuery,
 }) => {
   const [blogPosts, setBlogPosts] = useState<LibraryDocEntry[]>([]);
@@ -176,8 +181,8 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
   const [stagedLoadError, setStagedLoadError] = useState<string | null>(null);
   const [selectedStagedIds, setSelectedStagedIds] = useState<Record<string, boolean>>({});
 
-  const [provider, setProvider] = useState<PromptProvider>('gemini');
-  const [model, setModel] = useState<string>(DEFAULT_MODEL_BY_PROVIDER.gemini);
+  const [provider, setProvider] = useState<PromptProvider>(plate ? 'openai' : 'gemini');
+  const [model, setModel] = useState<string>(DEFAULT_MODEL_BY_PROVIDER[provider]);
   const [promptText, setPromptText] = useState('');
   const [retrievalQuery, setRetrievalQuery] = useState(() => (initialQuery || '').trim());
   const [includeCanonical, setIncludeCanonical] = useState(true);
@@ -1005,8 +1010,8 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
   };
 
   return (
-    <div className="space-y-4">
-      {home ? (
+    <div className={plate ? 'earthbound-window space-y-3' : 'space-y-4'}>
+      {plate ? <Earthbound plate={plate} /> : home ? (
         <header className="overflow-hidden rounded-xl bg-[#08172b] text-white">
           <a href="/veritas-home-xi.webp" target="_blank" rel="noopener noreferrer">
             <img className="mx-auto block max-h-[35vh] w-full object-contain"
@@ -1065,7 +1070,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
           {editingFiles && <DocumentsPage stagingOnly onNavigate={onNavigate} onQuarantineSubmission={onQuarantineSubmission} />}
         </dialog>
       )}
-      <details open={!home || stagedFiles.length > 0 || !!stagedLoadError}>
+      <details open={!home || (!plate && stagedFiles.length > 0) || !!stagedLoadError}>
         <summary className="cursor-pointer text-sm font-semibold">Local attachments · {stagedFiles.length} staged</summary>
       {/* Staged Local Attachments via getStagedFiles() read-only selector */}
       <section className="muse-card space-y-2.5" aria-labelledby="staged-attachments-heading">
@@ -1169,7 +1174,15 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
 
       {/* Prompt Composer & Provider / Model Selector */}
       <form onSubmit={(e) => void handleDispatch(e)} className="muse-card space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="muse-h2 m-0">{home ? 'Ask Veritas' : 'Compose & Dispatch'}</h2>
+          {!promptText && !submitting && (
+            <EarthboundIdeas current={plate?.numeral} choose={idea => {
+              setPromptText(idea);
+              document.getElementById('prompt-input')?.focus();
+            }} />
+          )}
+        </div>
 
         <div>
           <label htmlFor="prompt-input" className="mb-1 block text-xs font-bold uppercase text-[#555]">
@@ -1177,12 +1190,12 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
           </label>
           <textarea
             id="prompt-input"
-            rows={home ? 3 : 4}
+            rows={plate ? (promptText.length > 60 ? 5 : 2) : home ? 3 : 4}
             maxLength={MAX_PROMPT_CHARS}
             value={promptText}
             onChange={(e) => setPromptText(e.target.value)}
             onKeyDown={handlePromptKeyDown}
-            placeholder="What would you like to know?"
+            placeholder={plate ? "Ask in English or Hindi…" : "What would you like to know?"}
             className="w-full rounded-[6px] border border-[#ccc] bg-white p-3 text-sm text-[#1a1a1a]"
           />
         </div>
@@ -1201,7 +1214,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
           {submitting ? `Dispatching to ${provider}…` : home ? 'Send' : `Dispatch via ${provider} (${model})`}
         </button>
         </div>
-        <p className="m-0 text-xs">Enter sends · Shift+Enter adds a line. Send shares the prompt and matched excerpts with {provider}.
+        <p className="m-0 text-xs">Enter sends · Shift+Enter adds a line. Send shares the prompt and matched excerpts with {provider === 'openai' ? 'OpenAI' : 'Gemini'}.
           Live Veritas retrieval is unverified. No canonical writes.</p>
         <details open={!home}>
           <summary className="cursor-pointer text-sm font-semibold">Review context and model · {model} · {combinedRetrieval.canonical_hits.length} corpus / {combinedRetrieval.staged_hits.length} staged</summary>
