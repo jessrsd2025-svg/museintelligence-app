@@ -1,3 +1,4 @@
+import { VeritasPromptEngine, type Landing } from '../components/VeritasPromptEngine';
 import { DocumentsPage } from './DocumentsPage';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -75,6 +76,7 @@ import { Earthbound, Plate } from '../components/Earthbound';
 interface PromptWindowPageProps {
   home?: boolean;
   plate?: Plate;
+  landing?: Landing;
   onNavigate: (path: string) => void;
   onQuarantineSubmission?: (claim: QuarantinedClaim) => void;
   isOnline: boolean;
@@ -172,6 +174,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
   onQuarantineSubmission,
   isOnline,
   home = false,
+  landing,
   plate,
   initialQuery,
 }) => {
@@ -1011,7 +1014,7 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
 
   return (
     <div className={plate ? 'earthbound-window space-y-3' : 'space-y-4'}>
-      {plate ? <Earthbound plate={plate} /> : home ? (
+      {landing ? null : plate ? <Earthbound plate={plate} /> : home ? (
         <header className="overflow-hidden rounded-xl bg-[#08172b] text-white">
           <a href="/veritas-home-xi.webp" target="_blank" rel="noopener noreferrer">
             <img className="mx-auto block max-h-[35vh] w-full object-contain"
@@ -1183,6 +1186,13 @@ export const PromptWindowPage: React.FC<PromptWindowPageProps> = ({
             }} />
           )}
         </div>
+
+        {!promptText && !submitting && (
+          <VeritasPromptEngine current={plate?.numeral} landing={landing} choose={draft => {
+            setPromptText(draft);
+            document.getElementById('prompt-input')?.focus();
+          }} />
+        )}
 
         <div>
           <label htmlFor="prompt-input" className="mb-1 block text-xs font-bold uppercase text-[#555]">

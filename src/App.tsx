@@ -79,6 +79,8 @@ export default function App() {
   const [sessionQuarantined, setSessionQuarantined] = useState<QuarantinedClaim[]>([]);
 
   const plate = loc.selectedDocId ? undefined : landingFor(loc.route);
+  const landing = (loc.route === 'documents' || loc.route === 'gates' ||
+    loc.route === 'market' || loc.route === 'github') ? loc.route : undefined;
   const isOnline = useOnlineStatus();
   const { isInstallable, showIOSHint, install, dismissIOSHint } = usePWAInstall();
 
@@ -142,8 +144,8 @@ export default function App() {
       swRegistered={swRegistered}
       onInstall={install}
     >
-      {plate && (
-        <PromptWindowPage key={loc.route} home plate={plate}
+      {(plate || landing) && (
+        <PromptWindowPage key={loc.route} home plate={plate} landing={landing}
           onNavigate={navigate} onQuarantineSubmission={handleQuarantineSubmission}
           isOnline={isOnline} />
       )}

@@ -1,0 +1,14 @@
+.veritas-stars { background: #091a30; color: #edf6ff; padding: 12px; border-radius: 12px; font: 15px/1.45 system-ui; }
+.veritas-stars p { margin: 5px 0; color: #d1e4fa; }
+.veritas-stars strong { display: block; margin-top: 6px; color: #ffe2a1; }
+.veritas-stars button { color: #d6ecff; cursor: pointer; min-height: 44px; background: transparent; border: 1px solid #658ab0; border-radius: 8px; padding: 6px 10px; margin: 5px 6px 0 0; }
+.veritas-stars button:is(:hover,[aria-pressed=true]) { color: #ffde92; background: #204160; }
+.veritas-stars button:focus-visible { outline: 2px solid white; outline-offset: -2px; }
+.vs-map { display: grid; position: relative; grid-template-columns: repeat(9, 1fr); }
+.vs-map > svg { position: absolute; width: 100%; height: 56px; pointer-events: none; }
+.vs-map button { position: relative; border: 0; margin: 0; padding: 4px 0; font: bold 14px Georgia,serif; }
+.vs-map button svg { display: block; width: 30px; margin: auto; }
+@media(max-width: 560px) {
+  .vs-map { grid-template-columns: repeat(5, 1fr); }
+  .vs-map > svg { display: none; }
+}
