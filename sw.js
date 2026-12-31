@@ -1,12 +1,13 @@
 /* MuseIntelligence ICD203 Service Worker — Cache-first app shell, network-first data, cache-on-open markdowns.
  * No background sync, no push notifications, no background execution.
  */
-const SHELL_CACHE = 'museintelligence-v1';
+const SHELL_CACHE = 'museintelligence-shell-96261a4b27';
 const DOCS_CACHE = 'museintelligence-docs-v1';
 const DATA_CACHE = 'museintelligence-data-v1';
 const ACTIVE_CACHES = [SHELL_CACHE, DOCS_CACHE, DATA_CACHE];
 
 const SHELL_ASSETS = [
+  '/museintelligence-app/veritas-home-xi.webp',
   '/museintelligence-app/',
   '/museintelligence-app/index.html',
   '/museintelligence-app/manifest.json',
@@ -18,8 +19,8 @@ const SHELL_ASSETS = [
   '/museintelligence-app/pwa-maskable-512x512.png',
   '/museintelligence-app/apple-touch-icon.png',
   '/museintelligence-app/data/library-index.json',
-  '/museintelligence-app/assets/index-BXLWm5K4.css',
-  '/museintelligence-app/assets/index-DzVfMbBw.js',
+  '/museintelligence-app/assets/veritas-4074001064.css',
+  '/museintelligence-app/assets/veritas-2f19282435.js',
   // (FIX 2026-12-06, error #4: replaced at build time by
   // scripts/generate-sw-precache.mjs with the hashed Vite output bundles
   // '/museintelligence-app/assets/index-*.js' and '*.css', so a first-visit
@@ -33,7 +34,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(SHELL_ASSETS))
+      .then((cache) => cache.addAll(SHELL_ASSETS.map(url=>new Request(url,{cache:'reload'}))))
       .then(() => self.skipWaiting())
   );
 });
@@ -47,7 +48,7 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => !ACTIVE_CACHES.includes(key))
+            .filter((key) => (key === 'museintelligence-v1' || key.startsWith('museintelligence-shell-')) && !ACTIVE_CACHES.includes(key))
             .map((key) => caches.delete(key))
         )
       )
@@ -70,7 +71,7 @@ function isStaticShellAsset(url) {
     url.pathname === '/museintelligence-app/manifest.json' ||
     url.pathname === '/museintelligence-app/icon.svg' ||
     url.pathname === '/museintelligence-app/data/library-index.json' ||
-    url.pathname.endsWith('.png') ||
+    url.pathname.endsWith('.png') || url.pathname.endsWith('.webp') ||
     url.pathname.endsWith('.css') ||
     url.pathname.endsWith('.js') ||
     url.pathname.endsWith('.woff2')
@@ -155,7 +156,7 @@ self.addEventListener('fetch', (event) => {
       (async () => {
         try {
           const networkResp = await fetch(request);
-          if (networkResp.ok) {
+          if (networkResp.ok && networkResp.headers.get("content-type")?.includes("text/html") && !url.pathname.includes("/prompt-window/")) {
             const cache = await caches.open(SHELL_CACHE);
             // FIX 2026-12-06 (error #9): await the write so a failed put
             // surfaces instead of racing the response.
@@ -204,7 +205,7 @@ self.addEventListener('fetch', (event) => {
         const cache = await caches.open(DATA_CACHE);
         try {
           const networkResp = await fetch(request);
-          if (networkResp.ok) {
+          if (networkResp.ok && networkResp.headers.get("content-type")?.includes("text/html") && !url.pathname.includes("/prompt-window/")) {
             const bodyText = await networkResp.clone().text();
             const cachedAt = new Date().toISOString();
             const headers = new Headers(networkResp.headers);
