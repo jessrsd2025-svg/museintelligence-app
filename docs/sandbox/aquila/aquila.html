@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platelet VI · Aquila — Follow One Star / एक तारे की राह (jessrsd_svg)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter + Noto Sans Devanagari for crisp English & Hindi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    if (window.tailwind) tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            obsidian: '#060b16',
+            celestial: '#0c1425',
+            nebula: '#131f38',
+            starlight: '#e2e8f0'
+          }
+        }
+      }
+    };
+  </script>
+<style>.hidden,[hidden]{display:none!important} button:disabled{opacity:.5;cursor:not-allowed}</style>
+</head>
+<body class="bg-obsidian text-slate-200 font-sans antialiased min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-100">
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-sky-400/40 bg-celestial/95 px-4 py-3 text-sm text-sky-100 shadow-2xl backdrop-blur-md transition-all">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-block h-2 w-2 rounded-full bg-sky-400"></span>
+      <span id="toast-message">Action completed.</span>
+    </div>
+  </div>
+
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-500/10 text-amber-300 font-bold text-sm tracking-wider">
+          VI
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-semibold tracking-tight text-white truncate">
+              Platelet VI · Aquila — Follow One Star
+            </h1>
+            <span class="text-sm sm:text-base font-medium text-sky-300/90">एक तारे की राह</span>
+          </div>
+          <p class="text-xs text-slate-400 truncate">
+            Renderings of Strategic Dynamics · January 1, 2027 · Signed <span class="font-mono text-amber-300/90">jessrsd_svg</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-open-receipt" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-nebula/80 px-3 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:border-sky-400/50 hover:text-white transition cursor-pointer">
+          <svg class="h-4 w-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Handoff Receipt</span>
+        </button>
+        <button id="btn-download-svg" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-500/15 px-3 py-2 text-xs sm:text-sm font-medium text-sky-200 hover:bg-sky-500/25 hover:text-white transition cursor-pointer">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span class="hidden sm:inline">Download Native SVG</span>
+          <span class="sm:hidden">SVG</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Three-Zone Workspace -->
+  <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-4 sm:px-6 lg:px-8 space-y-5">
+
+    <!-- Top Grid: Zone 1 (Constellation Canvas) + Zone 2 (Docked Evidence Card) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- ZONE 1: CONSTELLATION CANVAS -->
+      <section aria-label="Aquila Constellation Knowledge Graph" class="lg:col-span-7 flex flex-col gap-3">
+        <div class="rounded-2xl border border-slate-800 bg-celestial/90 p-2 sm:p-3 shadow-2xl overflow-hidden">
+          <div class="flex items-center justify-between px-2 pb-2 text-xs text-slate-400">
+            <span class="font-medium text-slate-300">Zone 1 · Native SVG Constellation Canvas</span>
+            <span>Select a star to inspect its record</span>
+          </div>
+
+          <!-- Responsive Native SVG Container -->
+          <div class="relative w-full overflow-hidden rounded-xl border border-slate-800/90 bg-obsidian">
+            <svg id="jessrsd_svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" class="w-full h-auto block select-none" role="img" aria-label="Platelet VI Aquila Knowledge Graph Constellation signed jessrsd_svg">
+              <defs>
+                <!-- Deep Space Background Gradient -->
+                <radialGradient id="bg-cosmos" cx="52%" cy="46%" r="68%">
+                  <stop offset="0%" stop-color="#111d38" />
+                  <stop offset="55%" stop-color="#091022" />
+                  <stop offset="100%" stop-color="#050914" />
+                </radialGradient>
+
+                <!-- Glow Filters -->
+                <filter id="glow-gold" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="glow-red" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="4.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="glow-edge" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="2.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+
+                <!-- Arrow Markers for Directional Evidentiary Edges -->
+                <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" />
+                </marker>
+                <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" />
+                </marker>
+                <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f43f5e" />
+                </marker>
+              </defs>
+
+              <!-- Background Cosmos -->
+              <rect width="900" height="560" fill="url(#bg-cosmos)" />
+
+              <!-- Subtle Celestial Grid & Starfield -->
+              <g id="layer-starfield" opacity="0.55">
+                <circle cx="72" cy="118" r="1.1" fill="#cbd5e1" />
+                <circle cx="148" cy="72" r="1.4" fill="#94a3b8" />
+                <circle cx="215" cy="145" r="0.9" fill="#e2e8f0" />
+                <circle cx="310" cy="68" r="1.2" fill="#cbd5e1" />
+                <circle cx="420" cy="54" r="1.5" fill="#7dd3fc" opacity="0.7" />
+                <circle cx="535" cy="82" r="1.0" fill="#cbd5e1" />
+                <circle cx="640" cy="62" r="1.3" fill="#e2e8f0" />
+                <circle cx="760" cy="95" r="1.1" fill="#94a3b8" />
+                <circle cx="835" cy="142" r="1.4" fill="#cbd5e1" />
+                <circle cx="88" cy="285" r="1.2" fill="#94a3b8" />
+                <circle cx="165" cy="390" r="1.0" fill="#cbd5e1" />
+                <circle cx="280" cy="435" r="1.3" fill="#7dd3fc" opacity="0.6" />
+                <circle cx="465" cy="450" r="1.1" fill="#cbd5e1" />
+                <circle cx="610" cy="420" r="1.2" fill="#94a3b8" />
+                <circle cx="790" cy="365" r="1.4" fill="#cbd5e1" />
+                <circle cx="845" cy="260" r="1.0" fill="#e2e8f0" />
+                <circle cx="385" cy="122" r="0.9" fill="#e2e8f0" />
+                <circle cx="585" cy="152" r="1.0" fill="#cbd5e1" />
+                <circle cx="705" cy="215" r="0.9" fill="#94a3b8" />
+                <circle cx="122" cy="210" r="1.1" fill="#cbd5e1" />
+              </g>
+
+              <!-- DECORATIVE AQUILA CONSTELLATION LINES (No Evidentiary Meaning) -->
+              <g id="layer-decorative-aquila" opacity="0.32" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 5" fill="none">
+                <!-- Eagle Wings & Spine -->
+                <line x1="170" y1="225" x2="315" y2="170" />
+                <line x1="315" y1="170" x2="455" y2="130" />
+                <line x1="455" y1="130" x2="625" y2="145" />
+                <line x1="625" y1="145" x2="775" y2="195" />
+                <line x1="315" y1="170" x2="445" y2="270" />
+                <line x1="445" y1="270" x2="545" y2="375" />
+                <line x1="445" y1="270" x2="325" y2="385" />
+                <line x1="625" y1="145" x2="445" y2="270" />
+              </g>
+
+              <!-- Decorative Reference Stars (Non-Evidentiary Asterism Markers) -->
+              <g id="layer-decorative-stars" fill="#94a3b8" opacity="0.55" font-family="Inter, sans-serif" font-size="10">
+                <circle cx="170" cy="225" r="2.5" />
+                <text x="148" y="242" fill="#64748b">Deneb el Okab</text>
+                <circle cx="315" cy="170" r="2.8" />
+                <text x="295" y="156" fill="#64748b">Tarazed</text>
+                <circle cx="455" cy="130" r="3.2" fill="#cbd5e1" />
+                <text x="442" y="114" fill="#94a3b8">Altair</text>
+                <circle cx="625" cy="145" r="2.6" />
+                <text x="615" y="131" fill="#64748b">Alshain</text>
+                <circle cx="775" cy="195" r="2.4" />
+                <text x="745" y="182" fill="#64748b">Theta Aql</text>
+                <circle cx="445" cy="270" r="2.4" />
+                <text x="456" y="274" fill="#64748b">Delta Aql</text>
+                <circle cx="325" cy="385" r="2.2" />
+                <text x="292" y="402" fill="#64748b">Lambda Aql</text>
+                <circle cx="545" cy="375" r="2.2" />
+                <text x="556" y="382" fill="#64748b">Eta Aql</text>
+              </g>
+
+              <!-- EVIDENTIARY CONNECTING LINES (Directional, Labeled) -->
+              <g id="layer-evidentiary-edges">
+                <!-- Edge 1: AQ-CLAIM-01 -> AQ-PASSAGE-01 (SUPPORTED_BY) -->
+                <g class="evidence-edge transition-opacity duration-200" data-from="AQ-CLAIM-01" data-to="AQ-PASSAGE-01">
+                  <line x1="286" y1="228" x2="492" y2="205" stroke="#fbbf24" stroke-width="2.6" filter="url(#glow-edge)" marker-end="url(#arrow-amber)" />
+                  <rect x="333" y="196" width="114" height="22" rx="11" fill="#0c1425" stroke="#fbbf24" stroke-width="1.2" />
+                  <text x="390" y="211" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">SUPPORTED_BY</text>
+                </g>
+
+                <!-- Edge 2: AQ-PASSAGE-01 -> AQ-SOURCE-01 (SOURCE_LOCATOR) -->
+                <g class="evidence-edge transition-opacity duration-200" data-from="AQ-PASSAGE-01" data-to="AQ-SOURCE-01">
+                  <line x1="548" y1="215" x2="682" y2="306" stroke="#38bdf8" stroke-width="2.6" filter="url(#glow-edge)" marker-end="url(#arrow-sky)" />
+                  <rect x="562" y="250" width="122" height="22" rx="11" fill="#0c1425" stroke="#38bdf8" stroke-width="1.2" />
+                  <text x="623" y="265" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">SOURCE_LOCATOR</text>
+                </g>
+
+                <!-- Edge 3: AQ-CLAIM-01 -> AQ-OPEN-01 (EXECUTION_UNVERIFIED) -->
+                <g class="evidence-edge transition-opacity duration-200" data-from="AQ-CLAIM-01" data-to="AQ-OPEN-01">
+                  <line x1="274" y1="256" x2="365" y2="350" stroke="#f43f5e" stroke-width="2.4" stroke-dasharray="6 4" filter="url(#glow-edge)" marker-end="url(#arrow-rose)" />
+                  <rect x="234" y="294" width="154" height="22" rx="11" fill="#0c1425" stroke="#f43f5e" stroke-width="1.2" />
+                  <text x="311" y="309" text-anchor="middle" fill="#fecdd3" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600">EXECUTION_UNVERIFIED</text>
+                </g>
+              </g>
+
+              <!-- INTERACTIVE EVIDENCE STARS -->
+              <g id="layer-evidence-stars">
+
+                <!-- STAR 1: AQ-CLAIM-01 (Gold · Golden Egg · GENERATED_ANALYSIS) -->
+                <g id="star-AQ-CLAIM-01" class="evidence-star cursor-pointer" data-id="AQ-CLAIM-01" role="button" tabindex="0" aria-label="Select Claim Star AQ-CLAIM-01">
+                  <!-- Selection Halo -->
+                  <circle class="selection-halo" cx="255" cy="232" r="34" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.95" />
+                  <!-- Outer Glow -->
+                  <circle cx="255" cy="232" r="24" fill="#f59e0b" opacity="0.18" filter="url(#glow-gold)" />
+                  <!-- Star Core Circle -->
+                  <circle cx="255" cy="232" r="21" fill="#1c1917" stroke="#fbbf24" stroke-width="2.4" />
+                  <!-- Golden Egg Emblem -->
+                  <path d="M255 219 C248.5 219 245 227.5 245 234.5 C245 241 249.5 245 255 245 C260.5 245 265 241 265 234.5 C265 227.5 261.5 219 255 219 Z" fill="#fbbf24" />
+                  <path d="M252 224 C250 226 249 230 249.5 234" stroke="#fef3c7" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                  <!-- Labels -->
+                  <text x="255" y="269" text-anchor="middle" fill="#fde68a" font-family="Inter, sans-serif" font-size="12" font-weight="700">CLAIM</text>
+                  <text x="255" y="283" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">AQ-CLAIM-01</text>
+                </g>
+
+                <!-- STAR 2: AQ-PASSAGE-01 (Blue · OODA Owl · SOURCE_REPORTED) -->
+                <g id="star-AQ-PASSAGE-01" class="evidence-star cursor-pointer" data-id="AQ-PASSAGE-01" role="button" tabindex="0" aria-label="Select Passage Star AQ-PASSAGE-01">
+                  <circle class="selection-halo" cx="525" cy="200" r="34" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 4" opacity="0" />
+                  <circle cx="525" cy="200" r="24" fill="#0ea5e9" opacity="0.18" filter="url(#glow-blue)" />
+                  <circle cx="525" cy="200" r="21" fill="#0c192c" stroke="#38bdf8" stroke-width="2.4" />
+                  <!-- OODA Owl Emblem -->
+                  <g fill="none" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M515 192 L519 195 L531 195 L535 192" />
+                    <circle cx="520" cy="200" r="3.6" fill="#0ea5e9" stroke="#e0f2fe" />
+                    <circle cx="530" cy="200" r="3.6" fill="#0ea5e9" stroke="#e0f2fe" />
+                    <circle cx="520" cy="200" r="1.2" fill="#0c192c" stroke="none" />
+                    <circle cx="530" cy="200" r="1.2" fill="#0c192c" stroke="none" />
+                    <path d="M523.5 204.5 L525 207.5 L526.5 204.5" stroke="#fde68a" />
+                  </g>
+                  <text x="525" y="167" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="12" font-weight="700">PASSAGE</text>
+                  <text x="525" y="153" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">AQ-PASSAGE-01</text>
+                </g>
+
+                <!-- STAR 3: AQ-SOURCE-01 (Blue · OODA Owl · SOURCE_REPORTED) -->
+                <g id="star-AQ-SOURCE-01" class="evidence-star cursor-pointer" data-id="AQ-SOURCE-01" role="button" tabindex="0" aria-label="Select Source Star AQ-SOURCE-01">
+                  <circle class="selection-halo" cx="710" cy="322" r="34" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 4" opacity="0" />
+                  <circle cx="710" cy="322" r="24" fill="#0ea5e9" opacity="0.18" filter="url(#glow-blue)" />
+                  <circle cx="710" cy="322" r="21" fill="#0c192c" stroke="#38bdf8" stroke-width="2.4" />
+                  <!-- OODA Owl Emblem -->
+                  <g fill="none" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M700 314 L704 317 L716 317 L720 314" />
+                    <circle cx="705" cy="322" r="3.6" fill="#0ea5e9" stroke="#e0f2fe" />
+                    <circle cx="715" cy="322" r="3.6" fill="#0ea5e9" stroke="#e0f2fe" />
+                    <circle cx="705" cy="322" r="1.2" fill="#0c192c" stroke="none" />
+                    <circle cx="715" cy="322" r="1.2" fill="#0c192c" stroke="none" />
+                    <path d="M708.5 326.5 L710 329.5 L711.5 326.5" stroke="#fde68a" />
+                  </g>
+                  <text x="710" y="359" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="12" font-weight="700">SOURCE</text>
+                  <text x="710" y="373" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">AQ-SOURCE-01</text>
+                </g>
+
+                <!-- STAR 4: AQ-OPEN-01 (Red Hollow · UNRESOLVED) -->
+                <g id="star-AQ-OPEN-01" class="evidence-star cursor-pointer" data-id="AQ-OPEN-01" role="button" tabindex="0" aria-label="Select Open Question Star AQ-OPEN-01">
+                  <circle class="selection-halo" cx="388" cy="374" r="34" fill="none" stroke="#f43f5e" stroke-width="2.2" stroke-dasharray="5 4" opacity="0" />
+                  <circle cx="388" cy="374" r="24" fill="#f43f5e" opacity="0.14" filter="url(#glow-red)" />
+                  <!-- Crimson Hollow Ring Emblem -->
+                  <circle cx="388" cy="374" r="19" fill="#060b16" stroke="#f43f5e" stroke-width="3.2" />
+                  <circle cx="388" cy="374" r="11" fill="none" stroke="#fda4af" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <text x="388" y="378.5" text-anchor="middle" fill="#fda4af" font-family="Inter, sans-serif" font-size="13" font-weight="700">?</text>
+                  <text x="388" y="411" text-anchor="middle" fill="#fecdd3" font-family="Inter, sans-serif" font-size="12" font-weight="700">OPEN QUESTION</text>
+                  <text x="388" y="425" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">AQ-OPEN-01</text>
+                </g>
+              </g>
+
+              <!-- TOP-LEFT TITLE CARTOUCHE -->
+              <g id="layer-cartouche" transform="translate(22, 20)">
+                <rect x="0" y="0" width="328" height="58" rx="10" fill="#0c1425" fill-opacity="0.88" stroke="#334155" stroke-width="1.1" />
+                <text x="14" y="23" fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="0.06em">PLATELET VI · AQUILA</text>
+                <text x="14" y="44" fill="#7dd3fc" font-family="Inter, Noto Sans Devanagari, sans-serif" font-size="12" font-weight="500">Follow One Star · एक तारे की राह</text>
+              </g>
+
+              <!-- EMBEDDED MINIMAL EVIDENCE LEGEND (Self-Contained for SVG Export) -->
+              <g id="layer-svg-legend" transform="translate(22, 466)">
+                <rect x="0" y="0" width="548" height="74" rx="10" fill="#0c1425" fill-opacity="0.88" stroke="#1e293b" stroke-width="1.1" />
+                <text x="14" y="20" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.05em">EVIDENCE LEGEND · DECORATIVE LINES CARRY NO EVIDENTIARY MEANING</text>
+
+                <!-- Blue -->
+                <circle cx="22" cy="40" r="5" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1" />
+                <text x="33" y="44" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="10">SOURCE_REPORTED</text>
+
+                <!-- Gold -->
+                <circle cx="164" cy="40" r="5" fill="#fbbf24" stroke="#fef3c7" stroke-width="1" />
+                <text x="175" y="44" fill="#fef3c7" font-family="ui-monospace, monospace" font-size="10">GENERATED_ANALYSIS</text>
+
+                <!-- White -->
+                <circle cx="322" cy="40" r="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+                <text x="333" y="44" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="10">VERIFIED_FACT</text>
+
+                <!-- Red Hollow -->
+                <circle cx="448" cy="40" r="5" fill="#060b16" stroke="#f43f5e" stroke-width="2" />
+                <text x="459" y="44" fill="#fecdd3" font-family="ui-monospace, monospace" font-size="10">UNRESOLVED</text>
+
+                <text x="14" y="63" fill="#64748b" font-family="Inter, sans-serif" font-size="9.5">PC-001 FAIL-CLOSED · Reject &amp; quarantine prohibited relationships; never relabel as generic link.</text>
+              </g>
+
+              <!-- BOTTOM-RIGHT SIGNATURE -->
+              <g id="layer-signature" transform="translate(612, 494)">
+                <rect x="0" y="0" width="266" height="46" rx="10" fill="#0c1425" fill-opacity="0.88" stroke="#334155" stroke-width="1.1" />
+                <text x="252" y="20" text-anchor="end" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="12" font-weight="700">jessrsd_svg</text>
+                <text x="252" y="36" text-anchor="end" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">Renderings of Strategic Dynamics · Jan 1, 2027</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Compact 4-Tier Evidence Legend & PC-001 Guardrail Card -->
+        <div class="rounded-2xl border border-slate-800 bg-celestial/80 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Evidence Legend (Color + Emblem + Text)</h2>
+            <span class="rounded-full border border-slate-700 bg-obsidian px-2.5 py-0.5 text-[11px] text-slate-400">
+              Decorative lines carry no evidentiary meaning
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="flex items-start gap-2.5 rounded-xl border border-sky-500/25 bg-sky-950/20 p-2.5">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-500/20 border border-sky-400 text-sky-300 font-bold" title="Blue OODA Owl">🦉</span>
+              <div>
+                <div class="font-mono font-semibold text-sky-300">SOURCE_REPORTED</div>
+                <div class="text-slate-400">Blue · OODA Owl — What a source says.</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-950/20 p-2.5">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 font-bold" title="Gold Golden Egg">🥚</span>
+              <div>
+                <div class="font-mono font-semibold text-amber-300">GENERATED_ANALYSIS</div>
+                <div class="text-slate-400">Gold · Golden Egg — Interpretation or recommendation.</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 rounded-xl border border-slate-400/30 bg-slate-800/30 p-2.5">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 border border-white text-white font-bold" title="White Aquintus Eagle">🦅</span>
+              <div>
+                <div class="font-mono font-semibold text-white">VERIFIED_FACT</div>
+                <div class="text-slate-400">White · Aquintus Eagle — Reserved for human-reviewed facts.</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-950/20 p-2.5">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-obsidian border-2 border-rose-500 text-rose-400 font-bold text-[11px]" title="Red Hollow">○</span>
+              <div>
+                <div class="font-mono font-semibold text-rose-300">UNRESOLVED</div>
+                <div class="text-slate-400">Red Hollow — Missing or disputed evidence.</div>
+              </div>
+            </div>
+          </div>
+          <p class="rounded-xl border border-rose-500/20 bg-rose-950/15 px-3 py-2 text-xs text-rose-200/90">
+            <strong class="font-semibold text-rose-300">PC-001 Policy:</strong> Reject and quarantine prohibited relationships under PC-001. Never relabel them as a generic link.
+          </p>
+        </div>
+      </section>
+
+      <!-- ZONE 2: DOCKED EVIDENCE CARD (Always Visible) -->
+      <section aria-label="Docked Evidence Inspector" class="lg:col-span-5 flex flex-col gap-3">
+        <!-- Reader Question Banner -->
+        <div class="rounded-2xl border border-sky-500/30 bg-gradient-to-br from-sky-950/50 to-celestial p-4 shadow-lg">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-sky-300 mb-1">Reader Question</div>
+          <p class="text-sm sm:text-base font-medium text-white leading-snug">
+            “Did Jesse propose provenance verification, and do we know whether it ran?”
+          </p>
+        </div>
+
+        <!-- Active Star Record Card -->
+        <div class="rounded-2xl border border-slate-800 bg-celestial/95 p-4 sm:p-5 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Zone 2 · Docked Evidence Card</div>
+              <div class="flex items-center gap-2 mt-1">
+                <span id="card-id" class="font-mono text-sm font-bold text-white">AQ-CLAIM-01</span>
+                <span id="card-role" class="text-xs text-slate-400">· Claim</span>
+              </div>
+            </div>
+            <!-- Tier Badge -->
+            <span id="card-tier-badge" class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1 font-mono text-xs font-semibold text-amber-200">
+              <span id="card-tier-icon">🥚</span>
+              <span id="card-tier-text">GENERATED_ANALYSIS</span>
+            </span>
+          </div>
+
+          <!-- Verbatim Record Content -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-medium text-slate-400">Record Content</div>
+            <p id="card-content" class="rounded-xl border border-slate-800 bg-obsidian/80 p-3.5 text-sm text-slate-100 leading-relaxed"></p>
+          </div>
+
+          <!-- Pinned Supporting Passage (Visible alongside Claim per Suggested Handoff) -->
+          <div id="pinned-passage-box" class="rounded-xl border border-sky-500/30 bg-sky-950/20 p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-300">Pinned Supporting Passage (Dec 30, 2026)</span>
+              <span class="font-mono text-[10px] text-sky-200/80">SOURCE_REPORTED</span>
+            </div>
+            <blockquote class="text-xs sm:text-sm italic text-sky-100/95 leading-relaxed">
+              “Create a Veritas prompt link connecting MCP Apps, native SVG constellations, provenance_verify and interactive knowledge graph evidence.”
+            </blockquote>
+            <div class="font-mono text-[11px] text-slate-400">
+              Locator: RSD-EARTHBOUND-PROMPT-LINKS-20261230-001:msg-06
+            </div>
+          </div>
+
+          <!-- Source Locator -->
+          <div class="space-y-1">
+            <div class="text-xs font-medium text-slate-400">Source Locator</div>
+            <div id="card-locator" class="font-mono text-xs text-sky-300 break-all rounded-lg bg-obsidian/70 border border-slate-800/80 px-3 py-2"></div>
+          </div>
+
+          <!-- Connected Relationships -->
+          <div class="space-y-2">
+            <div class="text-xs font-medium text-slate-400">Connected Evidentiary Relationships</div>
+            <div id="card-relations" class="space-y-2"></div>
+          </div>
+
+          <!-- Suggested Handoff Guidance -->
+          <div class="rounded-xl border border-amber-500/25 bg-amber-950/15 p-3.5 space-y-1">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">Suggested Handoff</div>
+            <p class="text-xs text-amber-100/90 leading-relaxed">
+              Keep the passage visible beside the claim. Show provenance verification as proposed. Leave execution unresolved until a matching tool receipt is available.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ZONE 3: CALL FOR TOOLS, ABBREVIATED INSTRUCTIONS & EDITABLE BILINGUAL PROMPT TRAY -->
+    <section aria-label="Call for Tools and Editable Prompt Tray" class="rounded-2xl border border-slate-800 bg-celestial/95 shadow-2xl overflow-hidden">
+      <!-- Tray Header (Collapsible on mobile, always accessible) -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-4 py-3 sm:px-5 bg-nebula/50">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-300">Zone 3 · Call for Tools &amp; Editable Prompt Tray</span>
+          <span class="hidden sm:inline-block rounded-full border border-amber-400/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] text-amber-200">
+            Drafting Only · No Live Execution
+          </span>
+        </div>
+        <button id="btn-toggle-tray" type="button" aria-expanded="true" class="sm:hidden inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-obsidian px-2.5 py-1 text-xs font-medium text-slate-300">
+          <span id="tray-toggle-label">Collapse</span>
+        </button>
+      </div>
+
+      <div id="tray-body" class="p-4 sm:p-5 space-y-5">
+        <!-- Strict Guardrail Banner -->
+        <div class="flex items-start gap-2.5 rounded-xl border border-sky-500/30 bg-sky-950/25 px-3.5 py-2.5 text-xs text-sky-100">
+          <span class="mt-0.5 text-sky-400 font-bold">ℹ</span>
+          <p>
+            <strong>Strict Guardrail:</strong> Selecting a star or opening Call for Tools drafts a prompt. Neither action submits it or invokes a tool.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left Controls: Abbreviated Instructions + Call for Tools -->
+          <div class="lg:col-span-6 space-y-5">
+            <!-- Abbreviated Instructions -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Abbreviated Instructions</h3>
+                <span class="text-[11px] text-slate-400">Tap to draft prompt</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" data-instruction="retrieve" class="instruction-btn text-left rounded-xl border border-slate-700/80 bg-obsidian/80 p-3 hover:border-sky-400/60 hover:bg-nebula/80 transition cursor-pointer">
+                  <div class="text-xs font-semibold text-white">Retrieve. Trace</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Find the relevant passage and show its origin.</div>
+                </button>
+                <button type="button" data-instruction="verify" class="instruction-btn text-left rounded-xl border border-slate-700/80 bg-obsidian/80 p-3 hover:border-sky-400/60 hover:bg-nebula/80 transition cursor-pointer">
+                  <div class="text-xs font-semibold text-white">Verify. Compare</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Show what can be checked and where accounts differ.</div>
+                </button>
+                <button type="button" data-instruction="analyze" class="instruction-btn text-left rounded-xl border border-slate-700/80 bg-obsidian/80 p-3 hover:border-sky-400/60 hover:bg-nebula/80 transition cursor-pointer">
+                  <div class="text-xs font-semibold text-white">Analyze. Recommend</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Explain what the evidence supports and suggest a next step.</div>
+                </button>
+                <button type="button" data-instruction="justask" class="instruction-btn text-left rounded-xl border border-slate-700/80 bg-obsidian/80 p-3 hover:border-sky-400/60 hover:bg-nebula/80 transition cursor-pointer">
+                  <div class="text-xs font-semibold text-white">JustAsk</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Prepare an editable question for Muse, ChatGPT, Gemini, Libertas or Veritas.</div>
+                </button>
+                <button type="button" data-instruction="handoff" class="instruction-btn sm:col-span-2 text-left rounded-xl border border-slate-700/80 bg-obsidian/80 p-3 hover:border-sky-400/60 hover:bg-nebula/80 transition cursor-pointer">
+                  <div class="text-xs font-semibold text-white">Handoff Receipt</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Carry the source and open questions forward. Record actual calls separately.</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Call for Tools Chips -->
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Call for Tools</h3>
+                <span class="rounded-md border border-rose-500/30 bg-rose-950/30 px-2 py-0.5 text-[10px] font-mono text-rose-200">
+                  Proposed labels only · Live availability: UNVERIFIED
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" data-tool="READ" class="tool-chip flex flex-col items-start rounded-xl border border-slate-700 bg-nebula/60 p-3 text-left hover:border-sky-400/60 transition cursor-pointer">
+                  <div class="flex w-full items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-sky-300">READ</span>
+                    <span class="font-mono text-[10px] text-slate-400">graph_read</span>
+                  </div>
+                  <span class="text-[11px] text-slate-300 mt-1">Request permitted graph context</span>
+                </button>
+
+                <button type="button" data-tool="VERIFY" class="tool-chip flex flex-col items-start rounded-xl border border-slate-700 bg-nebula/60 p-3 text-left hover:border-sky-400/60 transition cursor-pointer">
+                  <div class="flex w-full items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-sky-300">VERIFY</span>
+                    <span class="font-mono text-[10px] text-slate-400">provenance_verify</span>
+                  </div>
+                  <span class="text-[11px] text-slate-300 mt-1">Check source lineage</span>
+                </button>
+
+                <button type="button" data-tool="AUDIT" class="tool-chip flex flex-col items-start rounded-xl border border-slate-700 bg-nebula/60 p-3 text-left hover:border-sky-400/60 transition cursor-pointer">
+                  <div class="flex w-full items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-amber-300">AUDIT</span>
+                    <span class="font-mono text-[10px] text-slate-400">pc001_audit</span>
+                  </div>
+                  <span class="text-[11px] text-slate-300 mt-1">Check proposed relationships against PC-001</span>
+                </button>
+
+                <button type="button" data-tool="PROPOSE" class="tool-chip flex flex-col items-start rounded-xl border border-slate-700 bg-nebula/60 p-3 text-left hover:border-sky-400/60 transition cursor-pointer">
+                  <div class="flex w-full items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-slate-200">PROPOSE</span>
+                    <span class="font-mono text-[10px] text-slate-400">propose_change</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400 mt-1">Separate proposal workflow, outside this handoff</span>
+                </button>
+
+                <button type="button" disabled aria-disabled="true" class="sm:col-span-2 flex flex-col items-start rounded-xl border border-rose-500/30 bg-rose-950/15 p-3 text-left opacity-70 cursor-not-allowed">
+                  <div class="flex w-full items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-xs font-bold text-rose-300">COMMIT</span>
+                      <span class="font-mono text-[10px] text-slate-400">commit_proposal</span>
+                    </div>
+                    <span class="rounded-md border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-rose-200">
+                      HOLD · Gate E3 deferred
+                    </span>
+                  </div>
+                  <span class="text-[11px] text-rose-200/70 mt-1">Locked — canonical write and commit execution deferred under Gate E3.</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Editable Bilingual Prompt & JustAsk Target -->
+          <div class="lg:col-span-6 flex flex-col justify-between space-y-4 rounded-xl border border-slate-800 bg-obsidian/70 p-4">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Editable Bilingual Prompt</h3>
+                <span id="draft-context-tag" class="font-mono text-[11px] text-amber-300/90">Context: AQ-CLAIM-01</span>
+              </div>
+              <div role="status" id="alignment" class="text-amber-300"></div>
+              <div id="resolve" hidden>
+                <button type="button" class="border rounded p-2" id="return">Return / वापस जाएँ</button>
+                <button type="button" class="border rounded p-2" id="adapt">Adapt / अनुकूलित करें</button>
+                <p>Changing action starts fresh drafts. Previous edits remain below until reload.</p>
+              </div>
+              <details hidden id="history"><summary>Previous edits / पिछले बदलाव</summary><div id="backups"></div></details>
+
+              <!-- JustAsk Target Selector Pills -->
+              <div class="space-y-1.5">
+                <label class="text-[11px] font-medium text-slate-400">JustAsk Target Recipient</label>
+                <div class="flex flex-wrap gap-1.5" role="radiogroup" aria-label="JustAsk Target">
+                  <button type="button" data-target="Muse" class="target-pill rounded-full border border-sky-400 bg-sky-500/20 px-3 py-1 text-xs font-medium text-sky-100 cursor-pointer">Muse</button>
+                  <button type="button" data-target="ChatGPT" class="target-pill rounded-full border border-slate-700 bg-celestial px-3 py-1 text-xs font-medium text-slate-300 hover:border-slate-500 cursor-pointer">ChatGPT</button>
+                  <button type="button" data-target="Gemini" class="target-pill rounded-full border border-slate-700 bg-celestial px-3 py-1 text-xs font-medium text-slate-300 hover:border-slate-500 cursor-pointer">Gemini</button>
+                  <button type="button" data-target="Libertas" class="target-pill rounded-full border border-slate-700 bg-celestial px-3 py-1 text-xs font-medium text-slate-300 hover:border-slate-500 cursor-pointer">Libertas</button>
+                  <button type="button" data-target="Veritas" class="target-pill rounded-full border border-slate-700 bg-celestial px-3 py-1 text-xs font-medium text-slate-300 hover:border-slate-500 cursor-pointer">Veritas</button>
+                </div>
+              </div>
+
+              <!-- English Prompt -->
+              <div class="space-y-1.5">
+                <label for="prompt-en" class="block text-xs font-medium text-slate-300">English</label>
+                <textarea id="prompt-en" rows="3" class="w-full rounded-xl border border-slate-700 bg-celestial px-3 py-2.5 text-sm text-slate-100 focus:border-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-400 leading-relaxed">Which line supports this claim? Show its source and explain what still needs human review.</textarea>
+              </div>
+
+              <!-- Hindi Prompt -->
+              <div class="space-y-1.5">
+                <label for="prompt-hi" class="block text-xs font-medium text-slate-300">हिन्दी (Hindi)</label>
+                <textarea id="prompt-hi" rows="3" class="w-full rounded-xl border border-slate-700 bg-celestial px-3 py-2.5 text-sm text-slate-100 focus:border-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-400 leading-relaxed">कौन-सी पंक्ति इस दावे का समर्थन करती है? उसका स्रोत दिखाएँ और बताएँ कि किन बातों की अभी मानवीय समीक्षा ज़रूरी है।</textarea>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+              <button id="btn-reset-prompt" type="button" class="rounded-xl border border-slate-700 bg-celestial px-3 py-2 text-xs font-medium text-slate-300 hover:text-white hover:border-slate-500 transition cursor-pointer">
+                Reset Default
+              </button>
+              <div class="flex items-center gap-2">
+                <button id="btn-copy-prompt" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/50 bg-sky-500/20 px-4 py-2 text-xs font-semibold text-sky-100 hover:bg-sky-500/30 transition cursor-pointer">
+                  <span>Copy Drafted Prompt</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Receipt & Governance Footer -->
+  <footer class="mt-6 border-t border-slate-800/90 bg-celestial/90">
+    <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-slate-400">
+      <div class="space-y-1">
+        <div class="font-mono text-slate-200">
+          Design reference: <span class="text-sky-300">AEQ-VERITAS-KNOWLEDGE-GRAPH-20270101-001</span>
+          <span class="mx-1.5 text-slate-600">|</span>
+          Parent: <span class="text-slate-300">AEQ-VERITAS-PLATELET-VI-HANDOFF-20270101-001</span>
+        </div>
+        <div class="text-[11px] text-slate-500">
+          Design handoff only · No external send, shared-log update, live Veritas or Neo4j call, canonical write, repository change, push or deployment.
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+        <span class="rounded-md border border-rose-500/30 bg-rose-950/30 px-2 py-0.5 text-rose-200">PC-001 FAIL-CLOSED</span>
+        <span class="rounded-md border border-emerald-500/30 bg-emerald-950/30 px-2 py-0.5 text-emerald-200">ACC-004 CLOSED 4/4</span>
+        <span class="rounded-md border border-amber-500/30 bg-amber-950/30 px-2 py-0.5 text-amber-200">Gate E3 DEFERRED</span>
+        <span class="rounded-md border border-slate-600 bg-slate-800/70 px-2 py-0.5 text-slate-200">Functional acceptance HOLD</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Handoff Receipt Preview Modal -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+    <div class="w-full max-w-2xl rounded-2xl border border-slate-700 bg-celestial shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between border-b border-slate-800 px-5 py-3.5 bg-nebula/60">
+        <div>
+          <h2 id="receipt-modal-title" class="text-sm font-semibold text-white">Non-Executing Handoff Receipt Preview</h2>
+          <p id="receipt-id" class="font-mono text-xs"></p>
+        </div>
+        <button id="btn-close-receipt" type="button" class="rounded-lg border border-slate-700 bg-obsidian px-2.5 py-1 text-xs text-slate-300 hover:text-white cursor-pointer">
+          Close
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-xs text-slate-200 max-h-[75vh] overflow-y-auto">
+        <pre id="receipt-json-preview" class="whitespace-pre-wrap rounded-xl border border-slate-800 bg-obsidian p-4 font-mono text-[11px] leading-relaxed text-sky-100"></pre>
+        <div class="flex justify-end gap-2">
+          <button id="btn-copy-receipt" type="button" class="rounded-xl border border-sky-400/40 bg-sky-500/20 px-4 py-2 text-xs font-semibold text-sky-100 hover:bg-sky-500/30 transition cursor-pointer">
+            Copy Receipt Draft
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Canonical Knowledge Graph Records from Veritas Knowledge Graph Handoff Notes
+      const RECORDS = {
+        'AQ-CLAIM-01': {
+          id: 'AQ-CLAIM-01',
+          role: 'Claim',
+          tier: 'GENERATED_ANALYSIS',
+          tierIcon: '🥚',
+          tierBadgeClasses: 'border-amber-400/40 bg-amber-500/15 text-amber-200',
+          content: 'Jesse proposed connecting a Veritas prompt to provenance verification.',
+          locator: 'Derived from RSD-EARTHBOUND-PROMPT-LINKS-20261230-001:msg-06 (Claim linked to verbatim passage)',
+          showPinnedPassage: true,
+          relations: [
+            { label: 'SUPPORTED_BY', target: 'AQ-PASSAGE-01', note: 'The claim is supported by the following passage.', color: 'amber' },
+            { label: 'EXECUTION_UNVERIFIED', target: 'AQ-OPEN-01', note: 'No execution receipt accompanies this passage.', color: 'rose' }
+          ]
+        },
+        'AQ-PASSAGE-01': {
+          id: 'AQ-PASSAGE-01',
+          role: 'Passage',
+          tier: 'SOURCE_REPORTED',
+          tierIcon: '🦉',
+          tierBadgeClasses: 'border-sky-400/40 bg-sky-500/15 text-sky-200',
+          content: '"Create a Veritas prompt link connecting MCP Apps, native SVG constellations, provenance_verify and interactive knowledge graph evidence."',
+          locator: 'RSD-EARTHBOUND-PROMPT-LINKS-20261230-001:msg-06',
+          showPinnedPassage: false,
+          relations: [
+            { label: 'SUPPORTED_BY (Incoming)', target: 'AQ-CLAIM-01', note: 'Supports claim AQ-CLAIM-01.', color: 'amber' },
+            { label: 'SOURCE_LOCATOR', target: 'AQ-SOURCE-01', note: 'Originates from Conversation Markdown msg-06.', color: 'sky' }
+          ]
+        },
+        'AQ-SOURCE-01': {
+          id: 'AQ-SOURCE-01',
+          role: 'Source',
+          tier: 'SOURCE_REPORTED',
+          tierIcon: '🦉',
+          tierBadgeClasses: 'border-sky-400/40 bg-sky-500/15 text-sky-200',
+          content: 'Jesse Marshall · December 30, 2026 18:26:58 UTC · Conversation Markdown.',
+          locator: 'RSD-EARTHBOUND-PROMPT-LINKS-20261230-001:msg-06',
+          showPinnedPassage: false,
+          relations: [
+            { label: 'SOURCE_LOCATOR (Incoming)', target: 'AQ-PASSAGE-01', note: 'Provides provenance locator for AQ-PASSAGE-01.', color: 'sky' }
+          ]
+        },
+        'AQ-OPEN-01': {
+          id: 'AQ-OPEN-01',
+          role: 'Open Question',
+          tier: 'UNRESOLVED',
+          tierIcon: '○',
+          tierBadgeClasses: 'border-rose-400/40 bg-rose-500/15 text-rose-200',
+          content: 'Did verification run? No execution receipt accompanies this passage. UNVERIFIED.',
+          locator: 'No execution receipt present (Gate E3 DEFERRED · Functional acceptance HOLD)',
+          showPinnedPassage: true,
+          relations: [
+            { label: 'EXECUTION_UNVERIFIED (Incoming)', target: 'AQ-CLAIM-01', note: 'Leaves provenance verification execution unresolved for AQ-CLAIM-01.', color: 'rose' }
+          ]
+        }
+      };
+
+      const DEFAULT_PROMPTS = {
+        en: 'Which line supports this claim? Show its source and explain what still needs human review.',
+        hi: 'कौन-सी पंक्ति इस दावे का समर्थन करती है? उसका स्रोत दिखाएँ और बताएँ कि किन बातों की अभी मानवीय समीक्षा ज़रूरी है।'
+      };
+
+      let selectedStarId = 'AQ-CLAIM-01';
+      let selectedTarget = 'Muse';
+      let lastDraftAction = 'Default Aquila Prompt';
+
+      // DOM References
+      const cardId = document.getElementById('card-id');
+      const cardRole = document.getElementById('card-role');
+      const cardTierBadge = document.getElementById('card-tier-badge');
+      const cardTierIcon = document.getElementById('card-tier-icon');
+      const cardTierText = document.getElementById('card-tier-text');
+      const cardContent = document.getElementById('card-content');
+      const cardLocator = document.getElementById('card-locator');
+      const cardRelations = document.getElementById('card-relations');
+      const pinnedPassageBox = document.getElementById('pinned-passage-box');
+      const draftContextTag = document.getElementById('draft-context-tag');
+      const promptEn = document.getElementById('prompt-en');
+      const promptHi = document.getElementById('prompt-hi');
+      const toastEl = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      const receiptModal = document.getElementById('receipt-modal');
+      const receiptPreview = document.getElementById('receipt-json-preview');
+
+      let toastTimer = null;
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toastEl.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('hidden');
+        }, 3000);
+      }
+
+      // Safe Clipboard Copy (iframe-compatible via execCommand)
+      function copyTextToClipboard(text, successMsg) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showToast(copied ? successMsg : 'Copy unavailable. Select and copy manually.');
+        } catch (err) {
+          showToast('Unable to copy automatically. Please copy from the text box.');
+        }
+      }
+
+      // Render Selected Star into Zone 2 & Highlight SVG
+      function selectStar(starId) {
+        const rec = RECORDS[starId];
+        if (!rec) return;
+        selectedStarId = starId;
+
+        // Update SVG Selection Halos
+        document.querySelectorAll('.evidence-star').forEach((g) => {
+          const halo = g.querySelector('.selection-halo');
+          if (halo) {
+            halo.setAttribute('opacity', g.dataset.id === starId ? '0.95' : '0');
+          }
+        });
+
+        // Highlight Connected Evidentiary Edges
+        document.querySelectorAll('.evidence-edge').forEach((edge) => {
+          const isConnected = edge.dataset.from === starId || edge.dataset.to === starId;
+          edge.setAttribute('opacity', isConnected ? '1' : '0.35');
+        });
+
+        // Populate Zone 2 Card
+        cardId.textContent = rec.id;
+        cardRole.textContent = '· ' + rec.role;
+        cardTierBadge.className = 'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-semibold ' + rec.tierBadgeClasses;
+        cardTierIcon.textContent = rec.tierIcon;
+        cardTierText.textContent = rec.tier;
+        cardContent.textContent = rec.content;
+        cardLocator.textContent = rec.locator;
+        pinnedPassageBox.classList.toggle('hidden', !rec.showPinnedPassage);
+
+        // Render Relationships with clickable jump buttons
+        cardRelations.innerHTML = '';
+        rec.relations.forEach((rel) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const borderClass = rel.color === 'amber' ? 'border-amber-500/30 hover:border-amber-400' :
+                              rel.color === 'rose' ? 'border-rose-500/30 hover:border-rose-400' :
+                              'border-sky-500/30 hover:border-sky-400';
+          const badgeClass = rel.color === 'amber' ? 'text-amber-300' :
+                             rel.color === 'rose' ? 'text-rose-300' :
+                             'text-sky-300';
+          btn.className = `w-full text-left rounded-xl border ${borderClass} bg-obsidian/70 px-3 py-2 transition cursor-pointer`;
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-semibold ${badgeClass}">${rel.label}</span>
+              <span class="font-mono text-[11px] text-slate-400">→ ${rel.target}</span>
+            </div>
+            <div class="text-xs text-slate-300 mt-0.5">${rel.note}</div>
+          `;
+          btn.addEventListener('click', () => selectStar(rel.target));
+          cardRelations.appendChild(btn);
+        });
+
+        bind(binding?.make || defaultDraft, lastDraftAction);
+        draftContextTag.textContent = `Context: ${rec.id} (${rec.role})`;
+      }
+
+      // Bind Star Click & Keyboard Events
+      document.querySelectorAll('.evidence-star').forEach((g) => {
+        g.addEventListener('click', () => selectStar(g.dataset.id));
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectStar(g.dataset.id);
+          }
+        });
+      });
+
+      // Abbreviated Instructions -> Draft Prompt Only (Never Submits)
+      const INSTRUCTION_DRAFTS = {
+        retrieve: (rec) => ({
+          en: `[Retrieve. Trace · ${rec.id}] Find the verbatim passage supporting this record, show its exact source locator (RSD-EARTHBOUND-PROMPT-LINKS-20261230-001:msg-06), and keep the passage visible beside the claim.`,
+          hi: `[Retrieve. Trace · ${rec.id}] इस रिकॉर्ड का समर्थन करने वाला सटीक अंश खोजें, उसका स्रोत लोकेटर (RSD-EARTHBOUND-PROMPT-LINKS-20261230-001:msg-06) दिखाएँ, और अंश को दावे के पास दृश्यमान रखें।`
+        }),
+        verify: (rec) => ({
+          en: `[Verify. Compare · ${rec.id}] Show what can be checked about provenance_verify, compare what is SOURCE_REPORTED versus UNRESOLVED, and note that no execution receipt accompanies this passage.`,
+          hi: `[Verify. Compare · ${rec.id}] दिखाएँ कि provenance_verify के बारे में क्या जाँचा जा सकता है, SOURCE_REPORTED और UNRESOLVED की तुलना करें, और स्पष्ट करें कि इस अंश के साथ कोई निष्पादन रसीद (execution receipt) नहीं है।`
+        }),
+        analyze: (rec) => ({
+          en: `[Analyze. Recommend · ${rec.id}] Explain what the December 30 passage supports, keep provenance verification marked as proposed, and recommend the next human-reviewed step.`,
+          hi: `[Analyze. Recommend · ${rec.id}] समझाएँ कि 30 दिसंबर का अंश किस बात का समर्थन करता है, provenance verification को प्रस्तावित के रूप में दिखाएँ, और मानवीय समीक्षा के लिए अगला कदम सुझाएँ।`
+        }),
+        justask: (rec) => ({
+          en: `[JustAsk → ${selectedTarget} · ${rec.id}] Which line supports this claim? Show its source and explain what still needs human review.`,
+          hi: `[JustAsk → ${selectedTarget} · ${rec.id}] कौन-सी पंक्ति इस दावे का समर्थन करती है? उसका स्रोत दिखाएँ और बताएँ कि किन बातों की अभी मानवीय समीक्षा ज़रूरी है।`
+        }),
+        handoff: (rec) => ({
+          en: `[Handoff Receipt · ${rec.id}] Carry forward source RSD-EARTHBOUND-PROMPT-LINKS-20261230-001:msg-06 and open question AQ-OPEN-01 (UNVERIFIED). Record any actual tool calls separately under AEQ-VERITAS-KNOWLEDGE-GRAPH-20270101-001.`,
+          hi: `[Handoff Receipt · ${rec.id}] स्रोत RSD-EARTHBOUND-PROMPT-LINKS-20261230-001:msg-06 और खुला प्रश्न AQ-OPEN-01 (UNVERIFIED) आगे बढ़ाएँ। वास्तविक टूल कॉल को AEQ-VERITAS-KNOWLEDGE-GRAPH-20270101-001 के अंतर्गत अलग से दर्ज करें।`
+        })
+      };
+
+      document.querySelectorAll('.instruction-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.instruction;
+          const rec = RECORDS[selectedStarId];
+          if (INSTRUCTION_DRAFTS[key]) {
+            bind(INSTRUCTION_DRAFTS[key], `Instruction: ${key.toUpperCase()}`);
+
+
+
+            showToast(`Drafted "${btn.querySelector('div').textContent}" prompt (not submitted).`);
+          }
+        });
+      });
+
+      // Call for Tools Chips -> Draft Prompt Only (Live Availability UNVERIFIED)
+      const TOOL_DRAFTS = {
+        READ: (rec) => ({
+          en: `[Draft Tool Request · READ / graph_read · UNVERIFIED] Request permitted graph context around ${rec.id} (Platelet VI Aquila) without modifying canonical state.`,
+          hi: `[ड्राफ्ट टूल अनुरोध · READ / graph_read · UNVERIFIED] कैनोनिकल स्थिति में बदलाव किए बिना ${rec.id} (Platelet VI Aquila) के आसपास अनुमत ग्राफ़ संदर्भ का अनुरोध करें।`
+        }),
+        VERIFY: (rec) => ({
+          en: `[Draft Tool Request · VERIFY / provenance_verify · UNVERIFIED] Check source lineage for ${rec.id} against RSD-EARTHBOUND-PROMPT-LINKS-20261230-001:msg-06 and report whether an execution receipt exists.`,
+          hi: `[ड्राफ्ट टूल अनुरोध · VERIFY / provenance_verify · UNVERIFIED] RSD-EARTHBOUND-PROMPT-LINKS-20261230-001:msg-06 के विरुद्ध ${rec.id} के स्रोत वंश (lineage) की जाँच करें और बताएँ कि क्या कोई निष्पादन रसीद मौजूद है।`
+        }),
+        AUDIT: (rec) => ({
+          en: `[Draft Tool Request · AUDIT / pc001_audit · UNVERIFIED] Check proposed relationships connected to ${rec.id} against PC-001 (FAIL-CLOSED). Reject and quarantine prohibited links; never relabel as generic.`,
+          hi: `[ड्राफ्ट टूल अनुरोध · AUDIT / pc001_audit · UNVERIFIED] PC-001 (FAIL-CLOSED) के विरुद्ध ${rec.id} से जुड़े प्रस्तावित संबंधों की जाँच करें। निषिद्ध लिंक को अस्वीकार और क्वारंटाइन करें।`
+        }),
+        PROPOSE: (rec) => ({
+          en: `[Draft Tool Request · PROPOSE / propose_change · UNVERIFIED] Outline a separate proposal workflow for ${rec.id} outside this design handoff (no canonical write).`,
+          hi: `[ड्राफ्ट टूल अनुरोध · PROPOSE / propose_change · UNVERIFIED] इस डिज़ाइन हैंडऑफ़ के बाहर ${rec.id} के लिए एक अलग प्रस्ताव वर्कफ़्लो तैयार करें (कोई कैनोनिकल लेखन नहीं)।`
+        })
+      };
+
+      document.querySelectorAll('.tool-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const tool = chip.dataset.tool;
+          const rec = RECORDS[selectedStarId];
+          if (TOOL_DRAFTS[tool]) {
+            bind(TOOL_DRAFTS[tool], `Call for Tools: ${tool} (UNVERIFIED)`);
+
+
+
+            showToast(`Drafted ${tool} prompt only — live availability is UNVERIFIED.`);
+          }
+        });
+      });
+
+      // JustAsk Target Pills
+      document.querySelectorAll('.target-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          selectedTarget = pill.dataset.target;
+          if (binding.make === INSTRUCTION_DRAFTS.justask && !pending) bind(binding.make,lastDraftAction); else refresh();
+          document.querySelectorAll('.target-pill').forEach((p) => {
+            const active = p.dataset.target === selectedTarget;
+            p.className = active
+              ? 'target-pill rounded-full border border-sky-400 bg-sky-500/20 px-3 py-1 text-xs font-medium text-sky-100 cursor-pointer'
+              : 'target-pill rounded-full border border-slate-700 bg-celestial px-3 py-1 text-xs font-medium text-slate-300 hover:border-slate-500 cursor-pointer';
+          });
+          showToast(`JustAsk target set to ${selectedTarget}.`);
+        });
+      });
+
+      // Reset & Copy Prompt Buttons
+      document.getElementById('btn-reset-prompt').addEventListener('click', () => {
+        bind(defaultDraft, "Default Aquila Prompt", false, true);
+
+
+        showToast('Restored default English & हिन्दी prompts.');
+      });
+
+      document.getElementById('btn-copy-prompt').addEventListener('click', () => {
+        if (!aligned()) return refresh();
+        const combined = `Target: ${selectedTarget}\nRecord: ${selectedStarId}\n\nEnglish:\n${promptEn.value}\n\nहिन्दी:\n${promptHi.value}`;
+        copyTextToClipboard(combined, 'Copied drafted bilingual prompt to clipboard.');
+      });
+
+      // Mobile Collapsible Tray Toggle
+      const btnToggleTray = document.getElementById('btn-toggle-tray');
+      const trayBody = document.getElementById('tray-body');
+      const trayToggleLabel = document.getElementById('tray-toggle-label');
+      btnToggleTray.addEventListener('click', () => {
+        const isHidden = trayBody.classList.toggle('hidden');
+        btnToggleTray.setAttribute('aria-expanded', String(!isHidden));
+        trayToggleLabel.textContent = isHidden ? 'Expand' : 'Collapse';
+      });
+
+      // Handoff Receipt Modal
+      const byId = id => document.getElementById(id);
+      const defaultDraft = rec => ({
+        en: '[' + rec.id + '] ' + DEFAULT_PROMPTS.en,
+        hi: '[' + rec.id + '] ' + DEFAULT_PROMPTS.hi
+      });
+      let binding, pending, snapshot;
+      function invalidate() {
+        snapshot = null;
+        receiptPreview.textContent = '';
+        receiptModal.classList.add('hidden');
+        receiptModal.classList.remove('flex');
+      }
+      function aligned() {
+        return !pending && binding.id === selectedStarId &&
+          [promptEn, promptHi].every(field =>
+            field.value.match(/\bAQ-[A-Z]+-\d+\b/)?.[0] === selectedStarId &&
+            [...field.value.matchAll(/\bAQ-(?:CLAIM|PASSAGE|SOURCE)-\d+\b/g)]
+              .every(m => m[0] === selectedStarId));
+      }
+      function refresh() {
+        invalidate();
+        byId('resolve').hidden = !pending;
+        byId('alignment').textContent = pending
+          ? binding.id + ' → ' + selectedStarId + ' · ' + pending.action + ' · Review edits before continuing.'
+          : aligned() ? '' : 'Check both drafts. Each must identify ' + selectedStarId + ' first.';
+        for (const id of ['btn-copy-prompt','btn-open-receipt','btn-copy-receipt'])
+          byId(id).disabled = !aligned();
+      }
+      function bind(make, action, force = false, reset = false) {
+        const id = selectedStarId;
+        const base = make(RECORDS[id]);
+        pending = null;
+        if (!force && binding && (promptEn.value !== binding.base.en || promptHi.value !== binding.base.hi)) {
+          if (reset || id !== binding.id || action !== lastDraftAction ||
+              base.en !== binding.base.en || base.hi !== binding.base.hi)
+            pending = {make, action, reset};
+        } else {
+          binding = {id, make, base, target: selectedTarget};
+          lastDraftAction = action;
+          promptEn.value = base.en;
+          promptHi.value = base.hi;
+        }
+        refresh();
+      }
+      byId('return').onclick = () => {
+        const old = binding;
+        if (old.make === INSTRUCTION_DRAFTS.justask)
+          document.querySelector('[data-target="' + old.target + '"]').click();
+        selectStar(old.id);
+      };
+      byId('adapt').onclick = () => {
+        const {make, action, reset} = pending;
+        const old = binding;
+        const saved = [promptEn.value, promptHi.value];
+        const backup = document.createElement('pre');
+        backup.style.whiteSpace = 'pre-wrap';
+        backup.textContent = [old.id, lastDraftAction, ...saved].join('\n');
+        byId('backups').append(backup);
+        byId('history').hidden = false;
+        bind(make, action, true);
+        if (!reset && old.make === make) {
+          [promptEn,promptHi].forEach((field,i) => {
+            field.value = saved[i].replaceAll(old.id, selectedStarId)
+              .replace('JustAsk → ' + old.target, 'JustAsk → ' + selectedTarget);
+          });
+        }
+        refresh();
+        promptEn.focus();
+      };
+      for (const field of [promptEn,promptHi]) field.addEventListener('input', refresh);
+      function buildReceiptText() {
+        const rec = RECORDS[selectedStarId];
+        if (!aligned()) return '';
+        if (snapshot) return snapshot;
+        const claim = RECORDS['AQ-CLAIM-01'];
+        const passage = RECORDS['AQ-PASSAGE-01'];
+        const open = RECORDS['AQ-OPEN-01'];
+        const id = 'AQ-DRAFT-' + crypto.randomUUID();
+        byId('receipt-id').textContent = id;
+        snapshot = JSON.stringify({
+          receipt_id: id,
+          design_reference: 'AEQ-VERITAS-KNOWLEDGE-GRAPH-20270101-001',
+          claim: {id: claim.id, text: claim.content, evidence_class: claim.tier},
+          relationship: {from: claim.id, predicate: 'SUPPORTED_BY', to: passage.id},
+          passage: {id: passage.id, text: passage.content, evidence_class: passage.tier},
+          locator: passage.locator,
+          open_question: {id: open.id, text: open.content, status: 'UNVERIFIED'},
+
+          parent_receipt: 'AEQ-VERITAS-PLATELET-VI-HANDOFF-20270101-001',
+          created_at: new Date().toISOString(),
+          constellation: 'Platelet VI · Aquila — Follow One Star / एक तारे की राह',
+          signature: 'jessrsd_svg',
+          selected_record: {
+            id: rec.id,
+            role: rec.role,
+            evidence_tier: rec.tier,
+            source_locator: rec.locator
+          },
+          justask_target: selectedTarget,
+          draft_action: lastDraftAction,
+          drafted_prompt_en: promptEn.value,
+          drafted_prompt_hi: promptHi.value,
+          execution_status: 'NO_TOOL_INVOKED · DESIGN_HANDOFF_ONLY',
+          governance: {
+            pc_001: 'FAIL-CLOSED',
+            acc_004: 'CLOSED 4/4',
+            gate_e3: 'DEFERRED',
+            functional_acceptance: 'HOLD'
+          }
+        }, null, 2);
+        return snapshot;
+      }
+
+      document.getElementById('btn-open-receipt').addEventListener('click', () => {
+        if (!aligned()) return refresh();
+        receiptPreview.textContent = buildReceiptText();
+        receiptModal.classList.remove('hidden');
+        receiptModal.classList.add('flex');
+      });
+
+      document.getElementById('btn-close-receipt').addEventListener('click', () => {
+        receiptModal.classList.add('hidden');
+        receiptModal.classList.remove('flex');
+      });
+
+      receiptModal.addEventListener('click', (e) => {
+        if (e.target === receiptModal) {
+          receiptModal.classList.add('hidden');
+          receiptModal.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('btn-copy-receipt').addEventListener('click', () => {
+        if (!aligned() || !snapshot || receiptPreview.textContent !== snapshot) return refresh();
+        copyTextToClipboard(snapshot, 'Copied non-executing Handoff Receipt draft.');
+      });
+
+      // Native SVG Exporter: Serializes #jessrsd_svg with standalone XML namespaces
+      document.getElementById('btn-download-svg').addEventListener('click', () => {
+        try {
+          const svgEl = document.getElementById('jessrsd_svg');
+          const clone = svgEl.cloneNode(true);
+          clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+          clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+          clone.removeAttribute('class');
+
+          const serializer = new XMLSerializer();
+          const svgString = '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(clone);
+          const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'platelet-vi-aquila-jessrsd.svg';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+          showToast('Downloaded native SVG: platelet-vi-aquila-jessrsd.svg');
+        } catch (err) {
+          showToast('SVG export failed in this browser context.');
+        }
+      });
+
+      // Initialize default view with Claim star selected
+      selectStar('AQ-CLAIM-01');
+    })();
+  </script>
+</body>
+</html>
