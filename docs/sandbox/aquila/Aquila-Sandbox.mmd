@@ -1,0 +1,21 @@
+flowchart TD
+    A["EarthboundRAG sample records"] --> B["Knowledge graph"]
+    B --> C(("AQ-CLAIM-01"))
+    C -->|SUPPORTED_BY| P(("AQ-PASSAGE-01"))
+    C --> S["Select claim or passage in Aquila"]
+    P --> S
+    S --> D["Dock passage, locator and AQ-OPEN-01"]
+    D --> T["Veritas Prompt Engine and Call for Tools"]
+    T --> E{"Edited drafts tied to a previous record?"}
+    E -->|No| F["Refresh untouched English and Hindi drafts"]
+    E -->|Yes| G["Preserve edits and show both record IDs"]
+    G -->|Return| H["Restore original record and drafts"]
+    G -->|Adapt| I["Review both drafts for the new record"]
+    F --> J{"Selection, drafts and provenance agree?"}
+    H --> J
+    I --> J
+    J -->|No| K["Block stale preview and copy"]
+    K --> G
+    J -->|Yes| L["Capture one handoff with recipient and action"]
+    L --> M["Preview and copy identical JSON"]
+    M --> N["AQ-OPEN-01 remains UNVERIFIED"]
