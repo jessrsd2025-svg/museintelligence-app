@@ -1,0 +1,32 @@
+{
+  "application": "MuseIntelligence",
+  "source_commit": "edf86020b83bffabb7f7259375e47858d241dc70",
+  "frontend_source": "3f27fb6d70b36f6fbc2b1e0e13138367d4024d88",
+  "mode": "Static GitHub Pages with local library search. PDF ingestion is an offline Python tool only.",
+  "sha256": {
+    "index.html": "028e0fa951a31193fc9f6b8a2750a9d1e45776c4df7fe17a72ab7d66c49cfcec",
+    "github/index.html": "028e0fa951a31193fc9f6b8a2750a9d1e45776c4df7fe17a72ab7d66c49cfcec",
+    "renderings/index.html": "028e0fa951a31193fc9f6b8a2750a9d1e45776c4df7fe17a72ab7d66c49cfcec",
+    "provenance/index.html": "028e0fa951a31193fc9f6b8a2750a9d1e45776c4df7fe17a72ab7d66c49cfcec",
+    "quarantine/index.html": "028e0fa951a31193fc9f6b8a2750a9d1e45776c4df7fe17a72ab7d66c49cfcec",
+    "prompt/index.html": "028e0fa951a31193fc9f6b8a2750a9d1e45776c4df7fe17a72ab7d66c49cfcec",
+    "documents/index.html": "028e0fa951a31193fc9f6b8a2750a9d1e45776c4df7fe17a72ab7d66c49cfcec",
+    "library/index.html": "028e0fa951a31193fc9f6b8a2750a9d1e45776c4df7fe17a72ab7d66c49cfcec",
+    "gsa/index.html": "028e0fa951a31193fc9f6b8a2750a9d1e45776c4df7fe17a72ab7d66c49cfcec",
+    "market/index.html": "028e0fa951a31193fc9f6b8a2750a9d1e45776c4df7fe17a72ab7d66c49cfcec",
+    "gates/index.html": "028e0fa951a31193fc9f6b8a2750a9d1e45776c4df7fe17a72ab7d66c49cfcec",
+    "library/doc/index.html": "028e0fa951a31193fc9f6b8a2750a9d1e45776c4df7fe17a72ab7d66c49cfcec",
+    "sw.js": "169f8013afabd2642ec7206a1a0018ca72a8fc25939cd699f14aa7256171faed",
+    "assets/veritas-2f19282435.js": "2f192824359a3909de0c45b26e1456e654c6caddfd92fc6386031467ecdffd8b",
+    "assets/veritas-4074001064.css": "40740010644714b2aa13d93598a6a2f7be6dba8fca58ed6a2e05e993cbfc3cac",
+    "tools/veritas_convergence/README.md": "dbe916ad5071e9f47efd839bc2a2e2cb46243359bc79461ee49f49634d3cee58",
+    "tools/veritas_convergence/requirements.txt": "7f017fc61759076abeaef46be9fad08ee5435ccf935ca5dc7f436d5c2ccc556a",
+    "tools/veritas_convergence/src/__init__.py": "ab606dc0e6ecd2c99016934254343e900fff29031cbf2e46206277bcb2a72b9b",
+    "tools/veritas_convergence/src/build_site.py": "26e2103cd46cc8555e93786154071ca1ac385d3a628862bdebfb18d3b92c6418",
+    "tools/veritas_convergence/src/generate_fixtures.py": "37f6bd0b696c59f845db36b11333e0e168634c23fafa75c826e1d7745126812d",
+    "tools/veritas_convergence/src/github_zip_api.py": "ae2f9bd60662e2d6f77b2f80a745e2ea979399c2fb9e17ff5a59d9404c657ba7",
+    "tools/veritas_convergence/src/pdf_ingest.py": "85c4f732bf8f45581e1cca0e8829cbc5d0392b2e833015d9bf67a483ca94246b",
+    "tools/veritas_convergence/tests/test_boundaries.py": "a64b89d1d56c01ed89bfda4b8555d0e34bd5fdcd68d30adf8ca3bc738ff16364",
+    "tools/veritas_convergence/tests/test_pipeline.py": "52839fd11be3d86b4a5cbb9f4672cfbab7051c37bd84da518482379febaac5d4"
+  }
+}

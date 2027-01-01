@@ -1,7 +1,7 @@
 /* MuseIntelligence ICD203 Service Worker — Cache-first app shell, network-first data, cache-on-open markdowns.
  * No background sync, no push notifications, no background execution.
  */
-const SHELL_CACHE = 'museintelligence-shell-96261a4b27';
+const SHELL_CACHE = 'museintelligence-shell-028e0fa951';
 const DOCS_CACHE = 'museintelligence-docs-v1';
 const DATA_CACHE = 'museintelligence-data-v1';
 const ACTIVE_CACHES = [SHELL_CACHE, DOCS_CACHE, DATA_CACHE];
